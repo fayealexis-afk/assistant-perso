@@ -1,0 +1,19 @@
+{
+  "sensibilite": "normale",
+  "valeurs": [
+    {"symbole": "^GSPC", "nom": "S&P 500"},
+    {"symbole": "^IXIC", "nom": "Nasdaq Composite"},
+    {"symbole": "^DJI", "nom": "Dow Jones"},
+    {"symbole": "^FCHI", "nom": "CAC 40"},
+    {"symbole": "^GDAXI", "nom": "DAX"},
+    {"symbole": "GC=F", "nom": "Or"},
+    {"symbole": "CL=F", "nom": "Pétrole WTI"},
+    {"symbole": "BTC-USD", "nom": "Bitcoin"},
+    {"symbole": "ETH-USD", "nom": "Ethereum"},
+    {"symbole": "EURUSD=X", "nom": "EUR/USD"},
+    {"symbole": "ALTAI.PA", "nom": "LightOn"},
+    {"symbole": "MSFT", "nom": "Microsoft"},
+    {"symbole": "NVDA", "nom": "Nvidia"},
+    {"symbole": "AAPL", "nom": "Apple"}
+  ]
+}

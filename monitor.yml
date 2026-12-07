@@ -44,6 +44,13 @@ jobs:
         run: |
           python monitor.py
 
+      - name: Envoyer les news macro et portfolio sur ntfy
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+        run: |
+          python ntfy_news_alerts.py
+
       - name: Commit and push updated data
         run: |
           git config user.name "robot"

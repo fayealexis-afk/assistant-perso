@@ -1,0 +1,88 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Mon assistant</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Assistant"><meta name="theme-color" content="#0E0F1A"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>
+:root{--bg:#0E0F1A;--c:#1A1C2E;--t:#F4F4FA;--m:#A5A8C0;--a:#C6FF3D;--ak:#0E0F1A;--up:#4ADE80;--dn:#FF7A7A;--v:#6D4AFF;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#F4F3EE;--c:#fff;--t:#16171F;--m:#5A5D70;--a:#2F6B00;--ak:#fff;--up:#0B7A3B;--dn:#B42318;color-scheme:light}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:var(--bg);color:var(--t);font:15px system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:18px 18px 190px}h1{font-size:30px;font-weight:800;margin:4px 0 12px;letter-spacing:-.5px}h2{font-size:15px;margin:0 0 8px}
+.c{background:var(--c);border-radius:20px;padding:16px;margin:0 0 12px}.m{color:var(--m);font-size:12px}.r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
+.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}.g .c{padding:12px;margin:0}.big{font-size:17px;font-weight:800;margin:4px 0}
+.pill{display:inline-block;background:var(--a);color:var(--ak);font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px}.up{color:var(--up);font-weight:700}.dn{color:var(--dn);font-weight:700}
+.dock{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:var(--bg);padding:8px 14px;max-width:520px;margin:0 auto;box-sizing:border-box}
+#bub{font-size:13px;margin-bottom:8px}#bub .c{margin:0;padding:10px 12px}.row{display:flex;gap:8px}
+input{flex:1;min-width:0;box-sizing:border-box;background:var(--c);color:var(--t);border:1px solid #3a3d58;border-radius:16px;padding:12px;font:inherit;min-height:48px}
+button{min-height:48px;border:0;border-radius:16px;padding:0 16px;font:inherit;font-weight:800;background:var(--a);color:var(--ak)}button.s{background:var(--c);color:var(--t)}#mic.on{background:var(--dn);color:#fff}.hide{display:none}
+nav{position:fixed;left:0;right:0;bottom:0;background:#14162A;display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}nav button{flex:1;background:transparent;color:var(--m);font-size:11px;min-height:48px;padding:0 2px;border-radius:14px}nav button.on{background:var(--a);color:var(--ak)}
+</style></head><body><main id="v"></main><div class="dock"><div id="bub"></div><div class="row"><input id="q" placeholder="Dis-moi ce que tu as fait…" onkeydown="if(event.key=='Enter')send()"><button onclick="send()">Envoyer</button></div></div><nav id="nav"></nav><script>
+const T=[['h','Accueil'],['t','TCG'],['c','Collec.'],['b','Bourse'],['p','Patrim.']],LB={pos:'position',watch:'watchlist',coll:'collection',apts:'appartement',prefs:'réglage'};
+const SYM={microsoft:'MSFT',nvidia:'NVDA',apple:'AAPL',lighton:'ALTAI.PA',tesla:'TSLA',amazon:'AMZN',google:'GOOGL',alphabet:'GOOGL',meta:'META',bitcoin:'BTC-USD',ethereum:'ETH-USD',lvmh:'MC.PA',total:'TTE.PA',totalenergies:'TTE.PA',airbus:'AIR.PA'};
+let S={pos:[],watch:[],coll:[],apts:[],prefs:{sens:'normale',off:[]}},tab='h',P=null,msg='',L=null,AL=[],NW=[],CF={};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=s=>parseFloat(String(s).replace(',','.')),eur=n=>Math.round(n||0).toLocaleString('fr-FR')+' €',sym=n=>SYM[n.toLowerCase().replace(/[^a-zà-ÿ0-9]/g,'')]||'';
+const find=(c,f)=>{const n=(f.nom||'').toLowerCase();return(S[c]||[]).find(x=>(f.s&&x.s==f.s)||(n&&(x.nom.toLowerCase().includes(n)||n.includes(x.nom.toLowerCase()))))};
+const Q=x=>L&&L.valeurs&&L.valeurs.find(y=>y.symbole==x),RT=()=>{const e=Q('EURUSD=X');return e?e.prix:1},cv=p=>{const q=Q(p.s);return q?q.prix:(p.cours||0)},toE=(v,x)=>{const q=Q(x);return q&&q.devise=='USD'?v/RT():v};
+const nm=n=>n.replace(/^(les\s+actions?\s+(de|d['’])\s*|l['’]\s*|le\s+|la\s+|mon\s+|ma\s+)/i,'').trim();
+const AMT=v=>{v=String(v).replace(/\s/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return num(v)};
+function apt(t,w){if(!/appartement|studio|immeuble/i.test(t)&&!S.apts.some(a=>t.toLowerCase().includes(a.nom.split(' ')[0].toLowerCase())))return null;
+ const K={loyer:/loyer[^\d]{0,40}(\d[\d\s.,]*)(k)?/i,frais:/(?:frais|comptable|notaire)[^\d]{0,40}(\d[\d\s.,]*)(k)?/i,taxe:/taxe[^\d]{0,40}(\d[\d\s.,]*)(k)?/i},f={};let rest=t;
+ for(const k in K){const m=t.match(K[k]);if(m){f[k]=AMT(m[1].replace(/[\s.,]+$/,''))*(m[2]?1000:1);rest=rest.replace(m[0],' ')}}
+ const mp=[...rest.matchAll(/(\d[\d\s.,]*\d|\d)\s*(k)?/gi)].map(x=>AMT(x[1])*(x[2]?1000:1)).find(v=>v>=5000);if(mp)f.prix=mp;
+ const ml=t.match(/(?:appartement|studio|immeuble)\s+(?:situé\s+)?(?:à|a|de|du|dans le)\s+([A-ZÀ-Ý][\wÀ-ÿ'-]+)/)||t.match(/(?:de|à|du)\s+([A-ZÀ-Ý][\wÀ-ÿ'-]+)/),ar=t.match(/(\d+)\s*(?:e|è?me|er)\b/i),ex=S.apts.find(a=>t.toLowerCase().includes(a.nom.split(' ')[0].toLowerCase()));
+ f.nom=ex?ex.nom:ml?ml[1]+(ar?' '+ar[1]+'e':''):'Appartement';
+ if(/vendu|vends|vendre/i.test(t))return w('apts',{nom:f.nom},'remove');
+ return ex&&!/ach[eè]t/i.test(t)?w('apts',f,'update'):w('apts',f)}
+function loc(t){t=t.replace(/[.!]$/,'');let m,w=(c,f,op='add')=>({actions:[{op,c,f}]});const ap=apt(t,w);if(ap)return ap;
+ if(m=t.match(/sensibilit[ée]\s+(haute|normale|basse)/i))return w('prefs',{sens:m[1].toLowerCase()},'update');
+ if(m=t.match(/(désactive|active)\s+.*?(mouvement|plus haut|plus bas)/i))return w('prefs',{type:m[2].replace(' ','_'),actif:m[1]=='active'},'update');
+ if(m=t.match(/(?:ajoute|mets?|suis)\s+(.+?)\s+(?:à|dans|sur)\s+(?:ma\s+)?(?:watchlist|liste)/i)){const n=nm(m[1]);return w('watch',{nom:n,s:sym(n)})}
+ if(m=t.match(/(?:supprime|enlève|retire)\s+(.+?)\s+(?:de|du|des)\s+(?:ma\s+)?(watchlist|collection|portefeuille)/i))return w({watchlist:'watch',collection:'coll',portefeuille:'pos'}[m[2].toLowerCase()],{nom:nm(m[1])},'remove');
+ if(m=t.match(/(acheter|ach[eè]t[ée]e?s?|vendu[es]?|vends|vendre)\s+(\d+(?:[.,]\d+)?)\s+(?:actions?\s+)?(?:(?:de|d['’])\s*)?(.+?)(?:\s+(?:à|a|@)\s*(\d+(?:[.,]\d+)?)\s*(?:€|euros?|\$|dollars?)?)?$/i)){const n=nm(m[3]),s=/vend/i.test(m[1])?-1:1;return w('pos',{nom:n,s:sym(n),q:s*num(m[2]),px:m[4]?num(m[4]):undefined})}
+ if(m=t.match(/(?:ouvert|tiré|sorti|reçu|obtenu)\s+(?:une?\s+|la\s+|le\s+|des\s+)?(.+)$/i))return w('coll',{nom:m[1].trim(),q:1});
+ if(m=t.match(/^(.+?)\s+(?:est à|vaut|cote)\s+(\d+(?:[.,]\d+)?)/i)){const f={nom:nm(m[1])},v=num(m[2]);return find('pos',f)?w('pos',{...f,cours:v},'update'):find('coll',f)?w('coll',{...f,val:v},'update'):null}
+ return null}
+async function ia(t){if(!CF.gem)throw 0;const st=JSON.stringify({positions:S.pos.map(x=>x.nom),watchlist:S.watch.map(x=>x.nom),collection:S.coll.map(x=>x.nom),appartements:S.apts.map(x=>x.nom)});
+ const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':CF.gem},body:JSON.stringify({generationConfig:{responseMimeType:'application/json',temperature:0.1},contents:[{parts:[{text:`Tu lis une phrase française d'un utilisateur qui gère actions, collection de cartes TCG, watchlist et appartements. Réponds UNIQUEMENT en JSON : {"actions":[{"op":"add|remove|update","c":"pos|watch|coll|apts","f":{}}],"rep":"phrase courte"}. Champs f : pos {nom,s (symbole Yahoo Finance, ex NVDA, ALTAI.PA),q (positif achat, négatif vente),px},watch {nom,s},coll {nom,q,val},apts {nom,prix,frais,loyer,taxe}. Pour update/remove, nom doit correspondre aux noms connus : ${st}. Ne rien inventer ; si tu n'es pas sûr du symbole, laisse s vide. Phrase : ${t}`}]}]})});
+ return JSON.parse((await r.json()).candidates[0].content.parts[0].text)}
+function app(a){const{op,c,f}=a;if(c=='prefs'){if(f.sens)S.prefs.sens=f.sens;if(f.type){const o=S.prefs.off,i=o.indexOf(f.type);if(f.actif&&i>=0)o.splice(i,1);if(!f.actif&&i<0)o.push(f.type)}return}
+ if(!S[c])return;const e=find(c,f);
+ if(op=='remove'){if(e)S[c]=S[c].filter(x=>x!=e)}
+ else if(c=='pos'&&op=='add'){if(e){e.q+=f.q;if(e.q<=0)S.pos=S.pos.filter(x=>x!=e);else if(f.px&&f.q>0)e.px=f.px}else if(f.q>0)S.pos.push({...f})}
+ else if(op=='update'){if(e)Object.assign(e,{...f,nom:e.nom})}else if(!e)S[c].push({...f})}
+function lib(a){return(a.op=='remove'?'Retirer':a.op=='update'?'Modifier':'Ajouter')+' ('+LB[a.c]+') : '+Object.entries(a.f).filter(x=>x[1]!==undefined).map(x=>x[0]+' '+x[1]).join(', ')}
+async function send(){const q=$('q'),t=q.value.trim();if(!t)return;q.value='';if(cfgcmd(t))return;
+ if(P&&/^(oui|ok|d['’]accord|vas-y|confirme)/i.test(t))return yes();if(P&&/^(non|annule)/i.test(t))return no();
+ msg='…';ui();let r=loc(t);if(!r)try{r=await ia(t)}catch(e){msg='Je n’ai pas compris cette phrase, et l’IA n’est pas disponible ici.';ui();return}
+ if(r&&r.actions&&r.actions.length){P=r.actions;msg=''}else msg=(r&&r.rep)||'Je n’ai pas compris.';ui()}
+function cfgcmd(t){let m;const sv=(k,v,l)=>{CF[k]=v;try{localStorage.setItem('cfg',JSON.stringify(CF))}catch(e){}msg=l+' enregistré sur ce téléphone.';ui();return true};
+ if(m=t.match(/cl[ée]\s+gemini\s*(?:est|:)?\s*(\S{20,})/i))return sv('gem',m[1],'Clé Gemini');
+ if(m=t.match(/(?:jeton|token)\s+github\s*(?:est|:)?\s*(\S{20,})/i))return sv('tok',m[1],'Jeton GitHub');
+ if(m=t.match(/d[ée]p[oô]t\s*(?:est|:)?\s*([\w.-]+\/[\w.-]+)/i))return sv('repo',m[1],'Dépôt');
+ if(/sauvegarde|exporte/i.test(t)){const j=JSON.stringify(S);(navigator.clipboard?navigator.clipboard.writeText(j):Promise.reject()).then(()=>{msg='Copié. Colle-le dans une note pour le garder.';ui()}).catch(()=>{msg=j;ui()});return true}
+ if(t[0]=='{')try{const j=JSON.parse(t);if(j.pos&&j.prefs){S=Object.assign(S,j);msg='Données restaurées.';save();return true}}catch(e){}
+ return false}
+const BASE=[['^GSPC','S&P 500'],['^IXIC','Nasdaq Composite'],['^DJI','Dow Jones'],['^FCHI','CAC 40'],['^GDAXI','DAX'],['GC=F','Or'],['CL=F','Pétrole WTI'],['BTC-USD','Bitcoin'],['ETH-USD','Ethereum'],['EURUSD=X','EUR/USD']];
+async function sync(){if(!CF.tok||!CF.repo)return;const u={};BASE.forEach(([s,n])=>u[s]=n);[...S.watch,...S.pos].forEach(x=>{if(x.s)u[x.s]=x.nom});
+ const body={sensibilite:S.prefs.sens,types_off:S.prefs.off,valeurs:Object.entries(u).map(([symbole,nom])=>({symbole,nom}))},k=JSON.stringify(body);if(k==localStorage.getItem('sync'))return;
+ const h={Authorization:'Bearer '+CF.tok,Accept:'application/vnd.github+json'},api='https://api.github.com/repos/'+CF.repo;
+ try{const cur=await(await fetch(api+'/contents/watchlist.json',{headers:h})).json(),r=await fetch(api+'/contents/watchlist.json',{method:'PUT',headers:h,body:JSON.stringify({message:'maj liste (app)',content:btoa(unescape(encodeURIComponent(JSON.stringify(body,null,1)))),sha:cur.sha})});
+  if(!r.ok)throw 0;await fetch(api+'/actions/workflows/monitor.yml/dispatches',{method:'POST',headers:h,body:JSON.stringify({ref:'main'})});localStorage.setItem('sync',k)}catch(e){msg='Synchronisation avec le robot impossible (jeton ou dépôt ?).';ui()}}
+async function yes(){P.forEach(app);P=null;msg='C’est enregistré.';await save()}function no(){P=null;msg='Annulé.';ui()}
+async function save(){try{localStorage.setItem('etat',JSON.stringify(S))}catch(e){msg='Enregistrement impossible.'}sync();ui()}
+function ui(){$('nav').innerHTML=T.map(x=>`<button class="${x[0]==tab?'on':''}" onclick="tab='${x[0]}';ui()">${x[1]}</button>`).join('');
+ $('bub').innerHTML=P?`<div class="c" style="border:1px solid var(--a)"><b>Confirmer ?</b> ${P.map(a=>esc(lib(a))).join(' · ')}<div class="row" style="margin-top:8px"><button onclick="yes()">Oui</button><button class="s" onclick="no()">Non</button></div></div>`:msg?`<div class="c">${esc(msg)}</div>`:'';
+ const v=S.pos.reduce((a,p)=>a+toE(p.q*cv(p),p.s),0),c=S.coll.reduce((a,x)=>a+(x.val||0)*(x.q||1),0),im=S.apts.reduce((a,x)=>a+(x.prix||0),0),R=(a,b)=>`<div class="r"><span>${a}</span><span>${b}</span></div>`,H=(t,p)=>`<span class="m">${p}</span><h1>${t}</h1>`,E=t=>`<span class="m">${t}</span>`;
+ let h='';
+ if(tab=='h')h=H('Bonjour',new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))+`<div class="c" style="background:var(--v);color:#fff"><span class="pill" style="background:#fff;color:#2B1B7A">PATRIMOINE</span><div class="big" style="font-size:30px;margin:10px 0 2px">${eur(v+c+im)}</div><span style="font-size:12px">Actions ${eur(v)} · Collection ${eur(c)} · Immobilier ${eur(im)}</span></div>
+ <div class="g">${[['CAC 40','^FCHI'],['S&P 500','^GSPC'],['Or','GC=F'],['Bitcoin','BTC-USD'],['Ethereum','ETH-USD'],['Pétrole','CL=F']].map(([n,x])=>{const q=Q(x);return `<div class="c"><span class="m">${n}</span><div class="big">${q?q.prix.toLocaleString('fr-FR',{maximumFractionDigits:0}):'—'}</div>${q?`<span class="${q.var_jour>=0?'up':'dn'}">${q.var_jour>=0?'+':''}${q.var_jour} %</span>`:''}</div>`}).join('')}</div>
+ <div class="c"><h2>Ce qui s’est passé</h2>${L&&L.valeurs?[...L.valeurs].sort((a,b)=>Math.abs(b.var_jour)-Math.abs(a.var_jour)).slice(0,3).map(q=>R(esc(q.nom),`<span class="${q.var_jour>=0?'up':'dn'}">${q.var_jour>=0?'+':''}${q.var_jour} %</span>`)).join('')+`<span class="m">Relevé du robot : ${esc(L.maj.slice(0,16).replace('T',' '))} UTC. Cours Yahoo Finance, possiblement différés.</span>`:'<span class="m">Cours du robot indisponibles pour l’instant.</span>'}</div>
+ <div class="c" onclick="tab='t';ui()" style="border:1px solid var(--a)"><div class="r"><b>TCG : Riftbound</b><span class="up">Voir</span></div></div>`;
+ if(tab=='t')h=H('Riftbound','Mis de côté pour l’instant')+`<div class="c"><span class="pill">EXEMPLE</span><h2 style="margin-top:8px">Alerte : modèle</h2><span class="m">Chaque alerte aura : produit, prix, variation, contexte historique, raisonnement, confiance, limites des données et lien Cardmarket. L’audit des données est fait ; le robot TCG viendra après les actions.</span></div>`;
+ if(tab=='c')h=H('Ma collection','Dis « j’ai ouvert une Jinx signée d’Origins »')+`<div class="c">${R('Valeur estimée',`<b class="up">${eur(c)}</b>`)}</div><div class="c">${S.coll.length?S.coll.map(x=>R(esc(x.nom),x.val?eur(x.val*(x.q||1)):'<span class="m">dis-moi sa valeur</span>')).join(''):E('Vide pour l’instant.')}</div>`;
+ if(tab=='b'){const o=S.prefs.off;h=H('Bourse','Dis « j’ai acheté 10 Nvidia à 120 »')+`<div class="c"><h2>Positions</h2>${S.pos.length?S.pos.map(p=>R(`<b>${esc(p.nom)}</b> <span class="m">${esc(p.s||'symbole à vérifier')} · ${p.q} titres${p.px?' · acheté '+p.px:''}</span>`,cv(p)?`<span class="${!p.px||cv(p)>=p.px?'up':'dn'}">${eur(toE(p.q*cv(p),p.s))}${p.px?' · '+((cv(p)/p.px-1)*100).toFixed(1)+' %':''}</span>`:'<span class="m">dis son cours</span>')).join(''):E('Aucune position.')}</div>
+ <div class="c"><h2>Watchlist</h2>${S.watch.length?S.watch.map(w=>R(esc(w.nom),`<span class="m">${esc(w.s||'symbole à vérifier')}</span>`)).join(''):E('Vide pour l’instant.')}</div>
+ <div class="c"><h2>Actualités</h2>${NW.length?NW.slice(-6).reverse().map(n=>`<div class="it" style="padding:6px 0"><span class="m">${esc(n.nom)} · ${esc(n.source)}</span><br>${/^https:\/\//.test(n.lien)?`<a href="${esc(n.lien)}" style="color:var(--a)">${esc(n.titre)}</a>`:esc(n.titre)}</div>`).join(''):'<span class="m">Aucune actualité récupérée.</span>'}</div>${L&&L.erreurs&&L.erreurs.length?`<div class="c"><span class="dn">Symbole introuvable : ${esc(L.erreurs.join(', '))}</span></div>`:''}<div class="c"><h2>Dernières alertes</h2>${AL.length?AL.slice(-5).reverse().map(a=>`<div class="r"><b>${esc(a.titre)}</b></div><span class="m">${esc(a.envoye.slice(0,10))}${/^https:\/\//.test(a.lien)?` · <a href="${esc(a.lien)}" style="color:var(--a)">Voir le cours</a>`:''}</span><details><summary class="m">Détail</summary><span class="m" style="white-space:pre-line">${esc(a.texte)}</span></details>`).join(''):'<span class="m">Aucune alerte pour l’instant.</span>'}</div><div class="c"><h2>Alertes</h2>${R('Sensibilité',`<b>${S.prefs.sens}</b>`)}${R('Désactivées',o.length?o.join(', ').replace(/_/g,' '):'aucune')}<span class="m">Dis « sensibilité haute » ou « désactive les alertes plus bas ». Pas de seuil à régler : chaque valeur est comparée à son propre historique.</span></div>`}
+ if(tab=='p')h=H('Patrimoine','Privé · dis « j’ai acheté un appartement à Lyon 3e, 150000 €, loyer 700 »')+`<div class="c">${R('Total',`<b>${eur(v+c+im)}</b>`)}</div>`+(S.apts.length?S.apts.map(x=>`<div class="c"><b>${esc(x.nom)}</b>${R('Achat · frais',eur(x.prix)+' · '+eur(x.frais))}${R('Loyer · taxe foncière',eur(x.loyer)+'/mois · '+eur(x.taxe)+'/an')}${x.prix?`<span class="up">Rendement net ≈ ${(((x.loyer||0)*12-(x.taxe||0))/(x.prix+(x.frais||0))*100).toFixed(1)} %</span>`:''}</div>`).join(''):`<div class="c">${E('Aucun appartement.')}</div>`)+'<span class="m">Calcul simple, hors charges non indiquées. Suivi, pas conseil financier.</span>';
+ $('v').innerHTML=h}
+try{const t=localStorage.getItem('etat');if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+try{CF=JSON.parse(localStorage.getItem('cfg')||'{}')}catch(e){}
+fetch('data/news.json').then(r=>r.json()).then(j=>{NW=Array.isArray(j)?j:[];ui()}).catch(()=>{});fetch('data/latest.json').then(r=>r.json()).then(j=>{L=j;ui()}).catch(()=>{});fetch('data/alertes.json').then(r=>r.json()).then(j=>{AL=Array.isArray(j)?j:[];ui()}).catch(()=>{});ui();
+</script></body></html>

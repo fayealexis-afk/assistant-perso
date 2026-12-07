@@ -1,0 +1,92 @@
+{
+ "maj": "2026-12-07",
+ "jours_historique": 1,
+ "nb_suivis": 551,
+ "seuil_carte": 4.77,
+ "scelles": [
+  {
+   "id": 898217,
+   "nom": "Vendetta: Epic Set",
+   "prix": 9000,
+   "var_7j": null,
+   "peu_fiable": true
+  },
+  {
+   "id": 871234,
+   "nom": "Project K Promos Booster",
+   "prix": 2181.72,
+   "var_7j": null,
+   "peu_fiable": false
+  },
+  {
+   "id": 873075,
+   "nom": "Arcane Box Set (Chinese)",
+   "prix": 1747.9,
+   "var_7j": null,
+   "peu_fiable": false
+  },
+  {
+   "id": 904026,
+   "nom": "Riftbound x T1 2025 Worlds Champion Signature Edition",
+   "prix": 1499.13,
+   "var_7j": null,
+   "peu_fiable": false
+  },
+  {
+   "id": 848218,
+   "nom": "Origins: Epic Set",
+   "prix": 999,
+   "var_7j": null,
+   "peu_fiable": false
+  },
+  {
+   "id": 848377,
+   "nom": "Origins Case (6x Booster Box)",
+   "prix": 956.97,
+   "var_7j": null,
+   "peu_fiable": false
+  },
+  {
+   "id": 860998,
+   "nom": "Spiritforged Case (6x Booster Box)",
+   "prix": 749.5,
+   "var_7j": null,
+   "peu_fiable": false
+  },
+  {
+   "id": 879290,
+   "nom": "Unleashed Case (6x Booster Box)",
+   "prix": 722.6,
+   "var_7j": null,
+   "peu_fiable": false
+  },
+  {
+   "id": 888359,
+   "nom": "Vendetta Case (6x Booster Box)",
+   "prix": 643.49,
+   "var_7j": null,
+   "peu_fiable": false
+  },
+  {
+   "id": 887714,
+   "nom": "Origins Case (French)",
+   "prix": 640.57,
+   "var_7j": null,
+   "peu_fiable": false
+  },
+  {
+   "id": 897516,
+   "nom": "Radiance Case (6x Booster Box)",
+   "prix": 532.77,
+   "var_7j": null,
+   "peu_fiable": false
+  },
+  {
+   "id": 862801,
+   "nom": "Worlds Bundle 2025",
+   "prix": 490.74,
+   "var_7j": null,
+   "peu_fiable": false
+  }
+ ]
+}

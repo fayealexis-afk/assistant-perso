@@ -17,11 +17,21 @@ const T=[['h','Accueil'],['t','TCG'],['c','Collec.'],['b','Bourse'],['p','Patrim
 const SYM={microsoft:'MSFT',nvidia:'NVDA',apple:'AAPL',lighton:'ALTAI.PA',tesla:'TSLA',amazon:'AMZN',google:'GOOGL',alphabet:'GOOGL',meta:'META',bitcoin:'BTC-USD',ethereum:'ETH-USD',lvmh:'MC.PA',total:'TTE.PA',totalenergies:'TTE.PA',airbus:'AIR.PA'};
 let S={pos:[],watch:[],coll:[],apts:[],prefs:{sens:'normale',off:[]}},tab='h',P=null,msg='',L=null,AL=[],NW=[],CF={},LF=0,TC=null,CT=null,BL={},PK=null,U=null;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num=s=>parseFloat(String(s).replace(',','.')),eur=n=>Math.round(n||0).toLocaleString('fr-FR')+' €',sym=n=>SYM[n.toLowerCase().replace(/[^a-zà-ÿ0-9]/g,'')]||'';
-const find=(c,f)=>{const n=(f.nom||'').toLowerCase();return(S[c]||[]).find(x=>(f.s&&x.s==f.s)||(n&&(x.nom.toLowerCase().includes(n)||n.includes(x.nom.toLowerCase()))))};
-const Q=x=>L&&L.valeurs&&L.valeurs.find(y=>y.symbole==x),RT=()=>{const e=Q('EURUSD=X');return e?e.prix:1},cv=p=>{const q=Q(p.s);return q?q.prix:(p.cours||0)},toE=(v,x)=>{const q=Q(x);return q&&q.devise=='USD'?v/RT():v};
+const num=s=>parseFloat(String(s).replace(',','.')),eur=n=>Math.round(n||0).toLocaleString('fr-FR')+' €';
+const nz=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const find=(c,f)=>{const n=nz(f.nom||'');return(S[c]||[]).find(x=>(f.s&&x.s==f.s)||(n&&(nz(x.nom).includes(n)||n.includes(nz(x.nom)))))};
+const Q=x=>L&&L.valeurs&&L.valeurs.find(y=>y.symbole==x),RT=()=>{const e=Q('EURUSD=X');return e?e.prix:1},cv=p=>{const q=Q(p.s);return q?q.prix:(p.cours||p.px||0)},toE=(v,x)=>{const q=Q(x);return q&&q.devise=='USD'?v/RT():v};
 const nm=n=>n.replace(/^(les\s+actions?\s+(de|d['’])\s*|l['’]\s*|le\s+|la\s+|mon\s+|ma\s+)/i,'').trim();
 const AMT=v=>{v=String(v).replace(/\s/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return num(v)};
+function resSym(nom,s){
+ if(s&&s.trim())return s.trim().toUpperCase();
+ const clean=nz(nom).trim();
+ if(!clean)return '';
+ const k=clean.replace(/[^a-z0-9]/g,'');
+ if(SYM[k])return SYM[k];
+ const hit=L&&L.valeurs&&L.valeurs.find(y=>nz(y.nom).includes(clean)||clean.includes(nz(y.nom)));
+ return hit?hit.symbole:'';
+}
 function apt(t,w){if(!/appartement|studio|immeuble/i.test(t)&&!S.apts.some(a=>t.toLowerCase().includes(a.nom.split(' ')[0].toLowerCase())))return null;
  const K={loyer:/loyer[^\d]{0,40}(\d[\d\s.,]*)(k)?/i,frais:/(?:frais|comptable|notaire)[^\d]{0,40}(\d[\d\s.,]*)(k)?/i,taxe:/taxe[^\d]{0,40}(\d[\d\s.,]*)(k)?/i},f={};let rest=t;
  for(const k in K){const m=t.match(K[k]);if(m){f[k]=AMT(m[1].replace(/[\s.,]+$/,''))*(m[2]?1000:1);rest=rest.replace(m[0],' ')}}
@@ -34,33 +44,79 @@ function loc(t){t=t.replace(/[.!]$/,'');let m,w=(c,f,op='add')=>({actions:[{op,c
  const ap=apt(t,w);if(ap)return ap;
  if(m=t.match(/sensibilit[ée]\s+(haute|normale|basse)/i))return w('prefs',{sens:m[1].toLowerCase()},'update');
  if(m=t.match(/(désactive|active)\s+.*?(mouvement|plus haut|plus bas)/i))return w('prefs',{type:m[2].replace(' ','_'),actif:m[1]=='active'},'update');
- if(m=t.match(/(?:ajoute|mets?|suis)\s+(.+?)\s+(?:à|dans|sur)\s+(?:ma\s+)?(?:watchlist|liste)/i)){const n=nm(m[1]);return w('watch',{nom:n,s:sym(n)})}
+ if(m=t.match(/(?:ajoute|mets?|suis)\s+(.+?)\s+(?:à|dans|sur)\s+(?:ma\s+)?(?:watchlist|liste)/i)){const n=nm(m[1]);return w('watch',{nom:n,s:resSym(n)})}
  if(m=t.match(/(?:supprime|enlève|retire)\s+(.+?)\s+(?:de|du|des)\s+(?:ma\s+)?(watchlist|collection|portefeuille)/i))return w({watchlist:'watch',collection:'coll',portefeuille:'pos'}[m[2].toLowerCase()],{nom:nm(m[1])},'remove');
- if(m=t.match(/(acheter|ach[eè]t[ée]e?s?|vendu[es]?|vends|vendre)\s+(\d+(?:[.,]\d+)?)\s+(?:actions?\s+)?(?:(?:de|d['’])\s*)?(.+?)(?:\s+(?:à|a|@)\s*(\d+(?:[.,]\d+)?)\s*(?:€|euros?|\$|dollars?)?)?$/i)){const n=nm(m[3]),s=/vend/i.test(m[1])?-1:1;return w('pos',{nom:n,s:sym(n),q:s*num(m[2]),px:m[4]?num(m[4]):undefined})}
- if(m=t.match(/(?:ouvert|tiré|sorti|reçu|obtenu)\s+(?:une?\s+|la\s+|le\s+|des\s+)?(.+)$/i))return w('coll',{nom:m[1].trim(),q:1});
+ if(m=t.match(/(acheter|ach[eè]t[ée]e?s?|vendu[es]?|vends|vendre)\s+(\d+(?:[.,]\d+)?)\s+(?:actions?\s+)?(?:(?:de|d['’])\s*)?(.+?)(?:\s+(?:à|a|@)\s*(\d+(?:[.,]\d+)?)\s*(?:€|euros?|\$|dollars?)?)?$/i)){const n=nm(m[3]),s=/vend/i.test(m[1])?-1:1;return w('pos',{nom:n,s:resSym(n),q:s*num(m[2]),px:m[4]?num(m[4]):undefined})}
+ if(!/paquet|booster|trouv[ée]|valeur|qui vaut/i.test(t)&&(m=t.match(/(?:ouvert|tiré|sorti|reçu|obtenu)\s+(?:une?\s+|la\s+|le\s+|des\s+)?(.+)$/i)))return w('coll',{nom:m[1].trim(),q:1});
  if(m=t.match(/^(.+?)\s+(?:est à|vaut|cote)\s+(\d+(?:[.,]\d+)?)/i)){const f={nom:nm(m[1])},v=num(m[2]);return find('pos',f)?w('pos',{...f,cours:v},'update'):find('coll',f)?w('coll',{...f,val:v},'update'):null}
  return null}
-async function ia(t){if(!CF.gem)throw 0;const st=JSON.stringify({positions:S.pos.map(x=>x.nom),watchlist:S.watch.map(x=>x.nom),collection:S.coll.map(x=>x.nom),appartements:S.apts.map(x=>x.nom)});
- const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':CF.gem},body:JSON.stringify({generationConfig:{responseMimeType:'application/json',temperature:0.1},contents:[{parts:[{text:`Tu lis une phrase française d'un utilisateur qui gère actions, collection de cartes TCG, watchlist et appartements. Réponds UNIQUEMENT en JSON : {"actions":[{"op":"add|remove|update","c":"pos|watch|coll|apts","f":{}}],"rep":"phrase courte"}. Champs f : pos {nom,s (symbole Yahoo Finance, ex NVDA, ALTAI.PA),q (positif achat, négatif vente),px},watch {nom,s},coll {nom,q,val},apts {nom,prix,frais,loyer,taxe}. Pour update/remove, nom doit correspondre aux noms connus : ${st}. Ne rien inventer ; si tu n'es pas sûr du symbole, laisse s vide. Phrase : ${t}`}]}]})});
- return JSON.parse((await r.json()).candidates[0].content.parts[0].text)}
+async function ia(t){
+ if(!CF.gem)throw new Error('NO_KEY');
+ const st=JSON.stringify({positions:S.pos.map(x=>({nom:x.nom,s:x.s,q:x.q})),watchlist:S.watch.map(x=>({nom:x.nom,s:x.s})),collection:S.coll.map(x=>x.nom),appartements:S.apts.map(x=>x.nom),marche:(L&&L.valeurs||[]).map(x=>({s:x.symbole,nom:x.nom,prix:x.prix,dev:x.devise}))});
+ const hints=cands(t).slice(0,5).map(o=>({id:o.r[0],nom:o.r[1],prix:o.r[4]||o.r[5]}));
+ const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':CF.gem},body:JSON.stringify({generationConfig:{responseMimeType:'application/json',temperature:0.1},contents:[{parts:[{text:`Tu es l'assistant personnel d'un utilisateur qui gère bourse/crypto (pos, watch), collection de cartes TCG (coll) et appartements (apts). Transforme sa phrase en actions JSON strictes : {"actions":[{"op":"add|remove|update","c":"pos|watch|coll|apts","f":{}}],"rep":"réponse courte"}.
+Règles :
+- Si l'utilisateur ouvre un paquet/booster et trouve une carte TCG : crée une action add sur coll avec {nom, q:1, val (si un prix/valeur est mentionné ou correspond à un candidat TCG ci-dessous), id (si correspondance exacte)}.
+- Si l'utilisateur achète ou vend une action/crypto/stock : crée une action add sur pos avec {nom, s (symbole Yahoo Finance connu, ex NVDA, AAPL, MSFT, ALTAI.PA, BTC-USD), q (positif pour achat, négatif pour vente), px (prix unitaire si mentionné)}.
+- Pour update/remove, reprends un nom connu dans l'état. Ne rien inventer si tu n'es pas sûr.
+Candidats TCG proches : ${JSON.stringify(hints)}
+État & marché connus : ${st}
+Phrase : ${t}`}]}]})});
+ if(!res.ok)throw new Error('API_ERR');
+ const out=JSON.parse((await res.json()).candidates[0].content.parts[0].text);
+ if(out&&Array.isArray(out.actions)){
+  out.actions.forEach(a=>{if(a&&a.f&&(a.c=='pos'||a.c=='watch'))a.f.s=resSym(a.f.nom,a.f.s)});
+ }
+ return out;
+}
+function enrichAction(a){
+ if(!a||!a.f)return a;
+ if((a.c=='pos'||a.c=='watch')&&!a.f.s)a.f.s=resSym(a.f.nom,a.f.s);
+ if(a.c=='coll'&&!a.f.val&&!a.f.id&&CT){
+  const l=cands(a.f.nom);
+  if(l.length==1){const r=l[0].r;a.f.id=r[0];a.f.nom=r[1];a.f.foil=/foil|brillant/i.test(a.f.nom)}
+ }
+ return a;
+}
 function app(a){const{op,c,f}=a;if(c=='prefs'){if(f.sens)S.prefs.sens=f.sens;if(f.type){const o=S.prefs.off,i=o.indexOf(f.type);if(f.actif&&i>=0)o.splice(i,1);if(!f.actif&&i<0)o.push(f.type)}return}
  if(!S[c])return;const e=find(c,f);
  if(op=='remove'){if(e)S[c]=S[c].filter(x=>x!=e)}
  else if(c=='pos'&&op=='add'){if(e){e.q+=f.q;if(e.q<=0)S.pos=S.pos.filter(x=>x!=e);else if(f.px&&f.q>0)e.px=f.px}else if(f.q>0)S.pos.push({...f})}
  else if(op=='update'){if(e)Object.assign(e,{...f,nom:e.nom})}else if(!e)S[c].push({...f})}
-function lib(a){return(a.op=='remove'?'Retirer':a.op=='update'?'Modifier':'Ajouter')+' ('+LB[a.c]+') : '+Object.entries(a.f).filter(x=>x[1]!==undefined).map(x=>x[0]+' '+x[1]).join(', ')}
+function lib(a){
+ const f=a.f||{};
+ if(a.c=='pos'&&a.op=='add'){
+  const q=Q(f.s),refPx=f.px||(q?q.prix:0);
+  return `${f.q<0?'Vendre':'Acheter'} ${Math.abs(f.q||1)} ${esc(f.nom||'')}${f.s?' ('+esc(f.s)+')':''}${refPx?' à ~'+refPx+(q&&q.devise?' '+q.devise:' €'):''}`;
+ }
+ if(a.c=='coll'&&a.op=='add'){
+  const l=!f.id&&!f.val&&CT?cands(f.nom):[];
+  const est=f.val||(l[0]?((l[0].r[4]||l[0].r[5])+' € (Cardmarket)'):'');
+  return `Ajouter carte : ${esc(f.nom||'')}${est?' · '+est:''}`;
+ }
+ return(a.op=='remove'?'Retirer':a.op=='update'?'Modifier':'Ajouter')+' ('+LB[a.c]+') : '+Object.entries(f).filter(x=>x[1]!==undefined).map(x=>x[0]+' '+x[1]).join(', ')
+}
 async function send(){const q=$('q'),t=q.value.trim();if(!t)return;q.value='';if(cfgcmd(t))return;
  if(PK){const m=t.match(/\b([1-5])\b/)||(/premi/i.test(t)?[0,1]:/deuxi/i.test(t)?[0,2]:/troisi/i.test(t)?[0,3]:null);if(/aucune|non/i.test(t))return pick(-1);if(m&&m[1]<=PK.l.length)return pick(m[1]-1)}
  if(!P&&!PK&&/^(annule|annuler|défaire|retour)/i.test(t)){if(U){S=JSON.parse(U);U=null;msg='Dernière action annulée.';return save()}msg='Rien à annuler.';return ui()}
  if(P&&/^(oui|ok|d['’]accord|vas-y|confirme)/i.test(t))return yes();if(P&&/^(non|annule)/i.test(t))return no();
- msg='…';ui();let r=loc(t);if(!r)try{r=await ia(t)}catch(e){msg='Je n’ai pas compris cette phrase, et l’IA n’est pas disponible ici.';ui();return}
- if(r&&r.actions&&r.actions.length){P=r.actions;msg=''}else msg=(r&&r.rep)||'Je n’ai pas compris.';ui()}
-function mic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){msg='Micro non disponible ici : utilise le micro du clavier.';ui();return}
- const r=new SR();r.lang='fr-FR';r.onresult=e=>{$('q').value=e.results[0][0].transcript;send()};r.onerror=()=>{msg='Micro bloqué ici : utilise le micro du clavier.';ui()};r.onend=()=>$('mic').classList.remove('on');$('mic').classList.add('on');try{r.start()}catch(e){}}
+ msg='…';ui();let r=loc(t);
+ if(!r)try{r=await ia(t)}catch(e){msg=e&&e.message=='NO_KEY'?'Clé Gemini absente : envoie « clé gemini TA_CLE » pour activer l’IA.':'Je n’ai pas pu joindre Gemini pour cette phrase.';ui();return}
+ if(r&&r.actions&&r.actions.length){P=r.actions.map(enrichAction);msg=r.rep||''}else msg=(r&&r.rep)||'Je n’ai pas compris.';ui()}
+function mic(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$('q').focus();msg='Micro web indisponible dans l’app : appuie sur le micro du clavier iPhone.';ui();return}
+ const r=new SR();r.lang='fr-FR';
+ r.onresult=e=>{$('q').value=e.results[0][0].transcript;send()};
+ r.onerror=()=>{$('q').focus();msg='Micro bloqué ici : utilise le micro du clavier iPhone.';ui()};
+ r.onend=()=>$('mic').classList.remove('on');
+ $('mic').classList.add('on');
+ try{r.start()}catch(e){$('q').focus();msg='Utilise le micro du clavier iPhone.';ui()}
+}
 function tot(){const v=S.pos.reduce((a,p)=>a+toE(p.q*cv(p),p.s),0),c=S.coll.reduce((a,x)=>a+cval(x)*(x.q||1),0),im=S.apts.reduce((a,x)=>a+(x.prix||0),0);return{v,c,im,l:S.apts.reduce((a,x)=>a+(x.loyer||0),0)}}
 const cp=x=>{if(!x.id||!CT)return 0;const r=CT.p.find(y=>y[0]==x.id);return r?(x.foil&&r[5]?r[5]:r[4]||r[5]):0},cval=x=>x.val||cp(x),ag=()=>L&&L.maj?(Date.now()-Date.parse(L.maj))/36e5:0;
-const STOP=/^(une?|des?|du|d|l|la|le|les|mon|ma|mes|signee?s?|signature|overnumbered|ovn|alt|alternative|alternate|foil|brillante?|showcase|carte|cartes|origins|spiritforged|unleashed|vendetta|j|ai)$/;
-function cands(nom){if(!CT)return[];const nz=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),tk=nz(nom).split(/[^a-z0-9]+/).filter(w=>w&&!STOP.test(w));if(!tk.length)return[];
+const STOP=/^(une?|des?|du|d|l|la|le|les|mon|ma|mes|signee?s?|signature|overnumbered|ovn|alt|alternative|alternate|foil|brillante?|showcase|carte|cartes|origins|spiritforged|unleashed|vendetta|j|ai|paquet|booster|trouve|trouvee|qui|vaut|argent)$/;
+function cands(nom){if(!CT)return[];const tk=nz(nom).split(/[^a-z0-9]+/).filter(w=>w&&w.length>1&&!STOP.test(w));if(!tk.length)return[];
  const hint=/sign|overnumbered|ovn|alt|showcase/i.test(nom),g={};CT.p.forEach(r=>{if(r[3])(g[r[2]+'-'+r[3]]=g[r[2]+'-'+r[3]]||[]).push(r)});
  const m=CT.p.filter(r=>tk.every(w=>nz(r[1]).includes(w)));m.sort((a,b)=>hint?(b[4]||b[5])-(a[4]||a[5]):a[1].localeCompare(b[1]));
  return m.slice(0,5).map(r=>{const gr=(g[r[2]+'-'+r[3]]||[r]).slice().sort((a,b)=>(b[4]||b[5])-(a[4]||a[5]));return{r,n:gr.length,rang:gr.indexOf(r)+1}})}
@@ -81,7 +137,7 @@ async function sync(){if(!CF.tok||!CF.repo)return;const u={};BASE.forEach(([s,n]
 async function yes(){U=JSON.stringify(S);P.forEach(app);P=null;msg='C’est enregistré.';const it=S.coll.find(x=>!x.id&&!x.val&&!x.skip);if(it){const l=cands(it.nom);if(l.length)PK={it,l};else if(CT)it.skip=1}await save()}function no(){P=null;msg='Annulé.';ui()}
 async function save(){try{localStorage.setItem('etat',JSON.stringify(S))}catch(e){msg='Enregistrement impossible.'}sync();ui()}
 function ui(){$('nav').innerHTML=T.map(x=>`<button class="${x[0]==tab?'on':''}" onclick="tab='${x[0]}';ui()">${x[1]}</button>`).join('');
- $('bub').innerHTML=PK?`<div class="c" style="border:1px solid var(--a)"><b>Quelle version est-ce ?</b>${PK.l.map((o,i)=>`<div class="r"><span>${i+1}. ${esc(o.r[1])}<br><span class="m">${eur(o.r[4]||o.r[5])}${o.r[4]?'':' (foil)'} · version ${o.rang}/${o.n} par le prix</span></span><button style="min-height:36px" onclick="pick(${i})">Oui</button></div>`).join('')}<div class="row" style="margin-top:8px"><button class="s" onclick="pick(-1)">Aucune</button></div></div>`:P?`<div class="c" style="border:1px solid var(--a)"><b>Confirmer ?</b> ${P.map(a=>esc(lib(a))).join(' · ')}<div class="row" style="margin-top:8px"><button onclick="yes()">Oui</button><button class="s" onclick="no()">Non</button></div></div>`:msg?`<div class="c">${esc(msg)}</div>`:'';
+ $('bub').innerHTML=PK?`<div class="c" style="border:1px solid var(--a)"><b>Quelle version est-ce ?</b>${PK.l.map((o,i)=>`<div class="r"><span>${i+1}. ${esc(o.r[1])}<br><span class="m">${eur(o.r[4]||o.r[5])}${o.r[4]?'':' (foil)'} · version ${o.rang}/${o.n} par le prix</span></span><button style="min-height:36px" onclick="pick(${i})">Oui</button></div>`).join('')}<div class="row" style="margin-top:8px"><button class="s" onclick="pick(-1)">Aucune</button></div></div>`:P?`<div class="c" style="border:1px solid var(--a)"><b>Confirmer ?</b> ${P.map(a=>lib(a)).join(' · ')}<div class="row" style="margin-top:8px"><button onclick="yes()">Oui</button><button class="s" onclick="no()">Non</button></div></div>`:msg?`<div class="c">${esc(msg)}</div>`:'';
  const v=S.pos.reduce((a,p)=>a+toE(p.q*cv(p),p.s),0),c=S.coll.reduce((a,x)=>a+cval(x)*(x.q||1),0),im=S.apts.reduce((a,x)=>a+(x.prix||0),0),R=(a,b)=>`<div class="r"><span>${a}</span><span>${b}</span></div>`,H=(t,p)=>`<span class="m">${p}</span><h1>${t}</h1>`,E=t=>`<span class="m">${t}</span>`;
  let h='';
  if(tab=='h')h=H('Bonjour',new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))+`<div class="c" style="background:var(--v);color:#fff"><span class="pill" style="background:#fff;color:#2B1B7A">PATRIMOINE</span><div class="big" style="font-size:30px;margin:10px 0 2px">${eur(v+c+im)}</div><span style="font-size:12px">Actions ${eur(v)} · Collection ${eur(c)} · Immobilier ${eur(im)}</span></div>

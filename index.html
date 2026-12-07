@@ -12,11 +12,12 @@ main{max-width:520px;margin:0 auto;padding:18px 18px 190px}h1{font-size:30px;fon
 input{flex:1;min-width:0;box-sizing:border-box;background:var(--c);color:var(--t);border:1px solid #3a3d58;border-radius:16px;padding:12px;font:inherit;min-height:48px}
 button{min-height:48px;border:0;border-radius:16px;padding:0 16px;font:inherit;font-weight:800;background:var(--a);color:var(--ak)}button.s{background:var(--c);color:var(--t)}#mic.on{background:var(--dn);color:#fff}.hide{display:none}
 .cimg{width:54px;height:76px;object-fit:cover;border-radius:10px;background:#121322;flex:0 0 auto}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#262942;color:var(--a);margin-right:6px}
 nav{position:fixed;left:0;right:0;bottom:0;background:#14162A;display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}nav button{flex:1;background:transparent;color:var(--m);font-size:11px;min-height:48px;padding:0 2px;border-radius:14px}nav button.on{background:var(--a);color:var(--ak)}
 </style></head><body><main id="v"></main><div class="dock"><div id="bub"></div><div class="row"><input id="q" placeholder="Pose une question ou dis ce que tu as fait…" onkeydown="if(event.key=='Enter')send()"><button id="mic" onclick="mic()" title="Enregistrer avec le micro" style="padding:0 14px">🎙</button><button onclick="send()">Envoyer</button></div></div><nav id="nav"></nav><script>
 const T=[['h','Accueil'],['t','TCG'],['c','Collec.'],['b','Bourse'],['p','Patrim.']],LB={pos:'position',watch:'watchlist',coll:'collection',apts:'appartement',prefs:'réglage'};
 const SYM={microsoft:'MSFT',nvidia:'NVDA',apple:'AAPL',lighton:'ALTAI.PA',tesla:'TSLA',amazon:'AMZN',google:'GOOGL',alphabet:'GOOGL',meta:'META',bitcoin:'BTC-USD',ethereum:'ETH-USD',lvmh:'MC.PA',total:'TTE.PA',totalenergies:'TTE.PA',airbus:'AIR.PA'};
-let S={pos:[],watch:[],coll:[],apts:[],prefs:{sens:'normale',off:[]}},tab='h',P=null,msg='',L=null,AL=[],NW=[],CF={},LF=0,TC=null,CT=null,BL={},PK=null,U=null,MR=null,MC=[];
+let S={pos:[],watch:[],coll:[],apts:[],prefs:{sens:'normale',off:[],ntfyTopic:'',ntfyServer:'https://ntfy.sh',ntfyMacro:true,ntfyStocks:true}},tab='h',P=null,msg='',L=null,AL=[],NW=[],CF={},LF=0,TC=null,CT=null,BL={},PK=null,U=null,MR=null,MC=[];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>{const s=String(u||'').trim();return /^https:\/\//i.test(s)?s:''};
 const num=s=>parseFloat(String(s).replace(',','.')),eur=n=>Math.round(n||0).toLocaleString('fr-FR')+' €';
@@ -25,6 +26,7 @@ const find=(c,f)=>{const n=nz(f.nom||'');return(S[c]||[]).find(x=>(f.s&&x.s==f.s
 const Q=x=>L&&L.valeurs&&L.valeurs.find(y=>y.symbole==x),RT=()=>{const e=Q('EURUSD=X');return e?e.prix:1},cv=p=>{const q=Q(p.s);return q?q.prix:(p.cours||p.px||0)},toE=(v,x)=>{const q=Q(x);return q&&q.devise=='USD'?v/RT():v};
 const nm=n=>n.replace(/^(les\s+actions?\s+(de|d['’])\s*|l['’]\s*|le\s+|la\s+|mon\s+|ma\s+)/i,'').trim();
 const AMT=v=>{v=String(v).replace(/\s/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return num(v)};
+function ensurePrefs(){if(!S.prefs||typeof S.prefs!='object')S.prefs={sens:'normale',off:[],ntfyTopic:'',ntfyServer:'https://ntfy.sh',ntfyMacro:true,ntfyStocks:true};if(!Array.isArray(S.prefs.off))S.prefs.off=[];if(typeof S.prefs.ntfyTopic!='string')S.prefs.ntfyTopic='';if(!S.prefs.ntfyServer)S.prefs.ntfyServer='https://ntfy.sh';if(S.prefs.ntfyMacro===undefined)S.prefs.ntfyMacro=true;if(S.prefs.ntfyStocks===undefined)S.prefs.ntfyStocks=true}
 function resSym(nom,s){
  if(s&&s.trim())return s.trim().toUpperCase();
  const clean=nz(nom).trim();
@@ -53,7 +55,8 @@ function buildContext(){
   watchlist:S.watch.map(x=>({nom:x.nom,s:x.s})),
   collection:S.coll.map(x=>({nom:x.nom,q:x.q,val:x.val,img:x.img})),
   appartements:S.apts.map(x=>({nom:x.nom,prix:x.prix,loyer:x.loyer})),
-  marche:(L&&L.valeurs||[]).slice(0,25).map(x=>({s:x.symbole,nom:x.nom,prix:x.prix,dev:x.devise}))
+  marche:(L&&L.valeurs||[]).slice(0,25).map(x=>({s:x.symbole,nom:x.nom,prix:x.prix,dev:x.devise})),
+  actualites:(NW||[]).slice(-10).map(n=>({titre:n.titre,nom:n.nom,source:n.source,date:n.date||n.envoye||''}))
  });
 }
 function extractJsonBlock(txt){
@@ -94,7 +97,7 @@ async function ia(t,audioBlob){
  if(!key)throw new Error('Clé Gemini manquante. Envoie : clé gemini TA_CLE');
  const st=buildContext();
  const hints=audioBlob?[]:cands(t).slice(0,5).map(o=>({id:o.r[0],nom:o.r[1],prix:o.r[4]||o.r[5]}));
- const needWeb=!audioBlob&&/carte|tcg|riftbound|rebirth|collection|teemo|timo|ggs|foil|signature|cardmarket/i.test(t||'');
+ const needWeb=!audioBlob&&/carte|tcg|riftbound|rebirth|collection|teemo|timo|ggs|foil|signature|cardmarket|news|actu|macro|geopolit|taux|banque|fed|bce|petrole|guerre|inflation|portfolio|watchlist|action|bourse/i.test(t||'');
  const prompt=audioBlob
   ?`Transcris l'enregistrement audio (en français ou en anglais) et traite la demande de l'utilisateur. Vérifie l'orthographe exacte des cartes/personnages (ex: Teemo, pas Timo) et cherche sur le web si nécessaire. Réponds UNIQUEMENT en JSON valide : {"transcript":"texte transcrit","actions":[{"op":"add|remove|update","c":"pos|watch|coll|apts","f":{}}],"rep":"réponse courte en français"}.
 - Si c'est une question ou demande d'analyse : laisse "actions": [] et réponds dans "rep".
@@ -102,7 +105,7 @@ async function ia(t,audioBlob){
 - Si l'utilisateur ajoute une carte TCG/Rebirth/Riftbound : action "add" sur "coll" avec {nom (orthographe officielle vérifiée), q:1, val (prix estimé si trouvé, sinon null), id, img (URL https directe d'image de carte si trouvée, sinon "")}.
 - Si l'utilisateur ajoute/modifie/vend un appartement : action sur "apts" avec {nom, prix, frais, loyer, taxe}.
 Contexte utilisateur & marché : ${st}`
-  :`Tu es l'assistant personnel de l'utilisateur (bourse/crypto, cartes TCG/Riftbound/Rebirth, collection, appartements). Utilise la recherche Google quand l'utilisateur mentionne une carte, une extension/jeu (comme Rebirth ou Riftbound), une orthographe incertaine (ex: Timo -> Teemo GGS) ou demande des infos/images récentes. Réponds UNIQUEMENT en JSON valide : {"actions":[{"op":"add|remove|update","c":"pos|watch|coll|apts","f":{}}],"rep":"réponse claire en français"}.
+  :`Tu es l'assistant personnel de l'utilisateur (bourse/crypto, cartes TCG/Riftbound/Rebirth, collection, appartements). Utilise la recherche Google quand l'utilisateur mentionne une carte, une extension/jeu (comme Rebirth ou Riftbound), une orthographe incertaine (ex: Timo -> Teemo GGS), des actualités géopolitiques/macroéconomiques pouvant impacter les marchés ou des news sur son portfolio/watchlist. Réponds UNIQUEMENT en JSON valide : {"actions":[{"op":"add|remove|update","c":"pos|watch|coll|apts","f":{}}],"rep":"réponse claire en français"}.
 - Si c'est une question ou demande d'analyse/explication (en français ou anglais) : laisse "actions": [] et réponds utilement dans "rep".
 - Si l'utilisateur ajoute/achète/vend une position ou watchlist : action sur "pos" ou "watch" avec {nom, s (symbole Yahoo Finance si connu), q (positif achat, négatif vente), px}.
 - Si l'utilisateur ajoute une carte à sa collection : action "add" sur "coll" avec {nom (nom exact vérifié sur le web), q:1, val (valeur estimée en euros si connue), id, img (URL https directe de l'image de la carte si trouvée, sinon "")}.
@@ -138,7 +141,7 @@ function enrichAction(a){
  }
  return a;
 }
-function app(a){const{op,c,f}=a;if(c=='prefs'){if(f.sens)S.prefs.sens=f.sens;if(f.type){const o=S.prefs.off,i=o.indexOf(f.type);if(f.actif&&i>=0)o.splice(i,1);if(!f.actif&&i<0)o.push(f.type)}return}
+function app(a){const{op,c,f}=a;if(c=='prefs'){ensurePrefs();if(f.sens)S.prefs.sens=f.sens;if(f.type){const o=S.prefs.off,i=o.indexOf(f.type);if(f.actif&&i>=0)o.splice(i,1);if(!f.actif&&i<0)o.push(f.type)}if(f.ntfyTopic!==undefined)S.prefs.ntfyTopic=String(f.ntfyTopic||'').trim();if(f.ntfyServer)S.prefs.ntfyServer=safeUrl(f.ntfyServer)||'https://ntfy.sh';if(f.ntfyMacro!==undefined)S.prefs.ntfyMacro=!!f.ntfyMacro;if(f.ntfyStocks!==undefined)S.prefs.ntfyStocks=!!f.ntfyStocks;return}
  if(!S[c])return;const e=find(c,f);
  if(op=='remove'){if(e)S[c]=S[c].filter(x=>x!=e)}
  else if(c=='pos'&&op=='add'){if(e){e.q+=f.q;if(e.q<=0)S.pos=S.pos.filter(x=>x!=e);else if(f.px&&f.q>0)e.px=f.px}else if(f.q>0)S.pos.push({...f})}
@@ -160,7 +163,7 @@ function lib(a){
 async function send(){
  const q=$('q'),t=q.value.trim();if(!t)return;q.value='';if(cfgcmd(t))return;
  if(PK){const m=t.match(/\b([1-5])\b/)||(/premi/i.test(t)?[0,1]:/deuxi/i.test(t)?[0,2]:/troisi/i.test(t)?[0,3]:null);if(/aucune|non/i.test(t))return pick(-1);if(m&&m[1]<=PK.l.length)return pick(m[1]-1)}
- if(!P&&!PK&&/^(annule|annuler|défaire|retour)/i.test(t)){if(U){S=JSON.parse(U);U=null;msg='Dernière action annulée.';return save()}msg='Rien à annuler.';return ui()}
+ if(!P&&!PK&&/^(annule|annuler|défaire|retour)/i.test(t)){if(U){S=JSON.parse(U);ensurePrefs();U=null;msg='Dernière action annulée.';return save()}msg='Rien à annuler.';return ui()}
  if(P&&/^(oui|ok|d['’]accord|vas-y|confirme)/i.test(t))return yes();
  if(P&&/^(non|annule)/i.test(t))return no();
  msg='Gemini réfléchit…';ui();
@@ -207,6 +210,78 @@ async function mic(){
   ui();
  }
 }
+function getTrackedTickers(){
+ const set=new Map();
+ [...S.pos,...S.watch].forEach(x=>{
+  if(x&&x.s){const sym=String(x.s).trim().toUpperCase();if(sym)set.set(sym,x.nom||sym)}
+ });
+ return Array.from(set.entries()).map(([sym,nom])=>({sym,nom}));
+}
+function matchTrackedStock(item){
+ const tracked=getTrackedTickers();
+ const blob=nz(`${item.symbole||''} ${item.nom||''} ${item.titre||''}`);
+ for(const t of tracked){
+  const sLow=nz(t.sym);
+  const nLow=nz(t.nom);
+  if((sLow&&blob.includes(sLow))||(nLow&&nLow.length>2&&blob.includes(nLow)))return t;
+ }
+ return null;
+}
+function isMacroNews(item){
+ const blob=nz(`${item.titre||''} ${item.categorie||''} ${item.type||''} ${item.source||''}`);
+ return /fed|bce|ecb|taux|inflation|cpi|pce|emploi|nfp|pib|gdp|geopolit|guerre|detroit|petrole|opep|douane|tarif|sanction|banque centrale|marche|indices|wall street|cac 40|s&p|nasdaq/i.test(blob);
+}
+async function pushNtfy(title,body,tags,priority,clickUrl){
+ ensurePrefs();
+ const topic=(S.prefs.ntfyTopic||'').trim();
+ if(!topic)throw new Error('Topic ntfy non configuré. Envoie : topic ntfy TON_TOPIC');
+ const base=(safeUrl(S.prefs.ntfyServer)||'https://ntfy.sh').replace(/\/+$/,'');
+ const cleanTitle=nz(String(title||'Alerte Bourse')).replace(/[^\x20-\x7E]/g,' ').trim()||'Alerte Bourse';
+ const headers={
+  'Title':cleanTitle,
+  'Priority':String(priority||'default'),
+  'Tags':String(tags||'chart_with_upwards_trend')
+ };
+ if(safeUrl(clickUrl))headers['Click']=safeUrl(clickUrl);
+ const res=await fetch(`${base}/${encodeURIComponent(topic)}`,{
+  method:'POST',
+  headers,
+  body:String(body||'').slice(0,3800)
+ });
+ if(!res.ok)throw new Error('Erreur ntfy HTTP '+res.status);
+}
+async function sendNtfyDigest(mode){
+ try{
+  ensurePrefs();
+  if(!S.prefs.ntfyTopic){msg='Configure d’abord ton topic : topic ntfy TON_TOPIC';ui();return}
+  const tracked=getTrackedTickers();
+  const stockHits=[];
+  const macroHits=[];
+  (NW||[]).slice().reverse().forEach(n=>{
+   const hit=matchTrackedStock(n);
+   if(hit&&stockHits.length<5)stockHits.push({...n,matchedSym:hit.sym,matchedName:hit.nom});
+   else if(isMacroNews(n)&&macroHits.length<5)macroHits.push(n);
+  });
+  if(mode==='stocks'){
+   if(!stockHits.length){msg='Aucune news récente trouvée pour ton portfolio ou ta watchlist.';ui();return}
+   const lines=stockHits.map(x=>`• [${x.matchedSym}] ${x.titre}${x.source?' ('+x.source+')':''}`);
+   await pushNtfy('News Portfolio & Watchlist',lines.join('\n'),'chart_with_upwards_trend,briefcase','default',safeUrl(stockHits[0].lien));
+   msg=`Envoyé ${stockHits.length} news portfolio/watchlist sur ntfy (${S.prefs.ntfyTopic}).`;
+  }else if(mode==='macro'){
+   const list=macroHits.length?macroHits:(NW||[]).slice(-4).reverse();
+   if(!list.length){msg='Aucune news globale disponible pour le moment.';ui();return}
+   const lines=list.map(x=>`• ${x.titre}${x.source?' ('+x.source+')':''}`);
+   await pushNtfy('Infos Macro & Marchés',lines.join('\n'),'globe_with_meridians,warning','high',safeUrl(list[0].lien));
+   msg=`Envoyé ${list.length} infos globales marchés sur ntfy (${S.prefs.ntfyTopic}).`;
+  }else{
+   await pushNtfy('Test Alertes Bourse & Macro',`Suivi actif : ${tracked.length} valeur(s) portfolio/watchlist.`,'bell,white_check_mark','default','');
+   msg=`Notification test envoyée sur ${S.prefs.ntfyServer}/${S.prefs.ntfyTopic}.`;
+  }
+ }catch(e){
+  msg=(e&&e.message)||'Échec envoi ntfy.';
+ }
+ ui();
+}
 function tot(){const v=S.pos.reduce((a,p)=>a+toE(p.q*cv(p),p.s),0),c=S.coll.reduce((a,x)=>a+cval(x)*(x.q||1),0),im=S.apts.reduce((a,x)=>a+(x.prix||0),0);return{v,c,im,l:S.apts.reduce((a,x)=>a+(x.loyer||0),0)}}
 const cp=x=>{if(!x.id||!CT)return 0;const r=CT.p.find(y=>y[0]==x.id);return r?(x.foil&&r[5]?r[5]:r[4]||r[5]):0},cval=x=>x.val||cp(x),ag=()=>L&&L.maj?(Date.now()-Date.parse(L.maj))/36e5:0;
 const STOP=/^(une?|des?|du|d|l|la|le|les|mon|ma|mes|signee?s?|signature|overnumbered|ovn|alt|alternative|alternate|foil|brillante?|showcase|carte|cartes|origins|spiritforged|unleashed|vendetta|rebirth|riftbound|j|ai|paquet|booster|trouve|trouvee|qui|vaut|argent)$/;
@@ -216,21 +291,24 @@ function cands(nom){if(!CT)return[];const tk=nz(nom).split(/[^a-z0-9]+/).filter(
  return m.slice(0,5).map(r=>{const gr=(g[r[2]+'-'+r[3]]||[r]).slice().sort((a,b)=>(b[4]||b[5])-(a[4]||a[5]));return{r,n:gr.length,rang:gr.indexOf(r)+1}})}
 function pick(i){const{it,l}=PK;PK=null;if(i>=0){const r=l[i].r;it.foil=/foil|brillant/i.test(it.nom);it.id=r[0];it.nom=r[1];msg='Associée à Cardmarket.'}else{it.skip=1;msg='D’accord, dis-moi sa valeur quand tu veux.'}save()}
 function cfgcmd(t){let m;const sv=(k,v,l)=>{CF[k]=v;try{localStorage.setItem('cfg',JSON.stringify(CF))}catch(e){}msg=l+' enregistré sur ce téléphone.';ui();return true};
+ ensurePrefs();
  if(m=t.match(/cl[ée]\s+gemini\s*(?:est|:)?\s*(\S{20,})/i))return sv('gem',m[1],'Clé Gemini');
  if(m=t.match(/(?:jeton|token)\s+github\s*(?:est|:)?\s*(\S{20,})/i))return sv('tok',m[1],'Jeton GitHub');
  if(m=t.match(/d[ée]p[oô]t\s*(?:est|:)?\s*([\w.-]+\/[\w.-]+)/i))return sv('repo',m[1],'Dépôt');
+ if(m=t.match(/topic\s+ntfy\s*(?:est|:)?\s*([A-Za-z0-9._-]{2,80})/i)){S.prefs.ntfyTopic=m[1].trim();msg='Topic ntfy enregistré : '+S.prefs.ntfyTopic;save();return true}
+ if(m=t.match(/serveur\s+ntfy\s*(?:est|:)?\s*(https:\/\/\S+)/i)){S.prefs.ntfyServer=safeUrl(m[1])||'https://ntfy.sh';msg='Serveur ntfy enregistré : '+S.prefs.ntfyServer;save();return true}
  if(/sauvegarde|exporte/i.test(t)){const j=JSON.stringify(S);(navigator.clipboard?navigator.clipboard.writeText(j):Promise.reject()).then(()=>{msg='Copié. Colle-le dans une note pour le garder.';ui()}).catch(()=>{msg=j;ui()});return true}
- if(t[0]=='{')try{const j=JSON.parse(t);if(j.pos&&j.prefs){S=Object.assign(S,j);msg='Données restaurées.';save();return true}}catch(e){}
+ if(t[0]=='{')try{const j=JSON.parse(t);if(j.pos&&j.prefs){S=Object.assign(S,j);ensurePrefs();msg='Données restaurées.';save();return true}}catch(e){}
  return false}
 const BASE=[['^GSPC','S&P 500'],['^IXIC','Nasdaq Composite'],['^DJI','Dow Jones'],['^FCHI','CAC 40'],['^GDAXI','DAX'],['GC=F','Or'],['CL=F','Pétrole WTI'],['BTC-USD','Bitcoin'],['ETH-USD','Ethereum'],['EURUSD=X','EUR/USD']];
-async function sync(){if(!CF.tok||!CF.repo)return;const u={};BASE.forEach(([s,n])=>u[s]=n);[...S.watch,...S.pos].forEach(x=>{if(x.s)u[x.s]=x.nom});
- const body={sensibilite:S.prefs.sens,types_off:S.prefs.off,valeurs:Object.entries(u).map(([symbole,nom])=>({symbole,nom}))},k=JSON.stringify(body);if(k==localStorage.getItem('sync'))return;
+async function sync(){if(!CF.tok||!CF.repo)return;ensurePrefs();const u={};BASE.forEach(([s,n])=>u[s]=n);[...S.watch,...S.pos].forEach(x=>{if(x.s)u[x.s]=x.nom});
+ const body={sensibilite:S.prefs.sens,types_off:S.prefs.off,ntfy_topic:S.prefs.ntfyTopic,ntfy_server:S.prefs.ntfyServer,ntfy_macro:S.prefs.ntfyMacro,ntfy_stocks:S.prefs.ntfyStocks,valeurs:Object.entries(u).map(([symbole,nom])=>({symbole,nom}))},k=JSON.stringify(body);if(k==localStorage.getItem('sync'))return;
  const h={Authorization:'Bearer '+CF.tok,Accept:'application/vnd.github+json'},api='https://api.github.com/repos/'+CF.repo;
  try{const cur=await(await fetch(api+'/contents/watchlist.json',{headers:h})).json(),r=await fetch(api+'/contents/watchlist.json',{method:'PUT',headers:h,body:JSON.stringify({message:'maj liste (app)',content:btoa(unescape(encodeURIComponent(JSON.stringify(body,null,1)))),sha:cur.sha})});
   if(!r.ok)throw 0;await fetch(api+'/actions/workflows/monitor.yml/dispatches',{method:'POST',headers:h,body:JSON.stringify({ref:'main'})});localStorage.setItem('sync',k)}catch(e){msg='Synchronisation avec le robot impossible (jeton ou dépôt ?).';ui()}}
 async function yes(){U=JSON.stringify(S);P.forEach(app);P=null;msg='C’est enregistré.';const it=S.coll.find(x=>!x.id&&!x.val&&!x.skip);if(it){const l=cands(it.nom);if(l.length)PK={it,l};else if(CT)it.skip=1}await save()}function no(){P=null;msg='Annulé.';ui()}
 async function save(){try{localStorage.setItem('etat',JSON.stringify(S))}catch(e){msg='Enregistrement impossible.'}sync();ui()}
-function ui(){$('nav').innerHTML=T.map(x=>`<button class="${x[0]==tab?'on':''}" onclick="tab='${x[0]}';ui()">${x[1]}</button>`).join('');
+function ui(){ensurePrefs();$('nav').innerHTML=T.map(x=>`<button class="${x[0]==tab?'on':''}" onclick="tab='${x[0]}';ui()">${x[1]}</button>`).join('');
  $('bub').innerHTML=PK?`<div class="c" style="border:1px solid var(--a)"><b>Quelle version est-ce ?</b>${PK.l.map((o,i)=>`<div class="r"><span>${i+1}. ${esc(o.r[1])}<br><span class="m">${eur(o.r[4]||o.r[5])}${o.r[4]?'':' (foil)'} · version ${o.rang}/${o.n} par le prix</span></span><button style="min-height:36px" onclick="pick(${i})">Oui</button></div>`).join('')}<div class="row" style="margin-top:8px"><button class="s" onclick="pick(-1)">Aucune</button></div></div>`:P?`<div class="c" style="border:1px solid var(--a)"><b>Confirmer ?</b> ${P.map(a=>lib(a)).join(' · ')}<div class="row" style="margin-top:8px"><button onclick="yes()">Oui</button><button class="s" onclick="no()">Non</button></div></div>`:msg?`<div class="c">${esc(msg)}</div>`:'';
  const v=S.pos.reduce((a,p)=>a+toE(p.q*cv(p),p.s),0),c=S.coll.reduce((a,x)=>a+cval(x)*(x.q||1),0),im=S.apts.reduce((a,x)=>a+(x.prix||0),0),R=(a,b)=>`<div class="r"><span>${a}</span><span>${b}</span></div>`,H=(t,p)=>`<span class="m">${p}</span><h1>${t}</h1>`,E=t=>`<span class="m">${t}</span>`;
  let h='';
@@ -241,12 +319,17 @@ function ui(){$('nav').innerHTML=T.map(x=>`<button class="${x[0]==tab?'on':''}" 
  if(tab=='t'){const al=AL.filter(a=>String(a.symbole).startsWith('tcg:')).slice(-5).reverse();
  h=H('Riftbound',TC?'Données Cardmarket du '+TC.maj:'Cardmarket')+(TC?`<div class="c"><h2>Suivi</h2>${R('Produits suivis',TC.nb_suivis)}${R('Jours d’historique',TC.jours_historique)}<span class="m">Le prix tendance Cardmarket n’est pas un prix de vente réel. Les statistiques propres à chaque produit se débloquent après 30 jours de relevés.</span></div><div class="c"><h2>Scellés les plus chers</h2>${TC.scelles.slice(0,8).map(x=>R(esc(x.nom)+(x.peu_fiable?' <span class="m">(prix peu fiable)</span>':''),`<b>${eur(x.prix)}</b>${x.var_7j!=null?` <span class="${x.var_7j>=0?'up':'dn'}">${x.var_7j} %</span>`:''}`)).join('')}</div>`:'<div class="c"><span class="m">Pas encore de données TCG : lance le robot une fois.</span></div>')+`<div class="c"><h2>Alertes TCG</h2>${al.length?al.map(a=>`<div class="r"><b>${esc(a.titre)}</b></div><span class="m">${esc(a.envoye.slice(0,10))}${/^https:\/\//.test(a.lien)?` · <a href="${esc(a.lien)}" style="color:var(--a)">Cardmarket</a>`:''}</span><details><summary class="m">Détail</summary><span class="m" style="white-space:pre-line">${esc(a.texte)}</span></details>`).join(''):'<span class="m">Aucune alerte TCG pour l’instant.</span>'}</div>`}
  if(tab=='c')h=H('Ma collection','Dis « j’ai ouvert une Jinx signée d’Origins »')+`<div class="c">${R('Valeur estimée',`<b class="up">${eur(c)}</b>`)}</div><div class="c">${S.coll.length?S.coll.map(x=>{const u=safeUrl(x.img);return `<div class="r" style="justify-content:flex-start;gap:12px">${u?`<img class="cimg" src="${esc(u)}" alt="${esc(x.nom)}" loading="lazy" onerror="this.style.display='none'">`:''}<div style="flex:1;min-width:0"><b>${esc(x.nom)}</b>${x.q&&x.q>1?` <span class="m">×${x.q}</span>`:''}<br><span class="m">${cval(x)?eur(cval(x)*(x.q||1))+(x.val?'':' · Cardmarket'):'valeur à préciser'}</span></div></div>`}).join(''):E('Vide pour l’instant.')}</div>`;
- if(tab=='b'){const o=S.prefs.off;h=H('Bourse','Dis « j’ai acheté 10 Nvidia à 120 »')+`<div class="c"><h2>Positions</h2>${S.pos.length?S.pos.map(p=>R(`<b>${esc(p.nom)}</b> <span class="m">${esc(p.s||'symbole à vérifier')} · ${p.q} titres${p.px?' · acheté '+p.px:''}</span>`,cv(p)?`<span class="${!p.px||cv(p)>=p.px?'up':'dn'}">${eur(toE(p.q*cv(p),p.s))}${p.px?' · '+((cv(p)/p.px-1)*100).toFixed(1)+' %':''}</span>`:'<span class="m">dis son cours</span>')).join(''):E('Aucune position.')}</div>
+ if(tab=='b'){const o=S.prefs.off;
+ const stockNews=NW.filter(n=>!!matchTrackedStock(n));
+ const otherNews=NW.filter(n=>!matchTrackedStock(n));
+ h=H('Bourse','Dis « j’ai acheté 10 Nvidia à 120 »')+`<div class="c"><h2>Positions</h2>${S.pos.length?S.pos.map(p=>R(`<b>${esc(p.nom)}</b> <span class="m">${esc(p.s||'symbole à vérifier')} · ${p.q} titres${p.px?' · acheté '+p.px:''}</span>`,cv(p)?`<span class="${!p.px||cv(p)>=p.px?'up':'dn'}">${eur(toE(p.q*cv(p),p.s))}${p.px?' · '+((cv(p)/p.px-1)*100).toFixed(1)+' %':''}</span>`:'<span class="m">dis son cours</span>')).join(''):E('Aucune position.')}</div>
  <div class="c"><h2>Watchlist</h2>${S.watch.length?S.watch.map(w=>R(esc(w.nom),`<span class="m">${esc(w.s||'symbole à vérifier')}</span>`)).join(''):E('Vide pour l’instant.')}</div>
- <div class="c"><h2>Actualités</h2>${NW.length?NW.slice(-6).reverse().map(n=>`<div class="it" style="padding:6px 0"><span class="m">${esc(n.nom)} · ${esc(n.source)}</span><br>${/^https:\/\//.test(n.lien)?`<a href="${esc(n.lien)}" style="color:var(--a)">${esc(n.titre)}</a>`:esc(n.titre)}</div>`).join(''):'<span class="m">Aucune actualité récupérée.</span>'}</div>${L&&L.erreurs&&L.erreurs.length?`<div class="c"><span class="dn">Symbole introuvable : ${esc(L.erreurs.join(', '))}</span></div>`:''}<div class="c"><h2>Bilan des alertes</h2>${Object.keys(BL).length?Object.entries(BL).map(([t,o])=>R(t.replace(/_/g,' '),`${o.n} alerte(s) · ${o.moyenne_7j>=0?'+':''}${o.moyenne_7j} % à 7 j · ${o.part_hausse} % en hausse`)).join('')+'<span class="m">Évolution du prix 7 jours après chaque alerte : un constat, pas un conseil.</span>':'<span class="m">Pas encore de recul : il faut au moins 7 jours après une alerte.</span>'}</div><div class="c"><h2>Dernières alertes</h2>${AL.length?AL.slice(-5).reverse().map(a=>`<div class="r"><b>${esc(a.titre)}</b></div><span class="m">${esc(a.envoye.slice(0,10))}${/^https:\/\//.test(a.lien)?` · <a href="${esc(a.lien)}" style="color:var(--a)">Voir le cours</a>`:''}</span><details><summary class="m">Détail</summary><span class="m" style="white-space:pre-line">${esc(a.texte)}</span></details>`).join(''):'<span class="m">Aucune alerte pour l’instant.</span>'}</div><div class="c"><h2>Alertes</h2>${R('Sensibilité',`<b>${S.prefs.sens}</b>`)}${R('Désactivées',o.length?o.join(', ').replace(/_/g,' '):'aucune')}<span class="m">Dis « sensibilité haute » ou « désactive les alertes plus bas ». Pas de seuil à régler : chaque valeur est comparée à son propre historique.</span></div>`}
+ <div class="c"><h2>News Portfolio & Watchlist</h2>${stockNews.length?stockNews.slice(-6).reverse().map(n=>{const m=matchTrackedStock(n);return `<div class="it" style="padding:6px 0"><span class="tag">${esc(m?m.sym:'SUIVI')}</span><span class="m">${esc(n.source||'')}</span><br>${safeUrl(n.lien)?`<a href="${esc(n.lien)}" style="color:var(--a)">${esc(n.titre)}</a>`:esc(n.titre)}</div>`}).join(''):'<span class="m">Aucune actualité ciblée sur tes titres suivis pour l’instant.</span>'}</div>
+ <div class="c"><h2>Actualités globales & marchés</h2>${otherNews.length?otherNews.slice(-6).reverse().map(n=>`<div class="it" style="padding:6px 0"><span class="m">${esc(n.nom||'Macro')} · ${esc(n.source||'')}</span><br>${safeUrl(n.lien)?`<a href="${esc(n.lien)}" style="color:var(--a)">${esc(n.titre)}</a>`:esc(n.titre)}</div>`).join(''):'<span class="m">Aucune actualité récupérée.</span>'}</div>${L&&L.erreurs&&L.erreurs.length?`<div class="c"><span class="dn">Symbole introuvable : ${esc(L.erreurs.join(', '))}</span></div>`:''}<div class="c"><h2>Bilan des alertes</h2>${Object.keys(BL).length?Object.entries(BL).map(([t,o])=>R(t.replace(/_/g,' '),`${o.n} alerte(s) · ${o.moyenne_7j>=0?'+':''}${o.moyenne_7j} % à 7 j · ${o.part_hausse} % en hausse`)).join('')+'<span class="m">Évolution du prix 7 jours après chaque alerte : un constat, pas un conseil.</span>':'<span class="m">Pas encore de recul : il faut au moins 7 jours après une alerte.</span>'}</div><div class="c"><h2>Dernières alertes</h2>${AL.length?AL.slice(-5).reverse().map(a=>`<div class="r"><b>${esc(a.titre)}</b></div><span class="m">${esc(a.envoye.slice(0,10))}${safeUrl(a.lien)?` · <a href="${esc(a.lien)}" style="color:var(--a)">Voir le cours</a>`:''}</span><details><summary class="m">Détail</summary><span class="m" style="white-space:pre-line">${esc(a.texte)}</span></details>`).join(''):'<span class="m">Aucune alerte pour l’instant.</span>'}</div>
+ <div class="c"><h2>Alertes & Notifications ntfy</h2>${R('Topic ntfy',`<b>${esc(S.prefs.ntfyTopic||'non défini')}</b>`)}${R('Serveur',`<span class="m">${esc(S.prefs.ntfyServer)}</span>`)}${R('Sensibilité',`<b>${S.prefs.sens}</b>`)}${R('Désactivées',o.length?o.join(', ').replace(/_/g,' '):'aucune')}<div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="s" onclick="sendNtfyDigest('stocks')">Push news titres</button><button class="s" onclick="sendNtfyDigest('macro')">Push infos macro</button><button class="s" onclick="sendNtfyDigest('test')">Test ntfy</button></div><span class="m" style="display:block;margin-top:8px">Envoie « topic ntfy MON_TOPIC » pour configurer. Pour l’envoi automatique programmé (taux, géopolitique, news portfolio/watchlist), ajoute le script Python ci-dessous dans ton workflow GitHub Actions.</span></div>`}
  if(tab=='p')h=H('Patrimoine','Privé · dis « j’ai acheté un appartement à Lyon 3e, 150000 €, loyer 700 »')+`<div class="c">${R('Total',`<b>${eur(v+c+im)}</b>`)}</div>`+(S.apts.length?S.apts.map(x=>`<div class="c"><b>${esc(x.nom)}</b>${R('Achat · frais',eur(x.prix)+' · '+eur(x.frais))}${R('Loyer · taxe foncière',eur(x.loyer)+'/mois · '+eur(x.taxe)+'/an')}${x.prix?`<span class="up">Rendement net ≈ ${(((x.loyer||0)*12-(x.taxe||0))/(x.prix+(x.frais||0))*100).toFixed(1)} %</span>`:''}</div>`).join(''):`<div class="c">${E('Aucun appartement.')}</div>`)+'<span class="m">Calcul simple, hors charges non indiquées. Suivi, pas conseil financier.</span>';
  $('v').innerHTML=h}
-try{const t=localStorage.getItem('etat');if(t)S=Object.assign(S,JSON.parse(t))}catch(e){}
+try{const t=localStorage.getItem('etat');if(t){S=Object.assign(S,JSON.parse(t));ensurePrefs()}}catch(e){}
 try{CF=JSON.parse(localStorage.getItem('cfg')||'{}')}catch(e){}
 fetch('data/tcg/catalogue.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{CT=j&&j.p?j:null;ui()}).catch(()=>{});fetch('data/bilan.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{BL=j||{};ui()}).catch(()=>{});fetch('data/tcg_latest.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{TC=j&&j.scelles?j:null;ui()}).catch(()=>{});fetch('data/news.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{NW=Array.isArray(j)?j:[];ui()}).catch(()=>{});fetch('data/latest.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{L=j;ui()}).catch(()=>{LF=1;ui()});fetch('data/alertes.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{AL=Array.isArray(j)?j:[];ui()}).catch(()=>{});ui();
-</script></body></html>
+</script></body></html>"""

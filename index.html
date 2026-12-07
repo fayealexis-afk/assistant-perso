@@ -11,12 +11,14 @@ main{max-width:520px;margin:0 auto;padding:18px 18px 190px}h1{font-size:30px;fon
 #bub{font-size:13px;margin-bottom:8px}#bub .c{margin:0;padding:10px 12px;white-space:pre-line}.row{display:flex;gap:8px}
 input{flex:1;min-width:0;box-sizing:border-box;background:var(--c);color:var(--t);border:1px solid #3a3d58;border-radius:16px;padding:12px;font:inherit;min-height:48px}
 button{min-height:48px;border:0;border-radius:16px;padding:0 16px;font:inherit;font-weight:800;background:var(--a);color:var(--ak)}button.s{background:var(--c);color:var(--t)}#mic.on{background:var(--dn);color:#fff}.hide{display:none}
+.cimg{width:54px;height:76px;object-fit:cover;border-radius:10px;background:#121322;flex:0 0 auto}
 nav{position:fixed;left:0;right:0;bottom:0;background:#14162A;display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}nav button{flex:1;background:transparent;color:var(--m);font-size:11px;min-height:48px;padding:0 2px;border-radius:14px}nav button.on{background:var(--a);color:var(--ak)}
 </style></head><body><main id="v"></main><div class="dock"><div id="bub"></div><div class="row"><input id="q" placeholder="Pose une question ou dis ce que tu as fait…" onkeydown="if(event.key=='Enter')send()"><button id="mic" onclick="mic()" title="Enregistrer avec le micro" style="padding:0 14px">🎙</button><button onclick="send()">Envoyer</button></div></div><nav id="nav"></nav><script>
 const T=[['h','Accueil'],['t','TCG'],['c','Collec.'],['b','Bourse'],['p','Patrim.']],LB={pos:'position',watch:'watchlist',coll:'collection',apts:'appartement',prefs:'réglage'};
 const SYM={microsoft:'MSFT',nvidia:'NVDA',apple:'AAPL',lighton:'ALTAI.PA',tesla:'TSLA',amazon:'AMZN',google:'GOOGL',alphabet:'GOOGL',meta:'META',bitcoin:'BTC-USD',ethereum:'ETH-USD',lvmh:'MC.PA',total:'TTE.PA',totalenergies:'TTE.PA',airbus:'AIR.PA'};
 let S={pos:[],watch:[],coll:[],apts:[],prefs:{sens:'normale',off:[]}},tab='h',P=null,msg='',L=null,AL=[],NW=[],CF={},LF=0,TC=null,CT=null,BL={},PK=null,U=null,MR=null,MC=[];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>{const s=String(u||'').trim();return /^https:\/\//i.test(s)?s:''};
 const num=s=>parseFloat(String(s).replace(',','.')),eur=n=>Math.round(n||0).toLocaleString('fr-FR')+' €';
 const nz=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const find=(c,f)=>{const n=nz(f.nom||'');return(S[c]||[]).find(x=>(f.s&&x.s==f.s)||(n&&(nz(x.nom).includes(n)||n.includes(nz(x.nom)))))};
@@ -49,10 +51,17 @@ function buildContext(){
  return JSON.stringify({
   positions:S.pos.map(x=>({nom:x.nom,s:x.s,q:x.q,px:x.px})),
   watchlist:S.watch.map(x=>({nom:x.nom,s:x.s})),
-  collection:S.coll.map(x=>({nom:x.nom,q:x.q,val:x.val})),
+  collection:S.coll.map(x=>({nom:x.nom,q:x.q,val:x.val,img:x.img})),
   appartements:S.apts.map(x=>({nom:x.nom,prix:x.prix,loyer:x.loyer})),
   marche:(L&&L.valeurs||[]).slice(0,25).map(x=>({s:x.symbole,nom:x.nom,prix:x.prix,dev:x.devise}))
  });
+}
+function extractJsonBlock(txt){
+ const clean=String(txt||'').replace(/```(?:json)?\s*([\s\S]*?)```/gi,'$1').trim();
+ try{return JSON.parse(clean)}catch(e){}
+ const m=clean.match(/\{[\s\S]*\}/);
+ if(m){try{return JSON.parse(m[0])}catch(e){}}
+ return null;
 }
 function parseGeminiPayload(raw,resOk,status){
  if(!resOk){
@@ -62,14 +71,20 @@ function parseGeminiPayload(raw,resOk,status){
  }
  let data;
  try{data=JSON.parse(raw)}catch(e){throw new Error('Réponse Gemini illisible')}
- const txt=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]&&data.candidates[0].content.parts[0].text;
+ const parts=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts;
+ const txt=Array.isArray(parts)?parts.map(p=>p&&p.text||'').join('\n').trim():'';
  if(!txt)throw new Error('Réponse Gemini vide');
- try{return JSON.parse(txt)}catch(e){return{actions:[],rep:txt.trim()}}
+ const parsed=extractJsonBlock(txt);
+ return parsed||{actions:[],rep:txt};
 }
 function applyGeminiResult(out){
  if(out&&typeof out.transcript==='string'&&out.transcript.trim())$('q').value=out.transcript.trim();
  if(out&&Array.isArray(out.actions)){
-  out.actions.forEach(a=>{if(a&&a.f&&(a.c=='pos'||a.c=='watch'))a.f.s=resSym(a.f.nom,a.f.s)});
+  out.actions.forEach(a=>{
+   if(!a||!a.f)return;
+   if(a.c=='pos'||a.c=='watch')a.f.s=resSym(a.f.nom,a.f.s);
+   if(a.f.img)a.f.img=safeUrl(a.f.img);
+  });
  }
  if(out&&Array.isArray(out.actions)&&out.actions.length){P=out.actions.map(enrichAction);msg=out.rep||''}
  else msg=(out&&out.rep)||'Je n’ai pas eu de réponse.';
@@ -79,19 +94,20 @@ async function ia(t,audioBlob){
  if(!key)throw new Error('Clé Gemini manquante. Envoie : clé gemini TA_CLE');
  const st=buildContext();
  const hints=audioBlob?[]:cands(t).slice(0,5).map(o=>({id:o.r[0],nom:o.r[1],prix:o.r[4]||o.r[5]}));
+ const needWeb=!audioBlob&&/carte|tcg|riftbound|rebirth|collection|teemo|timo|ggs|foil|signature|cardmarket/i.test(t||'');
  const prompt=audioBlob
-  ?`Transcris l'enregistrement audio (en français ou en anglais) et traite la demande de l'utilisateur. Réponds UNIQUEMENT en JSON valide : {"transcript":"texte transcrit","actions":[{"op":"add|remove|update","c":"pos|watch|coll|apts","f":{}}],"rep":"réponse courte en français"}.
+  ?`Transcris l'enregistrement audio (en français ou en anglais) et traite la demande de l'utilisateur. Vérifie l'orthographe exacte des cartes/personnages (ex: Teemo, pas Timo) et cherche sur le web si nécessaire. Réponds UNIQUEMENT en JSON valide : {"transcript":"texte transcrit","actions":[{"op":"add|remove|update","c":"pos|watch|coll|apts","f":{}}],"rep":"réponse courte en français"}.
 - Si c'est une question ou demande d'analyse : laisse "actions": [] et réponds dans "rep".
 - Si l'utilisateur ajoute/achète/vend une position ou watchlist : action sur "pos" ou "watch" avec {nom, s (symbole Yahoo Finance si connu), q (positif achat, négatif vente), px}.
-- Si l'utilisateur ouvre une carte TCG : action "add" sur "coll" avec {nom, q:1, val, id}.
+- Si l'utilisateur ajoute une carte TCG/Rebirth/Riftbound : action "add" sur "coll" avec {nom (orthographe officielle vérifiée), q:1, val (prix estimé si trouvé, sinon null), id, img (URL https directe d'image de carte si trouvée, sinon "")}.
 - Si l'utilisateur ajoute/modifie/vend un appartement : action sur "apts" avec {nom, prix, frais, loyer, taxe}.
 Contexte utilisateur & marché : ${st}`
-  :`Tu es l'assistant personnel de l'utilisateur (bourse/crypto, cartes TCG, collection, appartements). Réponds UNIQUEMENT en JSON valide : {"actions":[{"op":"add|remove|update","c":"pos|watch|coll|apts","f":{}}],"rep":"réponse claire en français"}.
+  :`Tu es l'assistant personnel de l'utilisateur (bourse/crypto, cartes TCG/Riftbound/Rebirth, collection, appartements). Utilise la recherche Google quand l'utilisateur mentionne une carte, une extension/jeu (comme Rebirth ou Riftbound), une orthographe incertaine (ex: Timo -> Teemo GGS) ou demande des infos/images récentes. Réponds UNIQUEMENT en JSON valide : {"actions":[{"op":"add|remove|update","c":"pos|watch|coll|apts","f":{}}],"rep":"réponse claire en français"}.
 - Si c'est une question ou demande d'analyse/explication (en français ou anglais) : laisse "actions": [] et réponds utilement dans "rep".
 - Si l'utilisateur ajoute/achète/vend une position ou watchlist : action sur "pos" ou "watch" avec {nom, s (symbole Yahoo Finance si connu), q (positif achat, négatif vente), px}.
-- Si l'utilisateur ouvre une carte TCG : action "add" sur "coll" avec {nom, q:1, val, id}.
+- Si l'utilisateur ajoute une carte à sa collection : action "add" sur "coll" avec {nom (nom exact vérifié sur le web), q:1, val (valeur estimée en euros si connue), id, img (URL https directe de l'image de la carte si trouvée, sinon "")}.
 - Si l'utilisateur ajoute/modifie/vend un appartement : action sur "apts" avec {nom, prix, frais, loyer, taxe}.
-Candidats TCG proches : ${JSON.stringify(hints)}
+Candidats catalogue local TCG : ${JSON.stringify(hints)}
 Contexte utilisateur & marché : ${st}
 Message : ${t}`;
  const parts=[{text:prompt}];
@@ -99,10 +115,15 @@ Message : ${t}`;
   const b64=await new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]||'');fr.onerror=ko;fr.readAsDataURL(audioBlob)});
   parts.push({inlineData:{mimeType:audioBlob.type||'audio/mp4',data:b64}});
  }
+ const body={
+  generationConfig:{temperature:0.2},
+  contents:[{parts}]
+ };
+ if(audioBlob||needWeb)body.tools=[{google_search:{}}];
  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
   method:'POST',
   headers:{'Content-Type':'application/json','x-goog-api-key':key},
-  body:JSON.stringify({generationConfig:{responseMimeType:'application/json',temperature:0.2},contents:[{parts}]})
+  body:JSON.stringify(body)
  });
  const raw=await res.text();
  return parseGeminiPayload(raw,res.ok,res.status);
@@ -110,6 +131,7 @@ Message : ${t}`;
 function enrichAction(a){
  if(!a||!a.f)return a;
  if((a.c=='pos'||a.c=='watch')&&!a.f.s)a.f.s=resSym(a.f.nom,a.f.s);
+ if(a.f.img)a.f.img=safeUrl(a.f.img);
  if(a.c=='coll'&&!a.f.val&&!a.f.id&&CT){
   const l=cands(a.f.nom);
   if(l.length==1){const r=l[0].r;a.f.id=r[0];a.f.nom=r[1];a.f.foil=/foil|brillant/i.test(a.f.nom)}
@@ -120,7 +142,7 @@ function app(a){const{op,c,f}=a;if(c=='prefs'){if(f.sens)S.prefs.sens=f.sens;if(
  if(!S[c])return;const e=find(c,f);
  if(op=='remove'){if(e)S[c]=S[c].filter(x=>x!=e)}
  else if(c=='pos'&&op=='add'){if(e){e.q+=f.q;if(e.q<=0)S.pos=S.pos.filter(x=>x!=e);else if(f.px&&f.q>0)e.px=f.px}else if(f.q>0)S.pos.push({...f})}
- else if(op=='update'){if(e)Object.assign(e,{...f,nom:e.nom})}else if(!e)S[c].push({...f})}
+ else if(op=='update'){if(e)Object.assign(e,{...f,nom:e.nom,img:safeUrl(f.img||e.img)})}else if(!e)S[c].push({...f,img:safeUrl(f.img)})}
 function lib(a){
  const f=a.f||{};
  if(a.c=='pos'&&a.op=='add'){
@@ -130,9 +152,10 @@ function lib(a){
  if(a.c=='coll'&&a.op=='add'){
   const l=!f.id&&!f.val&&CT?cands(f.nom):[];
   const est=f.val||(l[0]?((l[0].r[4]||l[0].r[5])+' € (Cardmarket)'):'');
-  return `Ajouter carte : ${esc(f.nom||'')}${est?' · '+est:''}`;
+  const u=safeUrl(f.img);
+  return `Ajouter carte : ${esc(f.nom||'')}${est?' · '+est:''}${u?' · photo liée':''}`;
  }
- return(a.op=='remove'?'Retirer':a.op=='update'?'Modifier':'Ajouter')+' ('+LB[a.c]+') : '+Object.entries(f).filter(x=>x[1]!==undefined).map(x=>x[0]+' '+x[1]).join(', ')
+ return(a.op=='remove'?'Retirer':a.op=='update'?'Modifier':'Ajouter')+' ('+LB[a.c]+') : '+Object.entries(f).filter(x=>x[1]!==undefined&&x[0]!='img').map(x=>x[0]+' '+x[1]).join(', ')
 }
 async function send(){
  const q=$('q'),t=q.value.trim();if(!t)return;q.value='';if(cfgcmd(t))return;
@@ -168,7 +191,7 @@ async function mic(){
    const blob=new Blob(MC,{type:MR.mimeType||'audio/mp4'});
    MR=null;
    if(!blob.size){msg='Aucun son capté.';ui();return}
-   msg='Transcription et analyse avec Gemini…';ui();
+   msg='Transcription et vérification web avec Gemini…';ui();
    try{
     const out=await ia('',blob);
     applyGeminiResult(out);
@@ -186,7 +209,7 @@ async function mic(){
 }
 function tot(){const v=S.pos.reduce((a,p)=>a+toE(p.q*cv(p),p.s),0),c=S.coll.reduce((a,x)=>a+cval(x)*(x.q||1),0),im=S.apts.reduce((a,x)=>a+(x.prix||0),0);return{v,c,im,l:S.apts.reduce((a,x)=>a+(x.loyer||0),0)}}
 const cp=x=>{if(!x.id||!CT)return 0;const r=CT.p.find(y=>y[0]==x.id);return r?(x.foil&&r[5]?r[5]:r[4]||r[5]):0},cval=x=>x.val||cp(x),ag=()=>L&&L.maj?(Date.now()-Date.parse(L.maj))/36e5:0;
-const STOP=/^(une?|des?|du|d|l|la|le|les|mon|ma|mes|signee?s?|signature|overnumbered|ovn|alt|alternative|alternate|foil|brillante?|showcase|carte|cartes|origins|spiritforged|unleashed|vendetta|j|ai|paquet|booster|trouve|trouvee|qui|vaut|argent)$/;
+const STOP=/^(une?|des?|du|d|l|la|le|les|mon|ma|mes|signee?s?|signature|overnumbered|ovn|alt|alternative|alternate|foil|brillante?|showcase|carte|cartes|origins|spiritforged|unleashed|vendetta|rebirth|riftbound|j|ai|paquet|booster|trouve|trouvee|qui|vaut|argent)$/;
 function cands(nom){if(!CT)return[];const tk=nz(nom).split(/[^a-z0-9]+/).filter(w=>w&&w.length>1&&!STOP.test(w));if(!tk.length)return[];
  const hint=/sign|overnumbered|ovn|alt|showcase/i.test(nom),g={};CT.p.forEach(r=>{if(r[3])(g[r[2]+'-'+r[3]]=g[r[2]+'-'+r[3]]||[]).push(r)});
  const m=CT.p.filter(r=>tk.every(w=>nz(r[1]).includes(w)));m.sort((a,b)=>hint?(b[4]||b[5])-(a[4]||a[5]):a[1].localeCompare(b[1]));
@@ -217,7 +240,7 @@ function ui(){$('nav').innerHTML=T.map(x=>`<button class="${x[0]==tab?'on':''}" 
  <div class="c" onclick="tab='t';ui()" style="border:1px solid var(--a)"><div class="r"><b>TCG : Riftbound</b><span class="up">Voir</span></div></div>`;
  if(tab=='t'){const al=AL.filter(a=>String(a.symbole).startsWith('tcg:')).slice(-5).reverse();
  h=H('Riftbound',TC?'Données Cardmarket du '+TC.maj:'Cardmarket')+(TC?`<div class="c"><h2>Suivi</h2>${R('Produits suivis',TC.nb_suivis)}${R('Jours d’historique',TC.jours_historique)}<span class="m">Le prix tendance Cardmarket n’est pas un prix de vente réel. Les statistiques propres à chaque produit se débloquent après 30 jours de relevés.</span></div><div class="c"><h2>Scellés les plus chers</h2>${TC.scelles.slice(0,8).map(x=>R(esc(x.nom)+(x.peu_fiable?' <span class="m">(prix peu fiable)</span>':''),`<b>${eur(x.prix)}</b>${x.var_7j!=null?` <span class="${x.var_7j>=0?'up':'dn'}">${x.var_7j} %</span>`:''}`)).join('')}</div>`:'<div class="c"><span class="m">Pas encore de données TCG : lance le robot une fois.</span></div>')+`<div class="c"><h2>Alertes TCG</h2>${al.length?al.map(a=>`<div class="r"><b>${esc(a.titre)}</b></div><span class="m">${esc(a.envoye.slice(0,10))}${/^https:\/\//.test(a.lien)?` · <a href="${esc(a.lien)}" style="color:var(--a)">Cardmarket</a>`:''}</span><details><summary class="m">Détail</summary><span class="m" style="white-space:pre-line">${esc(a.texte)}</span></details>`).join(''):'<span class="m">Aucune alerte TCG pour l’instant.</span>'}</div>`}
- if(tab=='c')h=H('Ma collection','Dis « j’ai ouvert une Jinx signée d’Origins »')+`<div class="c">${R('Valeur estimée',`<b class="up">${eur(c)}</b>`)}</div><div class="c">${S.coll.length?S.coll.map(x=>R(esc(x.nom),cval(x)?eur(cval(x)*(x.q||1))+(x.val?'':' <span class="m">Cardmarket</span>'):'<span class="m">dis-moi sa valeur</span>')).join(''):E('Vide pour l’instant.')}</div>`;
+ if(tab=='c')h=H('Ma collection','Dis « j’ai ouvert une Jinx signée d’Origins »')+`<div class="c">${R('Valeur estimée',`<b class="up">${eur(c)}</b>`)}</div><div class="c">${S.coll.length?S.coll.map(x=>{const u=safeUrl(x.img);return `<div class="r" style="justify-content:flex-start;gap:12px">${u?`<img class="cimg" src="${esc(u)}" alt="${esc(x.nom)}" loading="lazy" onerror="this.style.display='none'">`:''}<div style="flex:1;min-width:0"><b>${esc(x.nom)}</b>${x.q&&x.q>1?` <span class="m">×${x.q}</span>`:''}<br><span class="m">${cval(x)?eur(cval(x)*(x.q||1))+(x.val?'':' · Cardmarket'):'valeur à préciser'}</span></div></div>`}).join(''):E('Vide pour l’instant.')}</div>`;
  if(tab=='b'){const o=S.prefs.off;h=H('Bourse','Dis « j’ai acheté 10 Nvidia à 120 »')+`<div class="c"><h2>Positions</h2>${S.pos.length?S.pos.map(p=>R(`<b>${esc(p.nom)}</b> <span class="m">${esc(p.s||'symbole à vérifier')} · ${p.q} titres${p.px?' · acheté '+p.px:''}</span>`,cv(p)?`<span class="${!p.px||cv(p)>=p.px?'up':'dn'}">${eur(toE(p.q*cv(p),p.s))}${p.px?' · '+((cv(p)/p.px-1)*100).toFixed(1)+' %':''}</span>`:'<span class="m">dis son cours</span>')).join(''):E('Aucune position.')}</div>
  <div class="c"><h2>Watchlist</h2>${S.watch.length?S.watch.map(w=>R(esc(w.nom),`<span class="m">${esc(w.s||'symbole à vérifier')}</span>`)).join(''):E('Vide pour l’instant.')}</div>
  <div class="c"><h2>Actualités</h2>${NW.length?NW.slice(-6).reverse().map(n=>`<div class="it" style="padding:6px 0"><span class="m">${esc(n.nom)} · ${esc(n.source)}</span><br>${/^https:\/\//.test(n.lien)?`<a href="${esc(n.lien)}" style="color:var(--a)">${esc(n.titre)}</a>`:esc(n.titre)}</div>`).join(''):'<span class="m">Aucune actualité récupérée.</span>'}</div>${L&&L.erreurs&&L.erreurs.length?`<div class="c"><span class="dn">Symbole introuvable : ${esc(L.erreurs.join(', '))}</span></div>`:''}<div class="c"><h2>Bilan des alertes</h2>${Object.keys(BL).length?Object.entries(BL).map(([t,o])=>R(t.replace(/_/g,' '),`${o.n} alerte(s) · ${o.moyenne_7j>=0?'+':''}${o.moyenne_7j} % à 7 j · ${o.part_hausse} % en hausse`)).join('')+'<span class="m">Évolution du prix 7 jours après chaque alerte : un constat, pas un conseil.</span>':'<span class="m">Pas encore de recul : il faut au moins 7 jours après une alerte.</span>'}</div><div class="c"><h2>Dernières alertes</h2>${AL.length?AL.slice(-5).reverse().map(a=>`<div class="r"><b>${esc(a.titre)}</b></div><span class="m">${esc(a.envoye.slice(0,10))}${/^https:\/\//.test(a.lien)?` · <a href="${esc(a.lien)}" style="color:var(--a)">Voir le cours</a>`:''}</span><details><summary class="m">Détail</summary><span class="m" style="white-space:pre-line">${esc(a.texte)}</span></details>`).join(''):'<span class="m">Aucune alerte pour l’instant.</span>'}</div><div class="c"><h2>Alertes</h2>${R('Sensibilité',`<b>${S.prefs.sens}</b>`)}${R('Désactivées',o.length?o.join(', ').replace(/_/g,' '):'aucune')}<span class="m">Dis « sensibilité haute » ou « désactive les alertes plus bas ». Pas de seuil à régler : chaque valeur est comparée à son propre historique.</span></div>`}

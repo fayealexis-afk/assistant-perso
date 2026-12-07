@@ -1,0 +1,44 @@
+name: Surveillance quotidienne
+
+on:
+  schedule:
+    - cron: "30 21 * * *"   # chaque jour a 21h30 UTC, apres la cloture americaine
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Envoyer aussi une notification de test"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  surveiller:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lancer le robot
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ "${{ inputs.test }}" = "true" ]; then
+            python monitor.py --test
+          else
+            python monitor.py
+          fi
+      - name: Sauvegarder les données
+        run: |
+          git config user.name "robot"
+          git config user.email "robot@users.noreply.github.com"
+          git add state.json data
+          git diff --cached --quiet || (git commit -m "maj données" && git push)
+      - name: Mettre à jour le site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds || echo "Demande de mise à jour du site refusée"

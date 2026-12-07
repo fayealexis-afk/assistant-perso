@@ -4,5 +4,8 @@
  },
  "EURUSD=X": {
   "plus_bas": "2026-12-04"
+ },
+ "ETH-USD": {
+  "mouvement": "2026-12-07"
  }
 }

@@ -1,19 +1,116 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Mon assistant</title>
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Assistant"><meta name="theme-color" content="#0E0F1A"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>
-:root{--bg:#0E0F1A;--c:#1A1C2E;--t:#F4F4FA;--m:#A5A8C0;--a:#C6FF3D;--ak:#0E0F1A;--up:#4ADE80;--dn:#FF7A7A;--v:#6D4AFF;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
-@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#F4F3EE;--c:#fff;--t:#16171F;--m:#5A5D70;--a:#2F6B00;--ak:#fff;--up:#0B7A3B;--dn:#B42318;color-scheme:light}}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;background:var(--bg);color:var(--t);font:15px system-ui,sans-serif}
-main{max-width:520px;margin:0 auto;padding:18px 18px 190px}h1{font-size:30px;font-weight:800;margin:4px 0 12px;letter-spacing:-.5px}h2{font-size:15px;margin:0 0 8px}
-.c{background:var(--c);border-radius:20px;padding:16px;margin:0 0 12px}.m{color:var(--m);font-size:12px}.r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0}
-.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}.g .c{padding:12px;margin:0}.big{font-size:17px;font-weight:800;margin:4px 0}
-.pill{display:inline-block;background:var(--a);color:var(--ak);font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px}.up{color:var(--up);font-weight:700}.dn{color:var(--dn);font-weight:700}
-.dock{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:var(--bg);padding:8px 14px;max-width:520px;margin:0 auto;box-sizing:border-box}
-#bub{font-size:13px;margin-bottom:8px}#bub .c{margin:0;padding:10px 12px;white-space:pre-line}.row{display:flex;gap:8px}
-input{flex:1;min-width:0;box-sizing:border-box;background:var(--c);color:var(--t);border:1px solid #3a3d58;border-radius:16px;padding:12px;font:inherit;min-height:48px}
-button{min-height:48px;border:0;border-radius:16px;padding:0 16px;font:inherit;font-weight:800;background:var(--a);color:var(--ak)}button.s{background:var(--c);color:var(--t)}#mic.on{background:var(--dn);color:#fff}.hide{display:none}
-.cimg{width:54px;height:76px;object-fit:cover;border-radius:10px;background:#121322;flex:0 0 auto}
-.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#262942;color:var(--a);margin-right:6px}
-nav{position:fixed;left:0;right:0;bottom:0;background:#14162A;display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}nav button{flex:1;background:transparent;color:var(--m);font-size:11px;min-height:48px;padding:0 2px;border-radius:14px}nav button.on{background:var(--a);color:var(--ak)}
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Assistant"><meta name="theme-color" content="#090B12"><link rel="apple-touch-icon" href="icon.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>
+:root{
+ --bg:#090B12;--c:#121624;--c2:#181D30;--t:#F5F7FF;--m:#9BA3BF;
+ --a:#C8FF38;--ak:#090B12;--up:#34D399;--dn:#FB7185;--v:#7C5CFF;--b:#38BDF8;
+ --line:rgba(255,255,255,.08);--glow:rgba(124,92,255,.22);
+ color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)
+}
+@media(prefers-color-scheme:light){
+ :root:not([data-theme=dark]){
+  --bg:#F3F5FB;--c:#FFFFFF;--c2:#F8F9FD;--t:#111424;--m:#5C627A;
+  --a:#2D6A00;--ak:#FFFFFF;--up:#059669;--dn:#DC2626;--v:#6342FF;--b:#0284C7;
+  --line:rgba(17,20,36,.08);--glow:rgba(99,66,255,.12);
+  color-scheme:light
+ }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+ margin:0;
+ background:
+  radial-gradient(900px 420px at 50% -120px,var(--glow),transparent 70%),
+  var(--bg);
+ color:var(--t);
+ font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif;
+ -webkit-font-smoothing:antialiased
+}
+main{max-width:540px;margin:0 auto;padding:18px 16px 196px}
+.top-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+h1{font-size:32px;font-weight:800;margin:2px 0 14px;letter-spacing:-.8px;line-height:1.1}
+h2{font-size:15px;font-weight:700;margin:0 0 10px;letter-spacing:-.2px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.c{
+ background:var(--c);
+ border:1px solid var(--line);
+ border-radius:22px;
+ padding:16px;
+ margin:0 0 12px;
+ box-shadow:0 12px 32px -18px rgba(0,0,0,.45)
+}
+.hero-pat{
+ background:linear-gradient(135deg,#6D4AFF 0%,#4F34D9 52%,#231C58 100%);
+ border:1px solid rgba(255,255,255,.16);
+ color:#fff;
+ position:relative;
+ overflow:hidden
+}
+.hero-pat::after{
+ content:"";
+ position:absolute;right:-40px;top:-40px;width:160px;height:160px;
+ border-radius:999px;background:radial-gradient(circle,rgba(200,255,56,.28),transparent 70%);
+ pointer-events:none
+}
+.m{color:var(--m);font-size:12px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.r:last-child{border-bottom:0;padding-bottom:2px}
+.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.g .c{padding:12px;margin:0;border-radius:18px}
+.big{font-size:18px;font-weight:800;margin:4px 0;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+.pill{
+ display:inline-flex;align-items:center;gap:6px;
+ background:var(--a);color:var(--ak);
+ font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;
+ text-transform:uppercase;letter-spacing:.4px
+}
+.up{color:var(--up);font-weight:700}.dn{color:var(--dn);font-weight:700}
+.bar-wrap{width:100%;height:12px;border-radius:999px;background:rgba(155,163,191,.16);overflow:hidden;display:flex;margin:10px 0 8px}
+.bar-seg{height:100%;transition:width .35s ease}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.leg-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--m)}
+.dot{width:9px;height:9px;border-radius:999px;flex:0 0 auto}
+.chart-box{width:100%;margin-top:8px}
+.chart-svg{width:100%;height:auto;display:block;overflow:visible}
+.dock{
+ position:fixed;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom,0px));
+ background:color-mix(in srgb,var(--bg) 86%,transparent);
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+ padding:8px 14px;max-width:540px;margin:0 auto;box-sizing:border-box;z-index:20
+}
+#bub{font-size:13px;margin-bottom:8px}#bub .c{margin:0;padding:11px 13px;white-space:pre-line}
+.row{display:flex;gap:8px;align-items:center}
+input{
+ flex:1;min-width:0;box-sizing:border-box;
+ background:var(--c);color:var(--t);
+ border:1px solid var(--line);border-radius:16px;
+ padding:12px 14px;font:inherit;min-height:48px;
+ outline:none;transition:border-color .15s ease
+}
+input:focus{border-color:var(--a)}
+button{
+ min-height:48px;border:0;border-radius:16px;padding:0 16px;
+ font:inherit;font-weight:800;background:var(--a);color:var(--ak);
+ cursor:pointer;transition:transform .12s ease,opacity .15s ease
+}
+button:active{transform:scale(.97)}
+button.s{background:var(--c2);color:var(--t);border:1px solid var(--line)}
+#mic.on{background:var(--dn);color:#fff}
+.hide{display:none}
+.cimg{width:56px;height:78px;object-fit:cover;border-radius:12px;background:#121322;flex:0 0 auto;border:1px solid var(--line)}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.3px;padding:2px 8px;border-radius:99px;background:rgba(200,255,56,.14);color:var(--a);margin-right:6px}
+.cta-card{cursor:pointer;border:1px solid rgba(200,255,56,.38)!important;background:linear-gradient(135deg,rgba(200,255,56,.10),var(--c))}
+nav{
+ position:fixed;left:0;right:0;bottom:0;
+ background:color-mix(in srgb,var(--c) 88%,transparent);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+ border-top:1px solid var(--line);
+ display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:30
+}
+nav button{
+ flex:1;background:transparent;color:var(--m);
+ font-size:11px;font-weight:700;min-height:48px;padding:0 2px;border-radius:14px
+}
+nav button.on{background:var(--a);color:var(--ak);font-weight:800}
 </style></head><body><main id="v"></main><div class="dock"><div id="bub"></div><div class="row"><input id="q" placeholder="Pose une question ou dis ce que tu as fait…" onkeydown="if(event.key=='Enter')send()"><button id="mic" onclick="mic()" title="Enregistrer avec le micro" style="padding:0 14px">🎙</button><button onclick="send()">Envoyer</button></div></div><nav id="nav"></nav><script>
 const T=[['h','Accueil'],['t','TCG'],['c','Collec.'],['b','Bourse'],['p','Patrim.']],LB={pos:'position',watch:'watchlist',coll:'collection',apts:'appartement',prefs:'réglage'};
 const SYM={microsoft:'MSFT',nvidia:'NVDA',apple:'AAPL',lighton:'ALTAI.PA',tesla:'TSLA',amazon:'AMZN',google:'GOOGL',alphabet:'GOOGL',meta:'META',bitcoin:'BTC-USD',ethereum:'ETH-USD',lvmh:'MC.PA',total:'TTE.PA',totalenergies:'TTE.PA',airbus:'AIR.PA'};
@@ -308,28 +405,106 @@ async function sync(){if(!CF.tok||!CF.repo)return;ensurePrefs();const u={};BASE.
   if(!r.ok)throw 0;await fetch(api+'/actions/workflows/monitor.yml/dispatches',{method:'POST',headers:h,body:JSON.stringify({ref:'main'})});localStorage.setItem('sync',k)}catch(e){msg='Synchronisation avec le robot impossible (jeton ou dépôt ?).';ui()}}
 async function yes(){U=JSON.stringify(S);P.forEach(app);P=null;msg='C’est enregistré.';const it=S.coll.find(x=>!x.id&&!x.val&&!x.skip);if(it){const l=cands(it.nom);if(l.length)PK={it,l};else if(CT)it.skip=1}await save()}function no(){P=null;msg='Annulé.';ui()}
 async function save(){try{localStorage.setItem('etat',JSON.stringify(S))}catch(e){msg='Enregistrement impossible.'}sync();ui()}
+function renderAllocationBar(parts){
+ const total=parts.reduce((s,p)=>s+Math.max(0,p.val||0),0);
+ if(total<=0)return '<span class="m">Ajoute des actions, des cartes ou un appartement pour voir la répartition.</span>';
+ const segs=parts.filter(p=>p.val>0).map(p=>{
+  const pct=(p.val/total*100);
+  return `<div class="bar-seg" style="width:${pct.toFixed(1)}%;background:${p.color}" title="${esc(p.label)} : ${pct.toFixed(1)} %"></div>`;
+ }).join('');
+ const legs=parts.filter(p=>p.val>0).map(p=>{
+  const pct=Math.round(p.val/total*100);
+  return `<div class="leg-item"><span class="dot" style="background:${p.color}"></span><span>${esc(p.label)} · <b>${eur(p.val)}</b> (${pct}%)</span></div>`;
+ }).join('');
+ return `<div class="bar-wrap">${segs}</div><div class="legend">${legs}</div>`;
+}
+function renderPatrimoineChart(v,c,im,l){
+ const total=v+c+im;
+ const items=[
+  {label:'Actions',val:v,color:'#C8FF38'},
+  {label:'Collection',val:c,color:'#38BDF8'},
+  {label:'Immobilier',val:im,color:'#A78BFA'}
+ ];
+ const maxVal=Math.max(1,...items.map(i=>i.val));
+ const barsSvg=items.map((it,idx)=>{
+  const y=18+idx*44;
+  const barW=Math.round((it.val/maxVal)*260);
+  return `
+   <text x="0" y="${y+15}" fill="currentColor" opacity="0.8" font-size="12" font-weight="700">${esc(it.label)}</text>
+   <rect x="86" y="${y}" width="260" height="22" rx="11" fill="rgba(155,163,191,0.14)"/>
+   <rect x="86" y="${y}" width="${Math.max(10,barW)}" height="22" rx="11" fill="${it.color}"/>
+   <text x="468" y="${y+15}" text-anchor="end" fill="currentColor" font-size="12" font-weight="800">${eur(it.val)} (${total>0?Math.round(it.val/total*100):0}%)</text>
+  `;
+ }).join('');
+ const revAnn=l*12;
+ return `
+  <div class="c">
+   <h2>Répartition & Graphique Patrimoine</h2>
+   ${renderAllocationBar(items)}
+   <div class="chart-box">
+    <svg class="chart-svg" viewBox="0 0 476 150" role="img" aria-label="Graphique de répartition du patrimoine">
+     ${barsSvg}
+    </svg>
+   </div>
+   <div class="r" style="margin-top:8px">
+    <span class="m">Revenus locatifs estimés</span>
+    <span class="up num">${eur(l)} / mois · ${eur(revAnn)} / an</span>
+   </div>
+  </div>
+ `;
+}
+function renderSparkline(values,accent){
+ if(!Array.isArray(values)||values.length<2)return '';
+ const min=Math.min(...values),max=Math.max(...values),span=(max-min)||1;
+ const w=120,h=32;
+ const pts=values.map((val,i)=>{
+  const x=(i/(values.length-1))*w;
+  const y=h-((val-min)/span)*(h-8)-4;
+  return `${x.toFixed(1)},${y.toFixed(1)}`;
+ }).join(' ');
+ return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;flex:0 0 auto"><polyline fill="none" stroke="${accent}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
+}
 function ui(){ensurePrefs();$('nav').innerHTML=T.map(x=>`<button class="${x[0]==tab?'on':''}" onclick="tab='${x[0]}';ui()">${x[1]}</button>`).join('');
  $('bub').innerHTML=PK?`<div class="c" style="border:1px solid var(--a)"><b>Quelle version est-ce ?</b>${PK.l.map((o,i)=>`<div class="r"><span>${i+1}. ${esc(o.r[1])}<br><span class="m">${eur(o.r[4]||o.r[5])}${o.r[4]?'':' (foil)'} · version ${o.rang}/${o.n} par le prix</span></span><button style="min-height:36px" onclick="pick(${i})">Oui</button></div>`).join('')}<div class="row" style="margin-top:8px"><button class="s" onclick="pick(-1)">Aucune</button></div></div>`:P?`<div class="c" style="border:1px solid var(--a)"><b>Confirmer ?</b> ${P.map(a=>lib(a)).join(' · ')}<div class="row" style="margin-top:8px"><button onclick="yes()">Oui</button><button class="s" onclick="no()">Non</button></div></div>`:msg?`<div class="c">${esc(msg)}</div>`:'';
- const v=S.pos.reduce((a,p)=>a+toE(p.q*cv(p),p.s),0),c=S.coll.reduce((a,x)=>a+cval(x)*(x.q||1),0),im=S.apts.reduce((a,x)=>a+(x.prix||0),0),R=(a,b)=>`<div class="r"><span>${a}</span><span>${b}</span></div>`,H=(t,p)=>`<span class="m">${p}</span><h1>${t}</h1>`,E=t=>`<span class="m">${t}</span>`;
+ const v=S.pos.reduce((a,p)=>a+toE(p.q*cv(p),p.s),0),c=S.coll.reduce((a,x)=>a+cval(x)*(x.q||1),0),im=S.apts.reduce((a,x)=>a+(x.prix||0),0),l=S.apts.reduce((a,x)=>a+(x.loyer||0),0),totVal=v+c+im;
+ const R=(a,b)=>`<div class="r"><span>${a}</span><span>${b}</span></div>`,H=(t,p)=>`<div class="top-meta"><span class="m">${p}</span><span class="pill">LIVE</span></div><h1>${t}</h1>`,E=t=>`<span class="m">${t}</span>`;
  let h='';
- if(tab=='h')h=H('Bonjour',new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))+`<div class="c" style="background:var(--v);color:#fff"><span class="pill" style="background:#fff;color:#2B1B7A">PATRIMOINE</span><div class="big" style="font-size:30px;margin:10px 0 2px">${eur(v+c+im)}</div><span style="font-size:12px">Actions ${eur(v)} · Collection ${eur(c)} · Immobilier ${eur(im)}</span></div>
- ${LF||(L&&!L.valeurs)?`<div class="c" style="border:1px solid var(--dn)"><span class="dn">Cours introuvables : data/latest.json n’est pas lisible. Vérifie que le robot a tourné et que le site s’est mis à jour (onglet Actions de GitHub).</span></div>`:''}<div class="g">${[['CAC 40','^FCHI'],['S&P 500','^GSPC'],['Nasdaq','^IXIC'],['Dow Jones','^DJI'],['DAX','^GDAXI'],['Or','GC=F'],['Bitcoin','BTC-USD'],['Ethereum','ETH-USD'],['Pétrole','CL=F']].map(([n,x])=>{const q=Q(x);return `<div class="c"><span class="m">${n}</span><div class="big">${q?q.prix.toLocaleString('fr-FR',{maximumFractionDigits:0}):'—'}</div>${q?`<span class="${q.var_jour>=0?'up':'dn'}">${q.var_jour>=0?'+':''}${q.var_jour} %</span>`:''}</div>`}).join('')}</div>
- ${ag()>40?`<div class="c" style="border:1px solid var(--dn)"><span class="dn">Les cours datent de ${Math.round(ag())} h : le robot semble en panne. Regarde l’onglet Actions de GitHub.</span></div>`:''}${AL.length?`<div class="c"><h2>À regarder</h2>${AL.slice(-2).reverse().map(a=>`<div class="r"><b>${esc(a.titre)}</b></div><span class="m">${esc(a.envoye.slice(0,10))}</span>`).join('')}</div>`:''}<div class="c"><h2>Ce qui s’est passé</h2>${L&&L.valeurs?[...L.valeurs].sort((a,b)=>Math.abs(b.var_jour)-Math.abs(a.var_jour)).slice(0,3).map(q=>R(esc(q.nom),`<span class="${q.var_jour>=0?'up':'dn'}">${q.var_jour>=0?'+':''}${q.var_jour} %</span>`)).join('')+`<span class="m">Relevé du robot : ${esc(L.maj.slice(0,16).replace('T',' '))} UTC. Cours Yahoo Finance, possiblement différés.</span>`:'<span class="m">Cours du robot indisponibles pour l’instant.</span>'}</div>
- <div class="c" onclick="tab='t';ui()" style="border:1px solid var(--a)"><div class="r"><b>TCG : Riftbound</b><span class="up">Voir</span></div></div>`;
+ if(tab=='h'){
+  const topMovers=L&&L.valeurs?[...L.valeurs].sort((a,b)=>Math.abs(b.var_jour)-Math.abs(a.var_jour)).slice(0,4):[];
+  h=H('Bonjour',new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))+
+   `<div class="c hero-pat"><span class="pill" style="background:#fff;color:#231C58">PATRIMOINE TOTAL</span><div class="big num" style="font-size:32px;margin:10px 0 4px">${eur(totVal)}</div><span style="font-size:12px;opacity:.9">Actions ${eur(v)} · Collection ${eur(c)} · Immobilier ${eur(im)}</span>${renderAllocationBar([{label:'Actions',val:v,color:'#C8FF38'},{label:'Collection',val:c,color:'#38BDF8'},{label:'Immobilier',val:im,color:'#FDE047'}])}</div>`+
+   (LF||(L&&!L.valeurs)?`<div class="c" style="border:1px solid var(--dn)"><span class="dn">Cours introuvables : data/latest.json n’est pas lisible. Vérifie que le robot a tourné et que le site s’est mis à jour (onglet Actions de GitHub).</span></div>`:'')+
+   `<div class="g">${[['CAC 40','^FCHI'],['S&P 500','^GSPC'],['Nasdaq','^IXIC'],['Dow Jones','^DJI'],['DAX','^GDAXI'],['Or','GC=F'],['Bitcoin','BTC-USD'],['Ethereum','ETH-USD'],['Pétrole','CL=F']].map(([n,x])=>{const q=Q(x);const pos=(q&&q.var_jour>=0);return `<div class="c"><span class="m">${n}</span><div class="big num">${q?q.prix.toLocaleString('fr-FR',{maximumFractionDigits:0}):'—'}</div>${q?`<span class="${pos?'up':'dn'} num">${pos?'+':''}${q.var_jour} %</span>`:''}</div>`}).join('')}</div>`+
+   (ag()>40?`<div class="c" style="border:1px solid var(--dn)"><span class="dn">Les cours datent de ${Math.round(ag())} h : le robot semble en panne. Regarde l’onglet Actions de GitHub.</span></div>`:'')+
+   (AL.length?`<div class="c"><h2>À regarder</h2>${AL.slice(-2).reverse().map(a=>`<div class="r"><b>${esc(a.titre)}</b><span class="m">${esc(a.envoye.slice(0,10))}</span></div>`).join('')}</div>`:'')+
+   `<div class="c"><h2>Ce qui bouge le plus</h2>${topMovers.length?topMovers.map(q=>{const pos=q.var_jour>=0;const spark=renderSparkline([q.prix*(1-Math.abs(q.var_jour)/100),q.prix*(pos?1-q.var_jour/200:1+Math.abs(q.var_jour)/200),q.prix],pos?'#34D399':'#FB7185');return `<div class="r"><div><b>${esc(q.nom)}</b><br><span class="m num">${q.prix?q.prix.toLocaleString('fr-FR',{maximumFractionDigits:2})+' '+(q.devise||''):''}</span></div>${spark}<span class="${pos?'up':'dn'} num">${pos?'+':''}${q.var_jour} %</span></div>`}).join('')+`<span class="m" style="display:block;margin-top:8px">Relevé du robot : ${esc(L.maj.slice(0,16).replace('T',' '))} UTC. Cours Yahoo Finance, possiblement différés.</span>`:'<span class="m">Cours du robot indisponibles pour l’instant.</span>'}</div>`+
+   `<div class="c cta-card" onclick="tab='t';ui()"><div class="r"><div><b>TCG : Riftbound & Rebirth</b><br><span class="m">Suivi Cardmarket, collection et alertes</span></div><span class="up">Voir →</span></div></div>`;
+ }
  if(tab=='t'){const al=AL.filter(a=>String(a.symbole).startsWith('tcg:')).slice(-5).reverse();
- h=H('Riftbound',TC?'Données Cardmarket du '+TC.maj:'Cardmarket')+(TC?`<div class="c"><h2>Suivi</h2>${R('Produits suivis',TC.nb_suivis)}${R('Jours d’historique',TC.jours_historique)}<span class="m">Le prix tendance Cardmarket n’est pas un prix de vente réel. Les statistiques propres à chaque produit se débloquent après 30 jours de relevés.</span></div><div class="c"><h2>Scellés les plus chers</h2>${TC.scelles.slice(0,8).map(x=>R(esc(x.nom)+(x.peu_fiable?' <span class="m">(prix peu fiable)</span>':''),`<b>${eur(x.prix)}</b>${x.var_7j!=null?` <span class="${x.var_7j>=0?'up':'dn'}">${x.var_7j} %</span>`:''}`)).join('')}</div>`:'<div class="c"><span class="m">Pas encore de données TCG : lance le robot une fois.</span></div>')+`<div class="c"><h2>Alertes TCG</h2>${al.length?al.map(a=>`<div class="r"><b>${esc(a.titre)}</b></div><span class="m">${esc(a.envoye.slice(0,10))}${/^https:\/\//.test(a.lien)?` · <a href="${esc(a.lien)}" style="color:var(--a)">Cardmarket</a>`:''}</span><details><summary class="m">Détail</summary><span class="m" style="white-space:pre-line">${esc(a.texte)}</span></details>`).join(''):'<span class="m">Aucune alerte TCG pour l’instant.</span>'}</div>`}
- if(tab=='c')h=H('Ma collection','Dis « j’ai ouvert une Jinx signée d’Origins »')+`<div class="c">${R('Valeur estimée',`<b class="up">${eur(c)}</b>`)}</div><div class="c">${S.coll.length?S.coll.map(x=>{const u=safeUrl(x.img);return `<div class="r" style="justify-content:flex-start;gap:12px">${u?`<img class="cimg" src="${esc(u)}" alt="${esc(x.nom)}" loading="lazy" onerror="this.style.display='none'">`:''}<div style="flex:1;min-width:0"><b>${esc(x.nom)}</b>${x.q&&x.q>1?` <span class="m">×${x.q}</span>`:''}<br><span class="m">${cval(x)?eur(cval(x)*(x.q||1))+(x.val?'':' · Cardmarket'):'valeur à préciser'}</span></div></div>`}).join(''):E('Vide pour l’instant.')}</div>`;
+ h=H('Riftbound & TCG',TC?'Données Cardmarket du '+TC.maj:'Cardmarket')+(TC?`<div class="c"><h2>Suivi catalogue</h2>${R('Produits suivis',`<b>${TC.nb_suivis}</b>`)}${R('Jours d’historique',`<b>${TC.jours_historique}</b>`)}<span class="m" style="display:block;margin-top:8px">Le prix tendance Cardmarket n’est pas un prix de vente réel. Les statistiques propres à chaque produit se débloquent après 30 jours de relevés.</span></div><div class="c"><h2>Scellés les plus chers</h2>${TC.scelles.slice(0,8).map(x=>R(esc(x.nom)+(x.peu_fiable?' <span class="m">(prix peu fiable)</span>':''),`<b class="num">${eur(x.prix)}</b>${x.var_7j!=null?` <span class="${x.var_7j>=0?'up':'dn'} num">${x.var_7j} %</span>`:''}`)).join('')}</div>`:'<div class="c"><span class="m">Pas encore de données TCG : lance le robot une fois.</span></div>')+`<div class="c"><h2>Alertes TCG</h2>${al.length?al.map(a=>`<div class="r"><b>${esc(a.titre)}</b><span class="m">${esc(a.envoye.slice(0,10))}</span></div>${safeUrl(a.lien)?`<div class="m"><a href="${esc(a.lien)}" style="color:var(--a)">Voir sur Cardmarket</a></div>`:''}<details style="margin-top:4px"><summary class="m">Détail</summary><span class="m" style="white-space:pre-line">${esc(a.texte)}</span></details>`).join(''):'<span class="m">Aucune alerte TCG pour l’instant.</span>'}</div>`}
+ if(tab=='c')h=H('Ma collection','Dis « j’ai ouvert une Jinx signée d’Origins » ou « ajoute Teemo GGS »')+`<div class="c">${R('Valeur estimée',`<b class="up num" style="font-size:18px">${eur(c)}</b>`)}${R('Cartes enregistrées',`<b class="num">${S.coll.reduce((a,x)=>a+(x.q||1),0)}</b>`)}</div><div class="c"><h2>Pièces de la collection</h2>${S.coll.length?S.coll.map(x=>{const u=safeUrl(x.img);return `<div class="r" style="justify-content:flex-start;gap:12px">${u?`<img class="cimg" src="${esc(u)}" alt="${esc(x.nom)}" loading="lazy" onerror="this.style.display='none'">`:''}<div style="flex:1;min-width:0"><b>${esc(x.nom)}</b>${x.q&&x.q>1?` <span class="m">×${x.q}</span>`:''}<br><span class="m num">${cval(x)?eur(cval(x)*(x.q||1))+(x.val?'':' · Cardmarket'):'valeur à préciser'}</span></div></div>`}).join(''):E('Vide pour l’instant.')}</div>`;
  if(tab=='b'){const o=S.prefs.off;
  const stockNews=NW.filter(n=>!!matchTrackedStock(n));
  const otherNews=NW.filter(n=>!matchTrackedStock(n));
- h=H('Bourse','Dis « j’ai acheté 10 Nvidia à 120 »')+`<div class="c"><h2>Positions</h2>${S.pos.length?S.pos.map(p=>R(`<b>${esc(p.nom)}</b> <span class="m">${esc(p.s||'symbole à vérifier')} · ${p.q} titres${p.px?' · acheté '+p.px:''}</span>`,cv(p)?`<span class="${!p.px||cv(p)>=p.px?'up':'dn'}">${eur(toE(p.q*cv(p),p.s))}${p.px?' · '+((cv(p)/p.px-1)*100).toFixed(1)+' %':''}</span>`:'<span class="m">dis son cours</span>')).join(''):E('Aucune position.')}</div>
- <div class="c"><h2>Watchlist</h2>${S.watch.length?S.watch.map(w=>R(esc(w.nom),`<span class="m">${esc(w.s||'symbole à vérifier')}</span>`)).join(''):E('Vide pour l’instant.')}</div>
- <div class="c"><h2>News Portfolio & Watchlist</h2>${stockNews.length?stockNews.slice(-6).reverse().map(n=>{const m=matchTrackedStock(n);return `<div class="it" style="padding:6px 0"><span class="tag">${esc(m?m.sym:'SUIVI')}</span><span class="m">${esc(n.source||'')}</span><br>${safeUrl(n.lien)?`<a href="${esc(n.lien)}" style="color:var(--a)">${esc(n.titre)}</a>`:esc(n.titre)}</div>`}).join(''):'<span class="m">Aucune actualité ciblée sur tes titres suivis pour l’instant.</span>'}</div>
- <div class="c"><h2>Actualités globales & marchés</h2>${otherNews.length?otherNews.slice(-6).reverse().map(n=>`<div class="it" style="padding:6px 0"><span class="m">${esc(n.nom||'Macro')} · ${esc(n.source||'')}</span><br>${safeUrl(n.lien)?`<a href="${esc(n.lien)}" style="color:var(--a)">${esc(n.titre)}</a>`:esc(n.titre)}</div>`).join(''):'<span class="m">Aucune actualité récupérée.</span>'}</div>${L&&L.erreurs&&L.erreurs.length?`<div class="c"><span class="dn">Symbole introuvable : ${esc(L.erreurs.join(', '))}</span></div>`:''}<div class="c"><h2>Bilan des alertes</h2>${Object.keys(BL).length?Object.entries(BL).map(([t,o])=>R(t.replace(/_/g,' '),`${o.n} alerte(s) · ${o.moyenne_7j>=0?'+':''}${o.moyenne_7j} % à 7 j · ${o.part_hausse} % en hausse`)).join('')+'<span class="m">Évolution du prix 7 jours après chaque alerte : un constat, pas un conseil.</span>':'<span class="m">Pas encore de recul : il faut au moins 7 jours après une alerte.</span>'}</div><div class="c"><h2>Dernières alertes</h2>${AL.length?AL.slice(-5).reverse().map(a=>`<div class="r"><b>${esc(a.titre)}</b></div><span class="m">${esc(a.envoye.slice(0,10))}${safeUrl(a.lien)?` · <a href="${esc(a.lien)}" style="color:var(--a)">Voir le cours</a>`:''}</span><details><summary class="m">Détail</summary><span class="m" style="white-space:pre-line">${esc(a.texte)}</span></details>`).join(''):'<span class="m">Aucune alerte pour l’instant.</span>'}</div>
- <div class="c"><h2>Alertes & Notifications ntfy</h2>${R('Topic ntfy',`<b>${esc(S.prefs.ntfyTopic||'non défini')}</b>`)}${R('Serveur',`<span class="m">${esc(S.prefs.ntfyServer)}</span>`)}${R('Sensibilité',`<b>${S.prefs.sens}</b>`)}${R('Désactivées',o.length?o.join(', ').replace(/_/g,' '):'aucune')}<div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="s" onclick="sendNtfyDigest('stocks')">Push news titres</button><button class="s" onclick="sendNtfyDigest('macro')">Push infos macro</button><button class="s" onclick="sendNtfyDigest('test')">Test ntfy</button></div><span class="m" style="display:block;margin-top:8px">Envoie « topic ntfy MON_TOPIC » pour configurer. Pour l’envoi automatique programmé (taux, géopolitique, news portfolio/watchlist), ajoute le script Python ci-dessous dans ton workflow GitHub Actions.</span></div>`}
- if(tab=='p')h=H('Patrimoine','Privé · dis « j’ai acheté un appartement à Lyon 3e, 150000 €, loyer 700 »')+`<div class="c">${R('Total',`<b>${eur(v+c+im)}</b>`)}</div>`+(S.apts.length?S.apts.map(x=>`<div class="c"><b>${esc(x.nom)}</b>${R('Achat · frais',eur(x.prix)+' · '+eur(x.frais))}${R('Loyer · taxe foncière',eur(x.loyer)+'/mois · '+eur(x.taxe)+'/an')}${x.prix?`<span class="up">Rendement net ≈ ${(((x.loyer||0)*12-(x.taxe||0))/(x.prix+(x.frais||0))*100).toFixed(1)} %</span>`:''}</div>`).join(''):`<div class="c">${E('Aucun appartement.')}</div>`)+'<span class="m">Calcul simple, hors charges non indiquées. Suivi, pas conseil financier.</span>';
+ h=H('Bourse & News','Dis « j’ai acheté 10 Nvidia à 120 »')+
+  `<div class="c"><h2>Positions</h2>${S.pos.length?S.pos.map(p=>{const pos=!p.px||cv(p)>=p.px;return R(`<b>${esc(p.nom)}</b> <span class="m num">${esc(p.s||'symbole à vérifier')} · ${p.q} titres${p.px?' · PRU '+p.px:''}</span>`,cv(p)?`<span class="${pos?'up':'dn'} num">${eur(toE(p.q*cv(p),p.s))}${p.px?' · '+(cv(p)/p.px-1>=0?'+':'')+((cv(p)/p.px-1)*100).toFixed(1)+' %':''}</span>`:'<span class="m">dis son cours</span>')}).join(''):E('Aucune position.')}</div>`+
+  `<div class="c"><h2>Watchlist</h2>${S.watch.length?S.watch.map(w=>R(esc(w.nom),`<span class="m">${esc(w.s||'symbole à vérifier')}</span>`)).join(''):E('Vide pour l’instant.')}</div>`+
+  `<div class="c"><h2>News Portfolio & Watchlist</h2>${stockNews.length?stockNews.slice(-6).reverse().map(n=>{const m=matchTrackedStock(n);return `<div class="it" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="tag">${esc(m?m.sym:'SUIVI')}</span><span class="m">${esc(n.source||'')}</span><br>${safeUrl(n.lien)?`<a href="${esc(n.lien)}" style="color:var(--a);text-decoration:none;font-weight:600">${esc(n.titre)}</a>`:esc(n.titre)}</div>`}).join(''):'<span class="m">Aucune actualité ciblée sur tes titres suivis pour l’instant.</span>'}</div>`+
+  `<div class="c"><h2>Actualités globales & marchés</h2>${otherNews.length?otherNews.slice(-6).reverse().map(n=>`<div class="it" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="m">${esc(n.nom||'Macro')} · ${esc(n.source||'')}</span><br>${safeUrl(n.lien)?`<a href="${esc(n.lien)}" style="color:var(--a);text-decoration:none;font-weight:600">${esc(n.titre)}</a>`:esc(n.titre)}</div>`}).join(''):'<span class="m">Aucune actualité récupérée.</span>'}</div>`+
+  (L&&L.erreurs&&L.erreurs.length?`<div class="c"><span class="dn">Symbole introuvable : ${esc(L.erreurs.join(', '))}</span></div>`:'')+
+  `<div class="c"><h2>Bilan des alertes</h2>${Object.keys(BL).length?Object.entries(BL).map(([t,o])=>R(t.replace(/_/g,' '),`<span class="num">${o.n} alerte(s) · ${o.moyenne_7j>=0?'+':''}${o.moyenne_7j} % à 7 j · ${o.part_hausse} % en hausse</span>`)).join('')+'<span class="m" style="display:block;margin-top:8px">Évolution du prix 7 jours après chaque alerte : un constat, pas un conseil.</span>':'<span class="m">Pas encore de recul : il faut au moins 7 jours après une alerte.</span>'}</div>`+
+  `<div class="c"><h2>Dernières alertes</h2>${AL.length?AL.slice(-5).reverse().map(a=>`<div class="r"><b>${esc(a.titre)}</b><span class="m">${esc(a.envoye.slice(0,10))}</span></div>${safeUrl(a.lien)?`<div class="m"><a href="${esc(a.lien)}" style="color:var(--a)">Voir le cours</a></div>`:''}<details style="margin-top:4px"><summary class="m">Détail</summary><span class="m" style="white-space:pre-line">${esc(a.texte)}</span></details>`).join(''):'<span class="m">Aucune alerte pour l’instant.</span>'}</div>`+
+  `<div class="c"><h2>Alertes & Notifications ntfy</h2>${R('Topic ntfy',`<b>${esc(S.prefs.ntfyTopic||'non défini')}</b>`)}${R('Serveur',`<span class="m">${esc(S.prefs.ntfyServer)}</span>`)}${R('Sensibilité',`<b>${S.prefs.sens}</b>`)}${R('Désactivées',o.length?o.join(', ').replace(/_/g,' '):'aucune')}<div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="s" onclick="sendNtfyDigest('stocks')">Push news titres</button><button class="s" onclick="sendNtfyDigest('macro')">Push infos macro</button><button class="s" onclick="sendNtfyDigest('test')">Test ntfy</button></div><span class="m" style="display:block;margin-top:8px">Envoie « topic ntfy MON_TOPIC » pour configurer.</span></div>`;
+ }
+ if(tab=='p'){
+  h=H('Patrimoine','Privé · dis « j’ai acheté un appartement à Lyon 3e, 150000 €, loyer 700 »')+
+   `<div class="c hero-pat"><span class="pill" style="background:#fff;color:#231C58">NET WORTH</span><div class="big num" style="font-size:32px;margin:10px 0 4px">${eur(totVal)}</div><span style="font-size:12px;opacity:.9">Loyers mensuels : ${eur(l)} · Rendement locatif brut/net suivi en direct</span></div>`+
+   renderPatrimoineChart(v,c,im,l)+
+   (S.apts.length?S.apts.map(x=>{const net=((x.loyer||0)*12-(x.taxe||0))/((x.prix||0)+(x.frais||0)||1)*100;return `<div class="c"><h2>${esc(x.nom)}</h2>${R('Achat · frais',`<span class="num">${eur(x.prix)} · ${eur(x.frais)}</span>`)}${R('Loyer · taxe foncière',`<span class="num">${eur(x.loyer)}/mois · ${eur(x.taxe)}/an</span>`)}${x.prix?`<div class="r"><span class="m">Rendement net estimé</span><span class="up num">${net.toFixed(1)} %</span></div>`:''}</div>`}).join(''):`<div class="c">${E('Aucun appartement enregistré pour l’instant.')}</div>`)+
+   '<span class="m" style="display:block;margin-top:4px">Calcul simple, hors charges non indiquées. Suivi, pas conseil financier.</span>';
+ }
  $('v').innerHTML=h}
 try{const t=localStorage.getItem('etat');if(t){S=Object.assign(S,JSON.parse(t));ensurePrefs()}}catch(e){}
 try{CF=JSON.parse(localStorage.getItem('cfg')||'{}')}catch(e){}
 fetch('data/tcg/catalogue.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{CT=j&&j.p?j:null;ui()}).catch(()=>{});fetch('data/bilan.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{BL=j||{};ui()}).catch(()=>{});fetch('data/tcg_latest.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{TC=j&&j.scelles?j:null;ui()}).catch(()=>{});fetch('data/news.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{NW=Array.isArray(j)?j:[];ui()}).catch(()=>{});fetch('data/latest.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{L=j;ui()}).catch(()=>{LF=1;ui()});fetch('data/alertes.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{AL=Array.isArray(j)?j:[];ui()}).catch(()=>{});ui();
-</script></body></html>"""
+</script></body></html>

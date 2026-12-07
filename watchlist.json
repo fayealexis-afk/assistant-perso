@@ -1,6 +1,5 @@
 {
  "sensibilite": "normale",
- "types_off": [],
  "valeurs": [
   {
    "symbole": "^GSPC",
@@ -43,8 +42,21 @@
    "nom": "EUR/USD"
   },
   {
+   "symbole": "ALTAI.PA",
+   "nom": "LightOn"
+  },
+  {
+   "symbole": "MSFT",
+   "nom": "Microsoft"
+  },
+  {
+   "symbole": "NVDA",
+   "nom": "Nvidia"
+  },
+  {
    "symbole": "AAPL",
    "nom": "Apple"
   }
- ]
+ ],
+ "types_off": []
 }

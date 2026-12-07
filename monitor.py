@@ -164,12 +164,36 @@ def juger(cands, news):
               "est importante pour un investisseur (important true/false) et pourquoi en 1 phrase. "
               'Format : {"alertes":[{"id":0,"envoyer":true,"explication":"","confiance":""}],'
               '"news":[{"id":0,"important":false,"explication":""}]}. Alertes : '
-              + json.dumps([{"id": i, **c["fiche"], "type": c["a"]["type"]} for i, c in enumerate(cands)],
+              + json.dumps([{"id": i, **c["fiche"], "type": c["a"]["type"], "detail": c["a"]["texte"][:700]} for i, c in enumerate(cands)],
                            ensure_ascii=False)
               + " Actualités : " + json.dumps([{"id": i, "valeur": n["nom"], "titre": n["titre"],
                                                 "source": n["source"], "date": n["date"]}
                                                for i, n in enumerate(news)], ensure_ascii=False))
     return gemini(prompt)
+
+
+def evaluer(journal, prix, aujourdhui):
+    """Suivi de la qualite des alertes : evolution du prix 7 et 30 jours apres chaque alerte."""
+    for e in journal:
+        p0, p1 = e.get("prix"), prix.get(e["symbole"])
+        if not p0 or not p1:
+            continue
+        age = (aujourdhui - date.fromisoformat(e["envoye"][:10])).days
+        for j in (7, 30):
+            if age >= j and f"suivi_{j}j" not in e:
+                e[f"suivi_{j}j"] = round((p1 / p0 - 1) * 100, 1)
+
+
+def bilan(journal):
+    out = {}
+    for e in journal:
+        if "suivi_7j" in e:
+            o = out.setdefault(e["type"], {"n": 0, "somme": 0.0, "hausse": 0})
+            o["n"] += 1
+            o["somme"] += e["suivi_7j"]
+            o["hausse"] += e["suivi_7j"] > 0
+    return {t: {"n": o["n"], "moyenne_7j": round(o["somme"] / o["n"], 1),
+                "part_hausse": round(o["hausse"] / o["n"] * 100)} for t, o in out.items()}
 
 
 def main():
@@ -212,6 +236,17 @@ def main():
         except Exception as e:
             print(f"  actualités indisponibles pour {v['nom']} : {e}")
         time.sleep(1)
+    tcg_ko = False
+    try:
+        import tcg
+        tc, resume_tcg = tcg.collecter(os.path.join(DATA, "tcg"),
+                                       SEUILS.get(config.get("sensibilite", "normale"), 3.0), off)
+        cands += [c for c in tc if not deja_envoye(etat, c["v"]["symbole"], c["a"]["type"], c["a"]["bar"])]
+        ecrire_json(os.path.join(DATA, "tcg_latest.json"), resume_tcg)
+        print(f"TCG : {resume_tcg['nb_suivis']} produits suivis, {len(tc)} candidate(s).")
+    except Exception as e:
+        print("TCG indisponible :", e)
+        tcg_ko = True
     verdict = juger(cands, news) or {}
     juges = {x.get("id"): x for x in verdict.get("alertes", [])}
     envoyees = 0
@@ -230,7 +265,8 @@ def main():
         etat.setdefault(c["v"]["symbole"], {})[c["a"]["type"]] = str(c["a"]["bar"])
         journal.append({"envoye": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                         "symbole": c["v"]["symbole"], "type": c["a"]["type"],
-                        "titre": c["a"]["titre"], "texte": texte, "lien": c["a"]["lien"]})
+                        "titre": c["a"]["titre"], "texte": texte, "lien": c["a"]["lien"],
+                        "prix": (c["fiche"] or {}).get("prix")})
         envoyees += 1
     importantes = {x.get("id"): x for x in verdict.get("news", []) if x.get("important")}
     for i, n in enumerate(news):
@@ -239,6 +275,16 @@ def main():
             envoyees += 1
     flux = (flux + [{k: n[k] for k in ("symbole", "nom", "titre", "lien", "source", "date")} for n in news])[-100:]
     etat["_news"] = list(vus)[-500:]
+    prix = {f["symbole"]: f["prix"] for f in fiches}
+    for ligne in lire_json(os.path.join(DATA, "tcg", "catalogue.json"), {"p": []})["p"]:
+        prix[f"tcg:{ligne[0]}"] = ligne[4] or ligne[5]
+    evaluer(journal, prix, aujourdhui)
+    ecrire_json(os.path.join(DATA, "bilan.json"), bilan(journal))
+    panne = len(erreurs) > len(config["valeurs"]) // 2 or tcg_ko
+    if panne and sujet and etat.get("_panne") != str(aujourdhui):
+        envoyer(sujet, "Problème technique", "Le robot n'a pas pu récupérer toutes les données aujourd'hui "
+                "(cours ou fichiers Cardmarket). Regarde le journal dans l'onglet Actions de GitHub.", priorite=4)
+        etat["_panne"] = str(aujourdhui)
     ecrire_json(ETAT, etat)
     ecrire_json(os.path.join(DATA, "alertes.json"), journal[-200:])
     ecrire_json(os.path.join(DATA, "news.json"), flux)

@@ -41,7 +41,7 @@ jobs:
             pip install -r requirements.txt
           fi
 
-      - name: Run monitor script (sans Gemini sur le cron)
+      - name: Run monitor script
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}

@@ -10,12 +10,12 @@ main{max-width:520px;margin:0 auto;padding:18px 18px 190px}h1{font-size:30px;fon
 .dock{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));background:var(--bg);padding:8px 14px;max-width:520px;margin:0 auto;box-sizing:border-box}
 #bub{font-size:13px;margin-bottom:8px}#bub .c{margin:0;padding:10px 12px;white-space:pre-line}.row{display:flex;gap:8px}
 input{flex:1;min-width:0;box-sizing:border-box;background:var(--c);color:var(--t);border:1px solid #3a3d58;border-radius:16px;padding:12px;font:inherit;min-height:48px}
-button{min-height:48px;border:0;border-radius:16px;padding:0 16px;font:inherit;font-weight:800;background:var(--a);color:var(--ak)}button.s{background:var(--c);color:var(--t)}.hide{display:none}
+button{min-height:48px;border:0;border-radius:16px;padding:0 16px;font:inherit;font-weight:800;background:var(--a);color:var(--ak)}button.s{background:var(--c);color:var(--t)}#mic.on{background:var(--dn);color:#fff}.hide{display:none}
 nav{position:fixed;left:0;right:0;bottom:0;background:#14162A;display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}nav button{flex:1;background:transparent;color:var(--m);font-size:11px;min-height:48px;padding:0 2px;border-radius:14px}nav button.on{background:var(--a);color:var(--ak)}
-</style></head><body><main id="v"></main><div class="dock"><div id="bub"></div><div class="row"><input id="q" placeholder="Pose une question ou dis ce que tu as fait…" onkeydown="if(event.key=='Enter')send()"><button onclick="mic()" title="Dicter avec le clavier" style="padding:0 14px">🎙</button><button onclick="send()">Envoyer</button></div></div><nav id="nav"></nav><script>
+</style></head><body><main id="v"></main><div class="dock"><div id="bub"></div><div class="row"><input id="q" placeholder="Pose une question ou dis ce que tu as fait…" onkeydown="if(event.key=='Enter')send()"><button id="mic" onclick="mic()" title="Enregistrer avec le micro" style="padding:0 14px">🎙</button><button onclick="send()">Envoyer</button></div></div><nav id="nav"></nav><script>
 const T=[['h','Accueil'],['t','TCG'],['c','Collec.'],['b','Bourse'],['p','Patrim.']],LB={pos:'position',watch:'watchlist',coll:'collection',apts:'appartement',prefs:'réglage'};
 const SYM={microsoft:'MSFT',nvidia:'NVDA',apple:'AAPL',lighton:'ALTAI.PA',tesla:'TSLA',amazon:'AMZN',google:'GOOGL',alphabet:'GOOGL',meta:'META',bitcoin:'BTC-USD',ethereum:'ETH-USD',lvmh:'MC.PA',total:'TTE.PA',totalenergies:'TTE.PA',airbus:'AIR.PA'};
-let S={pos:[],watch:[],coll:[],apts:[],prefs:{sens:'normale',off:[]}},tab='h',P=null,msg='',L=null,AL=[],NW=[],CF={},LF=0,TC=null,CT=null,BL={},PK=null,U=null;
+let S={pos:[],watch:[],coll:[],apts:[],prefs:{sens:'normale',off:[]}},tab='h',P=null,msg='',L=null,AL=[],NW=[],CF={},LF=0,TC=null,CT=null,BL={},PK=null,U=null,MR=null,MC=[];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=s=>parseFloat(String(s).replace(',','.')),eur=n=>Math.round(n||0).toLocaleString('fr-FR')+' €';
 const nz=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -45,33 +45,18 @@ function loc(t){
  if(m=t.match(/(?:supprime|enlève|retire)\s+(.+?)\s+(?:de|du|des)\s+(?:ma\s+)?(watchlist|collection|portefeuille)/i))return{actions:[{op:'remove',c:{watchlist:'watch',collection:'coll',portefeuille:'pos'}[m[2].toLowerCase()],f:{nom:nm(m[1])}}]};
  return null;
 }
-async function ia(t){
- const key=(CF.gem||'').trim();
- if(!key)throw new Error('Clé Gemini manquante. Envoie : clé gemini TA_CLE');
- const st=JSON.stringify({
+function buildContext(){
+ return JSON.stringify({
   positions:S.pos.map(x=>({nom:x.nom,s:x.s,q:x.q,px:x.px})),
   watchlist:S.watch.map(x=>({nom:x.nom,s:x.s})),
   collection:S.coll.map(x=>({nom:x.nom,q:x.q,val:x.val})),
   appartements:S.apts.map(x=>({nom:x.nom,prix:x.prix,loyer:x.loyer})),
   marche:(L&&L.valeurs||[]).slice(0,25).map(x=>({s:x.symbole,nom:x.nom,prix:x.prix,dev:x.devise}))
  });
- const hints=cands(t).slice(0,5).map(o=>({id:o.r[0],nom:o.r[1],prix:o.r[4]||o.r[5]}));
- const prompt=`Tu es l'assistant personnel de l'utilisateur (bourse/crypto, cartes TCG, collection, appartements). Réponds UNIQUEMENT en JSON valide : {"actions":[{"op":"add|remove|update","c":"pos|watch|coll|apts","f":{}}],"rep":"réponse claire en français"}.
-- Si c'est une question ou demande d'analyse/explication (en français ou anglais) : laisse "actions": [] et réponds utilement dans "rep".
-- Si l'utilisateur ajoute/achète/vend une position ou watchlist : action sur "pos" ou "watch" avec {nom, s (symbole Yahoo Finance si connu), q (positif achat, négatif vente), px}.
-- Si l'utilisateur ouvre une carte TCG : action "add" sur "coll" avec {nom, q:1, val, id}.
-- Si l'utilisateur ajoute/modifie/vend un appartement : action sur "apts" avec {nom, prix, frais, loyer, taxe}.
-Candidats TCG proches : ${JSON.stringify(hints)}
-Contexte utilisateur & marché : ${st}
-Message : ${t}`;
- const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{
-  method:'POST',
-  headers:{'Content-Type':'application/json','x-goog-api-key':key},
-  body:JSON.stringify({generationConfig:{responseMimeType:'application/json',temperature:0.2},contents:[{parts:[{text:prompt}]}]})
- });
- const raw=await res.text();
- if(!res.ok){
-  let detail='HTTP '+res.status;
+}
+function parseGeminiPayload(raw,resOk,status){
+ if(!resOk){
+  let detail='HTTP '+status;
   try{const ej=JSON.parse(raw);if(ej.error&&ej.error.message)detail=ej.error.message}catch(e){}
   throw new Error('Gemini : '+detail);
  }
@@ -79,12 +64,48 @@ Message : ${t}`;
  try{data=JSON.parse(raw)}catch(e){throw new Error('Réponse Gemini illisible')}
  const txt=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]&&data.candidates[0].content.parts[0].text;
  if(!txt)throw new Error('Réponse Gemini vide');
- let out;
- try{out=JSON.parse(txt)}catch(e){return{actions:[],rep:txt.trim()}}
+ try{return JSON.parse(txt)}catch(e){return{actions:[],rep:txt.trim()}}
+}
+function applyGeminiResult(out){
+ if(out&&typeof out.transcript==='string'&&out.transcript.trim())$('q').value=out.transcript.trim();
  if(out&&Array.isArray(out.actions)){
   out.actions.forEach(a=>{if(a&&a.f&&(a.c=='pos'||a.c=='watch'))a.f.s=resSym(a.f.nom,a.f.s)});
  }
- return out||{actions:[],rep:''};
+ if(out&&Array.isArray(out.actions)&&out.actions.length){P=out.actions.map(enrichAction);msg=out.rep||''}
+ else msg=(out&&out.rep)||'Je n’ai pas eu de réponse.';
+}
+async function ia(t,audioBlob){
+ const key=(CF.gem||'').trim();
+ if(!key)throw new Error('Clé Gemini manquante. Envoie : clé gemini TA_CLE');
+ const st=buildContext();
+ const hints=audioBlob?[]:cands(t).slice(0,5).map(o=>({id:o.r[0],nom:o.r[1],prix:o.r[4]||o.r[5]}));
+ const prompt=audioBlob
+  ?`Transcris l'enregistrement audio (en français ou en anglais) et traite la demande de l'utilisateur. Réponds UNIQUEMENT en JSON valide : {"transcript":"texte transcrit","actions":[{"op":"add|remove|update","c":"pos|watch|coll|apts","f":{}}],"rep":"réponse courte en français"}.
+- Si c'est une question ou demande d'analyse : laisse "actions": [] et réponds dans "rep".
+- Si l'utilisateur ajoute/achète/vend une position ou watchlist : action sur "pos" ou "watch" avec {nom, s (symbole Yahoo Finance si connu), q (positif achat, négatif vente), px}.
+- Si l'utilisateur ouvre une carte TCG : action "add" sur "coll" avec {nom, q:1, val, id}.
+- Si l'utilisateur ajoute/modifie/vend un appartement : action sur "apts" avec {nom, prix, frais, loyer, taxe}.
+Contexte utilisateur & marché : ${st}`
+  :`Tu es l'assistant personnel de l'utilisateur (bourse/crypto, cartes TCG, collection, appartements). Réponds UNIQUEMENT en JSON valide : {"actions":[{"op":"add|remove|update","c":"pos|watch|coll|apts","f":{}}],"rep":"réponse claire en français"}.
+- Si c'est une question ou demande d'analyse/explication (en français ou anglais) : laisse "actions": [] et réponds utilement dans "rep".
+- Si l'utilisateur ajoute/achète/vend une position ou watchlist : action sur "pos" ou "watch" avec {nom, s (symbole Yahoo Finance si connu), q (positif achat, négatif vente), px}.
+- Si l'utilisateur ouvre une carte TCG : action "add" sur "coll" avec {nom, q:1, val, id}.
+- Si l'utilisateur ajoute/modifie/vend un appartement : action sur "apts" avec {nom, prix, frais, loyer, taxe}.
+Candidats TCG proches : ${JSON.stringify(hints)}
+Contexte utilisateur & marché : ${st}
+Message : ${t}`;
+ const parts=[{text:prompt}];
+ if(audioBlob){
+  const b64=await new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]||'');fr.onerror=ko;fr.readAsDataURL(audioBlob)});
+  parts.push({inlineData:{mimeType:audioBlob.type||'audio/mp4',data:b64}});
+ }
+ const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',{
+  method:'POST',
+  headers:{'Content-Type':'application/json','x-goog-api-key':key},
+  body:JSON.stringify({generationConfig:{responseMimeType:'application/json',temperature:0.2},contents:[{parts}]})
+ });
+ const raw=await res.text();
+ return parseGeminiPayload(raw,res.ok,res.status);
 }
 function enrichAction(a){
  if(!a||!a.f)return a;
@@ -125,15 +146,43 @@ async function send(){
   try{r=await ia(t)}
   catch(e){msg=(e&&e.message)||'Erreur de connexion à Gemini.';ui();return}
  }
- if(r&&Array.isArray(r.actions)&&r.actions.length){P=r.actions.map(enrichAction);msg=r.rep||''}
- else msg=(r&&r.rep)||'Je n’ai pas eu de réponse.';
+ applyGeminiResult(r);
  ui();
 }
-function mic(){
- const inp=$('q');
- inp.focus();
- msg='Appuie sur le bouton micro du clavier iPhone pour dicter directement.';
- ui();
+async function mic(){
+ const key=(CF.gem||'').trim();
+ if(!key){msg='Clé Gemini manquante. Envoie : clé gemini TA_CLE';ui();return}
+ if(MR&&MR.state==='recording'){MR.stop();return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){
+  msg='Enregistrement micro non supporté sur ce navigateur.';ui();return
+ }
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  MC=[];
+  const mime=MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':(MediaRecorder.isTypeSupported('audio/webm')?'audio/webm':'');
+  MR=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+  MR.ondataavailable=e=>{if(e.data&&e.data.size>0)MC.push(e.data)};
+  MR.onstop=async()=>{
+   $('mic').classList.remove('on');
+   stream.getTracks().forEach(t=>t.stop());
+   const blob=new Blob(MC,{type:MR.mimeType||'audio/mp4'});
+   MR=null;
+   if(!blob.size){msg='Aucun son capté.';ui();return}
+   msg='Transcription et analyse avec Gemini…';ui();
+   try{
+    const out=await ia('',blob);
+    applyGeminiResult(out);
+   }catch(e){msg=(e&&e.message)||'Erreur audio Gemini.';}
+   ui();
+  };
+  MR.start();
+  $('mic').classList.add('on');
+  msg='Enregistrement en cours… appuie à nouveau sur 🎙 pour envoyer.';
+  ui();
+ }catch(e){
+  msg='Impossible d’accéder au micro : vérifie l’autorisation micro dans Réglages.';
+  ui();
+ }
 }
 function tot(){const v=S.pos.reduce((a,p)=>a+toE(p.q*cv(p),p.s),0),c=S.coll.reduce((a,x)=>a+cval(x)*(x.q||1),0),im=S.apts.reduce((a,x)=>a+(x.prix||0),0);return{v,c,im,l:S.apts.reduce((a,x)=>a+(x.loyer||0),0)}}
 const cp=x=>{if(!x.id||!CT)return 0;const r=CT.p.find(y=>y[0]==x.id);return r?(x.foil&&r[5]?r[5]:r[4]||r[5]):0},cval=x=>x.val||cp(x),ag=()=>L&&L.maj?(Date.now()-Date.parse(L.maj))/36e5:0;

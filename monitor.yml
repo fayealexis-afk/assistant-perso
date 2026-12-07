@@ -1,12 +1,17 @@
-name: Daily Monitor
+name: Hourly Monitor
 
 on:
   schedule:
-    - cron: "0 7 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
     inputs:
       test_notification:
         description: "Send a test notification"
+        required: false
+        default: "false"
+        type: string
+      run_gemini:
+        description: "Run Gemini analysis during manual trigger"
         required: false
         default: "false"
         type: string
@@ -15,7 +20,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-monitor
+  group: hourly-monitor
   cancel-in-progress: false
 
 jobs:
@@ -36,11 +41,12 @@ jobs:
             pip install -r requirements.txt
           fi
 
-      - name: Run monitor script
+      - name: Run monitor script (sans Gemini sur le cron)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TEST_NOTIFICATION: ${{ inputs.test_notification }}
+          SKIP_GEMINI: ${{ github.event_name == 'schedule' && 'true' || (inputs.run_gemini == 'true' && 'false' || 'true') }}
         run: |
           python monitor.py
 

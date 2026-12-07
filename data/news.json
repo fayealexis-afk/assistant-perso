@@ -22,5 +22,117 @@
   "lien": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQa1FqeEtZV3NaUWN4TzZQLTNFYS1ISGdoZGJQTjdZTEJtYWJlRVQ2NnRnOERMRWc4cFdyNENRLXp4aklnQ0ozVDQtd1hiQjFrU2c4Z3dtTWNyTS1VWWxQWXNnb0NGN0FDaGRVcGl4akVZSDNvT0ZhTWpraEJnZ0FrOFd5bl85NXVndHZwMzZSZzhDOU9fNDNYVXl0VWhMd3B5SmhBZWc2S2tYV01PMmZUakRBUDdQOE9uVWc?oc=5",
   "source": "Presse-citron",
   "date": "Mon, 07 Dec 2026 13:30:25 GMT"
+ },
+ {
+  "symbole": "^GSPC",
+  "nom": "S&P 500",
+  "titre": "graphiques S&P 500 WRT 8975C 1227 (MR4GJ7) - Warrant | DE000MR4GJ78 - Cotation BOERSE STUTTGART - Bourse Direct",
+  "lien": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQckduOU5IeXd1b0l1SE9SZy0wMjhRX0FLczdXX0hVNThabVNsb1k3SEtYMW9pV0UwWkkxM3JTX2RkSWlmZ0FQU3NhYUY0MUdWcGljM1VLSDlMT0Q4MU84RDZuVFdTaERLRDhTUC1yWk1NTDZ0aTRLNGF6dWxXdExNakd0MmY2TVpINkZsXzB5M254THdzTEhhZ2FxQlc5bmR5TW5MQ3oxdnZ1VGNGT3JRUFRxR2dfZ2hV?oc=5",
+  "source": "Bourse Direct",
+  "date": "Mon, 07 Dec 2026 14:05:40 GMT"
+ },
+ {
+  "symbole": "^IXIC",
+  "nom": "Nasdaq Composite",
+  "titre": "Meta bondit de plus de 4% après la réitération d'une recommandation 'Overweight' - TradingView",
+  "lien": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE80WmgtdnB4cEFwNThtME5SX2U5cmJEUmRwUlhlUHNNU1pHSmdJMnBKNTZxT0pwYlg2WTNNMHY1S09NenlWT0xQWG1VdmdyM0RCcm1oV25WMTh4eEh5Rm5TaVR2NlVkQQ?oc=5",
+  "source": "TradingView",
+  "date": "Mon, 07 Dec 2026 18:14:26 GMT"
+ },
+ {
+  "symbole": "^DJI",
+  "nom": "Dow Jones",
+  "titre": "Edenred: du mouvement au sein des équipes dirigeantes - Les Echos",
+  "lien": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNaGJ1ejBnb001Rnk1aER0cmJlYTJpUlZqbzlGbEVtTjdmSEhaUl9iMURUa0pROUNVcHgxUzk4LUtqdmpFbW0tYlRlcEpPcHpJUjdYZERMek5RTXJjd2s2UDBmQUNHYjhkS0ctbHN4b1RfNE9EcFJwZUtQZ3p6Vkx1NDlYYzQzOXRTdlFTLUZ2bHJzaWpCZDE3RE9oV25sSnRHQmRJd1FUc2k1eW5TbGlGdDZuOUwtbWtNOVhDTTJyOThhODg?oc=5",
+  "source": "Les Echos",
+  "date": "Mon, 07 Dec 2026 17:25:00 GMT"
+ },
+ {
+  "symbole": "GC=F",
+  "nom": "Or",
+  "titre": "«Il est victime de ses qualités» : l’or retrouve son statut de valeur refuge et remonte avec la chute des cryptos - Le Figaro",
+  "lien": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQeHlXZngtNm9DYmowNzJrU2lLd2tudE9yVUM5WGVZZHdhMWE3ekV2aS1ZWXNiZFB1d0xVeFktb0dURmRicmJlX0NCOGtwa09lb2F1TkliTE5QcEJCUXFRNWJNcEdsdlpFY3NSMEtUTl9IbmhHMG5MQWlZT2g0QjEwUHhndU41X0JHRi14SmV4Zkt2YUZiYTUzdkZkUnoxbGtSelFhTkwzN2ZpcmdYX0xjSlM5dWhOQ0RFZ05BOWlTeDFXczRLRXVxNHUxLVZoQVhTeklhanJGdHFNLXlMU2ZqVjBsUDFUdw?oc=5",
+  "source": "Le Figaro",
+  "date": "Mon, 07 Dec 2026 17:50:00 GMT"
+ },
+ {
+  "symbole": "CL=F",
+  "nom": "Pétrole WTI",
+  "titre": "Les exportations de carburéacteur du Nigéria doublent grâce à la raffinerie Dangote - Investing.com France",
+  "lien": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNMndVdjhmSEhCUHlGcV9WckY5UGdOaXc3bjM2Z0xqaWlPZTZlVGNhcXgxZ0NUeGhNVFhYaDBVaWJ6aXg5MDJjckxNOU1CZDI4UlZudjVNS0dZVjlyR3MtRWtuUVhPY19yNEhrLUxCU0NUU3laZk5pem5nbnBoM0s1dzV0U1dlcThZVzNKcDRxMW5GZXVxaTNlSXNLa0hLRF9RTjh0NnRQZHVlNWxhTFpYbTFiYXpxeHFzMnYyb0dPTDJHTGd5cFpKWjB0TWdNblljYVU1aXVB?oc=5",
+  "source": "Investing.com France",
+  "date": "Mon, 07 Dec 2026 18:37:00 GMT"
+ },
+ {
+  "symbole": "CL=F",
+  "nom": "Pétrole WTI",
+  "titre": "Prix du pétrole brut dans le monde, 7 Dec 2026 : la courbe baissière signale un excédent - CMB News",
+  "lien": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRXJXQXdSeGVra2hkOHZiNVZGUmt0Z1Vla19leGhUUjlSSHJwSWZZSmk5NE5uWS1rYlVQcFVqOG12U0k5WlZ4WVpST09ZaXFZZmlRN05PMXV6ckFLYWxieVZBdndnM0h0SmlTWmZQaWJlQ1MzNWZLSWpJVnVpaVBQcFpWZXRTLTlMTm5BYkZHTlk4WlBsUFJHNy16dDVSOWx4TnJFOUlzUjhGdllxY0tNbGg1RGhxXzVydzVLVWVkZExUak0?oc=5",
+  "source": "CMB News",
+  "date": "Mon, 07 Dec 2026 07:59:54 GMT"
+ },
+ {
+  "symbole": "BTC-USD",
+  "nom": "Bitcoin",
+  "titre": "Comment CZ a géré la chute de 37 % de Bitcoin alors que Willy Woo et Kiyosaki sortaient du marché - Yahoo Finance France",
+  "lien": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPX0xuNHo4bHIwVXktUDFnMXg5enZyMmhsYkhKSWNFSjd5ZW9DZ2JueVFfc1FRbm51WlVUQjlIb0w0MXFkZnI5RVA0eUZPaTRwVW9RaklNenM5dENTekxxZXBPWHo4SFM5S1pKSWtRU0ZmOUR2OUNfX1ladW9IMHljNnB6ODg4eXMtN1VFZGtVQ3pwVUU?oc=5",
+  "source": "Yahoo Finance France",
+  "date": "Mon, 07 Dec 2026 18:26:40 GMT"
+ },
+ {
+  "symbole": "ETH-USD",
+  "nom": "Ethereum",
+  "titre": "Bitcoin et Ethereum s’effondrent, mais Strategy et BitMine refusent de céder à la panique - TradingView",
+  "lien": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1DWUVqMkNWZUhDVnFsbFVuMG9YdXVhZFE3Wi10ZDZDbTBqTWRLRUJPdUNSYXFtTGFjVWpwVE9aWHAzUlNfakdFR3VmSXJmZUpkTTJZaFlWV1FhbnllMms4dUZCdkI1ZmwxZDFPWg?oc=5",
+  "source": "TradingView",
+  "date": "Mon, 07 Dec 2026 19:00:00 GMT"
+ },
+ {
+  "symbole": "ETH-USD",
+  "nom": "Ethereum",
+  "titre": "La Fondation Ethereum alerte les utilisateurs de plusieurs protocoles et juge une courbe elliptique non sûre - Cryptoast",
+  "lien": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNcDg4ZE5wd0h1XzRuUnp4c25Xa2tSZlVTeGYwZUpBTmxBamRocUl4eWZNSFlDMnBVaE44ZktGRmx6WFdPMG5lcEdYbDFITEVsQXRselNleElwc0FkaWUyQVRJUVlYbXJJa3dFd2tFcEJha1d6eTEwemRTYnUtNnJnd3QyWUcyVWJCOUxDV1RWVlltVFVQTDlZ?oc=5",
+  "source": "Cryptoast",
+  "date": "Mon, 07 Dec 2026 14:20:28 GMT"
+ },
+ {
+  "symbole": "EURUSD=X",
+  "nom": "EUR/USD",
+  "titre": "Le dollar reste sous la pression de l'emploi américain, avant la Fed - Zonebourse",
+  "lien": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQjdRN1NTdTQxc3RUUnNxeDlhdFhGbmx5U2UydHEzNVVVUk1CNDBIN0dJU2pnM1llbnBNQ09LX3RFbE9kYldVaE8zVWxMeTJ1QmVQdnFyN1RleWFTbng0cFB4TnZ5bkIydFp5MmNaaTdZcF9haG5hRkVJRldGUXFMdlFKWlFaVDQ4ZW9PM1B0bzNKTTdFUVV4UDZmQzI2Ny13aEFNaUoyaVJLcENyMHhTbXlyU2R4TXVlNVNzdHpwTUEyZXJaNkFv?oc=5",
+  "source": "Zonebourse",
+  "date": "Mon, 07 Dec 2026 19:26:22 GMT"
+ },
+ {
+  "symbole": "MSFT",
+  "nom": "Microsoft",
+  "titre": "Nvidia, OpenAI et Microsoft vont former un consortium visant à rendre les agents d'IA interopérables - Boursorama",
+  "lien": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQLVNWdkMzQmFZUDczVE42VUZheDNDODZWNWZneVNaTmRBZWJId2hwbW9FU25Wam1xX3Zmb25lODdpd2x1bFljOUlEcUpGM1FpdDNuNnhaT3B0VjFCRG5SOVdZMnNiQVlEcmV0YVZiWk5rVVN6Ti1mQk40OGRxRzdJUmZWbHE3bE9Qb3ZFOFB1aXVYR3F1VElFNHI1eGNPZldBRlRqZVU4MGxkbmtXeVlWM3N1V21iWkUxajI2QWp6TllTM0FmeEtTWHBjQUg0dkxtMWVVd2V6anFJVldvU1JMOW1HaUsyampfdExMNHZPZVB5cWhvQ3RDaV9UTHlOWWVQcFAzaGpCT05rTjJzeWfSAY4CQVVfeXFMUC1TVnZDM0JhWVA3M1RONlVGYXgzQzg2VjVmZ3lTWk5kQWViSHdocG1vRVNuVmptcV92Zm9uZTg3aXdsdWxZYzlJRHFKRjNRaXQzbjZ4Wk9wdFYxQkRuUjlXWTJzYkFZRHJldGFWYlpOa1VTek4tZkJONDhkcUc3SVJmVmxxN2xPUG92RThQdWl1WEdxdVRJRTRyNXhjT2ZXQUZUamVVODBsZG5rV3lZVjNzdVdtYlpFMWoyNkFqek5ZUzNBZnhLU1hwY0FINHZMbTFlVXdlempxSVZXb1NSTDltR2lLMmpqX3RMTDR2T2VQeXFob0N0Q2lfVEx5TlllUHBQM2hqQk9Oa04yc3ln?oc=5",
+  "source": "Boursorama",
+  "date": "Mon, 07 Dec 2026 18:39:37 GMT"
+ },
+ {
+  "symbole": "MSFT",
+  "nom": "Microsoft",
+  "titre": "Nvidia, OpenAI et Microsoft vont former un consortium visant à rendre les agents d'IA interopérables - TradingView",
+  "lien": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9EVmh4QldYOFlrSk52WlNydUQwS3EwaXZySDQzR0hpaFRzbGNkZ0VoLW5nYUU5bVNFeGkxRDc4X1Fvc3ZEelhLVnhxX3plSUtEMTI5all4RHVKaUlBS0Z0cUZyeEFxaHRMaHAtUmVWc2RlU3hudWVR?oc=5",
+  "source": "TradingView",
+  "date": "Mon, 07 Dec 2026 18:39:37 GMT"
+ },
+ {
+  "symbole": "NVDA",
+  "nom": "Nvidia",
+  "titre": "Nvidia : les inquiétudes s'accumulent - Zonebourse",
+  "lien": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNZjZER0xTZ3dCY3puWU0zdVN2YTBUcUdZRHRLVmJQUFdpTGlOWlN5bldRV3hZX24wQ2RaemFBYjd6T3Vna1NGT1hWODJpY3h1TS1NSnJPNDNaNnEwZndLaXhrb0piRHNodGJoZ1M3QzZKaVBnT2t2dmk1d01yQXNnMXZ2OG1LNFZEZ29adDNZb0IxbzZLRVJmeWdkaDM?oc=5",
+  "source": "Zonebourse",
+  "date": "Mon, 07 Dec 2026 15:29:35 GMT"
+ },
+ {
+  "symbole": "AAPL",
+  "nom": "Apple",
+  "titre": "Apple permet désormais de bloquer un iPhone en cas de crédit impayé - iPhoneSoft",
+  "lien": "https://news.google.com/rss/articles/CBMie0FVX3lxTE00SmlHOHZwbzE2X0w3Qy1sMmxhWWw0SjRsNWFzcFdZekxJMmt3NEU1WEJmVEZQOVpFTVZIb0lnMHkwR1hadTkyU1RYb0pza2VGWDVuc1dLOU1GYzVlYkVxbjRSd2pkcVprVkNKMnA3MC11amEzNVp6YkRjUQ?oc=5",
+  "source": "iPhoneSoft",
+  "date": "Mon, 07 Dec 2026 19:55:07 GMT"
  }
 ]

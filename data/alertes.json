@@ -1,1 +1,11 @@
-[]
+[
+ {
+  "envoye": "2026-12-09T21:56:35+00:00",
+  "symbole": "tcg:904072",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Xin Zhao, Vigilant",
+  "texte": "Xin Zhao, Vigilant (carte, foil) : prix tendance 71.44 €, offre la plus basse 59.00 €. 2 versions de cette carte existent ; celle-ci est la n°2 par le prix (le catalogue n'indique pas laquelle est une OVN, une signée ou une alternative).\nMoyenne 30 jours 194.53 € : -63.3 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 8.4 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Xin%20Zhao%2C%20Vigilant",
+  "prix": 71.44
+ }
+]

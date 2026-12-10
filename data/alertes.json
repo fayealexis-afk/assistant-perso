@@ -7,5 +7,23 @@
   "texte": "Xin Zhao, Vigilant (carte, foil) : prix tendance 71.44 €, offre la plus basse 59.00 €. 2 versions de cette carte existent ; celle-ci est la n°2 par le prix (le catalogue n'indique pas laquelle est une OVN, une signée ou une alternative).\nMoyenne 30 jours 194.53 € : -63.3 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 8.4 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Xin%20Zhao%2C%20Vigilant",
   "prix": 71.44
+ },
+ {
+  "envoye": "2026-12-10T23:42:02+00:00",
+  "symbole": "^GSPC",
+  "type": "mouvement",
+  "titre": "Mouvement inhabituel : S&P 500",
+  "texte": "S&P 500 : 7,046.57 USD, -2.91 % sur la séance du 2026-12-10. 1 sem. -4.9 % · 1 mois -6.3 % · 3 mois -8.0 %. Fourchette sur 249 séances : 6,343.72 à 7,818.93 (le cours dépasse 35 % des clôtures de la période).\nUne baisse de 2.91 % vaut 3.1 fois l'écart-type habituel de S&P 500 (±0.95 % par jour) : rare dans son propre historique.\nLimite : cours Yahoo Finance (source non officielle, possiblement différé), historique d'environ 1 an.",
+  "lien": "https://finance.yahoo.com/quote/%5EGSPC",
+  "prix": 7046.5698
+ },
+ {
+  "envoye": "2026-12-10T23:42:02+00:00",
+  "symbole": "^DJI",
+  "type": "mouvement",
+  "titre": "Mouvement inhabituel : Dow Jones",
+  "texte": "Dow Jones : 49,148.59 USD, -3.13 % sur la séance du 2026-12-10. 1 sem. -3.9 % · 1 mois -5.9 % · 3 mois -6.5 %. Fourchette sur 249 séances : 45,166.64 à 54,349.12 (le cours dépasse 26 % des clôtures de la période).\nUne baisse de 3.13 % vaut 3.6 fois l'écart-type habituel de Dow Jones (±0.88 % par jour) : rare dans son propre historique.\nLimite : cours Yahoo Finance (source non officielle, possiblement différé), historique d'environ 1 an.",
+  "lien": "https://finance.yahoo.com/quote/%5EDJI",
+  "prix": 49148.5898
  }
 ]

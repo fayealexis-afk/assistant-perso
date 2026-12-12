@@ -79,5 +79,14 @@
   "texte": "Ahri, Nine-Tailed Fox (carte, foil) : prix tendance 16.90 €, offre la plus basse 30.00 €.\nMoyenne 30 jours 43.65 € : -61.3 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 8.2 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Ahri%2C%20Nine-Tailed%20Fox",
   "prix": 16.9
+ },
+ {
+  "envoye": "2026-12-12T22:52:27+00:00",
+  "symbole": "tcg:903174",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Jayce, Man of Progress",
+  "texte": "Jayce, Man of Progress (carte) : prix tendance 4.90 €, offre la plus basse 2.49 €.\nMoyenne 30 jours 12.29 € : -60.1 %. Les cartes comparables évoluent de -0.1 % en médiane : cette baisse s'en écarte de 8.2 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Jayce%2C%20Man%20of%20Progress",
+  "prix": 4.9
  }
 ]

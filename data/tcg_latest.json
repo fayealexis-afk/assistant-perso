@@ -1,8 +1,8 @@
 {
- "maj": "2026-12-11",
- "jours_historique": 4,
+ "maj": "2026-12-12",
+ "jours_historique": 5,
  "nb_suivis": 553,
- "seuil_carte": 4.75,
+ "seuil_carte": 4.66,
  "scelles": [
   {
    "id": 898217,
@@ -30,7 +30,7 @@
    "nom": "Riftbound x T1 2025 Worlds Champion Signature Edition",
    "prix": 1354.19,
    "var_7j": null,
-   "peu_fiable": false
+   "peu_fiable": true
   },
   {
    "id": 848218,
@@ -42,21 +42,21 @@
   {
    "id": 848377,
    "nom": "Origins Case (6x Booster Box)",
-   "prix": 804.34,
+   "prix": 810.6,
    "var_7j": null,
    "peu_fiable": false
   },
   {
    "id": 860998,
    "nom": "Spiritforged Case (6x Booster Box)",
-   "prix": 742.4,
+   "prix": 720.74,
    "var_7j": null,
    "peu_fiable": false
   },
   {
    "id": 879290,
    "nom": "Unleashed Case (6x Booster Box)",
-   "prix": 701.65,
+   "prix": 684.44,
    "var_7j": null,
    "peu_fiable": false
   },
@@ -77,14 +77,14 @@
   {
    "id": 897516,
    "nom": "Radiance Case (6x Booster Box)",
-   "prix": 542.45,
+   "prix": 551.04,
    "var_7j": null,
    "peu_fiable": false
   },
   {
    "id": 862801,
    "nom": "Worlds Bundle 2025",
-   "prix": 473.41,
+   "prix": 469.35,
    "var_7j": null,
    "peu_fiable": false
   }

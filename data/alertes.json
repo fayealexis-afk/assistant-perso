@@ -25,5 +25,59 @@
   "texte": "Dow Jones : 49,148.59 USD, -3.13 % sur la séance du 2026-12-10. 1 sem. -3.9 % · 1 mois -5.9 % · 3 mois -6.5 %. Fourchette sur 249 séances : 45,166.64 à 54,349.12 (le cours dépasse 26 % des clôtures de la période).\nUne baisse de 3.13 % vaut 3.6 fois l'écart-type habituel de Dow Jones (±0.88 % par jour) : rare dans son propre historique.\nLimite : cours Yahoo Finance (source non officielle, possiblement différé), historique d'environ 1 an.",
   "lien": "https://finance.yahoo.com/quote/%5EDJI",
   "prix": 49148.5898
+ },
+ {
+  "envoye": "2026-12-12T00:03:05+00:00",
+  "symbole": "EURUSD=X",
+  "type": "mouvement",
+  "titre": "Mouvement inhabituel : EUR/USD",
+  "texte": "EUR/USD : 1.08 USD, -1.19 % sur la séance du 2026-12-11. 1 sem. -0.5 % · 1 mois -3.0 % · 3 mois -6.8 %. Fourchette sur 258 séances : 1.08 à 1.20 (le cours dépasse 0 % des clôtures de la période).\nUne baisse de 1.19 % vaut 3.3 fois l'écart-type habituel de EUR/USD (±0.35 % par jour) : rare dans son propre historique.\nLimite : cours Yahoo Finance (source non officielle, possiblement différé), historique d'environ 1 an.",
+  "lien": "https://finance.yahoo.com/quote/EURUSD%3DX",
+  "prix": 1.0762
+ },
+ {
+  "envoye": "2026-12-12T00:03:05+00:00",
+  "symbole": "EURUSD=X",
+  "type": "plus_bas",
+  "titre": "Plus bas sur 1 an : EUR/USD",
+  "texte": "EUR/USD : 1.08 USD, -1.19 % sur la séance du 2026-12-11. 1 sem. -0.5 % · 1 mois -3.0 % · 3 mois -6.8 %. Fourchette sur 258 séances : 1.08 à 1.20 (le cours dépasse 0 % des clôtures de la période).\nLe cours passe sous son plus bas de la période.\nLimite : cours Yahoo Finance (source non officielle, possiblement différé), historique d'environ 1 an.",
+  "lien": "https://finance.yahoo.com/quote/EURUSD%3DX",
+  "prix": 1.0762
+ },
+ {
+  "envoye": "2026-12-12T00:03:05+00:00",
+  "symbole": "tcg:900480",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Jinx, Demolitionist",
+  "texte": "Jinx, Demolitionist (carte) : prix tendance 10.33 €, offre la plus basse 20.00 €.\nMoyenne 30 jours 39.11 € : -73.6 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 11.5 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Jinx%2C%20Demolitionist",
+  "prix": 10.33
+ },
+ {
+  "envoye": "2026-12-12T00:03:05+00:00",
+  "symbole": "tcg:904078",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Seraphine, Not Alone",
+  "texte": "Seraphine, Not Alone (carte, foil) : prix tendance 125.54 €, offre la plus basse 135.00 €. 2 versions de cette carte existent ; celle-ci est la n°2 par le prix (le catalogue n'indique pas laquelle est une OVN, une signée ou une alternative).\nMoyenne 30 jours 343.89 € : -63.5 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 8.7 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Seraphine%2C%20Not%20Alone",
+  "prix": 125.54
+ },
+ {
+  "envoye": "2026-12-12T00:03:05+00:00",
+  "symbole": "tcg:866422",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Teemo, Scout",
+  "texte": "Teemo, Scout (carte, foil) : prix tendance 2,957.76 €, offre la plus basse 2,000.00 €.\nMoyenne 30 jours 1,115.21 € : +165.2 %. Les cartes comparables évoluent de +0.0 % en médiane : cette hausse s'en écarte de 8.4 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Teemo%2C%20Scout",
+  "prix": 2957.76
+ },
+ {
+  "envoye": "2026-12-12T00:03:06+00:00",
+  "symbole": "tcg:920105",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Ahri, Nine-Tailed Fox",
+  "texte": "Ahri, Nine-Tailed Fox (carte, foil) : prix tendance 16.90 €, offre la plus basse 30.00 €.\nMoyenne 30 jours 43.65 € : -61.3 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 8.2 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Ahri%2C%20Nine-Tailed%20Fox",
+  "prix": 16.9
  }
 ]

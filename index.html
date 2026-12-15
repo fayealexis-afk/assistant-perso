@@ -81,10 +81,10 @@ nav{
 }
 nav button{flex:1;background:transparent;color:var(--m);font-size:11px;font-weight:600;min-height:46px;padding:0 2px;border-radius:12px}
 nav button.on{background:var(--a);color:var(--ak);font-weight:700}
-</style></head><body><main id="v"></main><div class="dock"><div id="bub"></div><div class="row"><input id="q" placeholder="Pose une question ou dis ce que tu as fait…" onkeydown="if(event.key=='Enter')send()"><button id="mic" onclick="mic()" title="Enregistrer avec le micro" style="padding:0 14px">🎙</button><button onclick="send()">Envoyer</button></div></div><nav id="nav"></nav><script>
+</style></head><body><main id="v"></main><div class="dock"><div id="bub"></div><div class="row"><input id="q" placeholder="Pose une question ou dis ce que tu as fait…" onkeydown="if(event.key=='Enter')send()"><button id="mic" onclick="mic()" title="Dicter ou enregistrer avec le micro" style="padding:0 14px">🎙</button><button onclick="send()">Envoyer</button></div></div><nav id="nav"></nav><script>
 const T=[['h','Accueil'],['t','TCG'],['c','Collec.'],['b','Bourse'],['p','Patrim.']],LB={pos:'position',watch:'watchlist',coll:'collection',apts:'appartement',prefs:'réglage'};
 const SYM={microsoft:'MSFT',nvidia:'NVDA',apple:'AAPL',lighton:'ALTAI.PA',tesla:'TSLA',amazon:'AMZN',google:'GOOGL',alphabet:'GOOGL',meta:'META',bitcoin:'BTC-USD',ethereum:'ETH-USD',lvmh:'MC.PA',total:'TTE.PA',totalenergies:'TTE.PA',airbus:'AIR.PA'};
-let S={pos:[],watch:[],coll:[],apts:[],prefs:{sens:'normale',off:[],ntfyTopic:'',ntfyServer:'https://ntfy.sh',ntfyMacro:true,ntfyStocks:true}},tab='h',P=null,msg='',L=null,AL=[],NW=[],CF={},LF=0,TC=null,CT=null,BL={},PK=null,U=null,MR=null,MC=[];
+let S={pos:[],watch:[],coll:[],apts:[],prefs:{sens:'normale',off:[],ntfyTopic:'',ntfyServer:'https://ntfy.sh',ntfyMacro:true,ntfyStocks:true}},tab='h',P=null,msg='',L=null,AL=[],NW=[],CF={},LF=0,TC=null,CT=null,BL={},PK=null,U=null,MR=null,MC=[],SR=null,listening=false;
 const $=i=>document.getElementById(i),esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>{const s=String(u||'').trim();return /^https:\/\//i.test(s)?s:''};
 const num=s=>parseFloat(String(s).replace(',','.')),eur=n=>Math.round(n||0).toLocaleString('fr-FR')+' €';
@@ -93,7 +93,18 @@ const find=(c,f)=>{const n=nz(f.nom||'');return(S[c]||[]).find(x=>(f.s&&x.s==f.s
 const Q=x=>L&&L.valeurs&&L.valeurs.find(y=>y.symbole==x),RT=()=>{const e=Q('EURUSD=X');return e?e.prix:1},cv=p=>{const q=Q(p.s);return q?q.prix:(p.cours||p.px||0)},toE=(v,x)=>{const q=Q(x);return q&&q.devise=='USD'?v/RT():v};
 const nm=n=>n.replace(/^(les\s+actions?\s+(de|d['’])\s*|l['’]\s*|le\s+|la\s+|mon\s+|ma\s+)/i,'').trim();
 const AMT=v=>{v=String(v).replace(/\s/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return num(v)};
-function ensurePrefs(){if(!S.prefs||typeof S.prefs!='object')S.prefs={sens:'normale',off:[],ntfyTopic:'',ntfyServer:'https://ntfy.sh',ntfyMacro:true,ntfyStocks:true};if(!Array.isArray(S.prefs.off))S.prefs.off=[];if(typeof S.prefs.ntfyTopic!='string')S.prefs.ntfyTopic='';if(!S.prefs.ntfyServer)S.prefs.ntfyServer='https://ntfy.sh';if(S.prefs.ntfyMacro===undefined)S.prefs.ntfyMacro=true;if(S.prefs.ntfyStocks===undefined)S.prefs.ntfyStocks=true}
+function ensurePrefs(){
+ if(!S.prefs||typeof S.prefs!='object')S.prefs={sens:'normale',off:[],ntfyTopic:'',ntfyServer:'https://ntfy.sh',ntfyMacro:true,ntfyStocks:true};
+ if(!Array.isArray(S.prefs.off))S.prefs.off=[];
+ if(typeof S.prefs.ntfyTopic!='string')S.prefs.ntfyTopic='';
+ if(!S.prefs.ntfyServer)S.prefs.ntfyServer='https://ntfy.sh';
+ if(S.prefs.ntfyMacro===undefined)S.prefs.ntfyMacro=true;
+ if(S.prefs.ntfyStocks===undefined)S.prefs.ntfyStocks=true;
+ if(!CF.provider)CF.provider='auto';
+ if(!CF.gemModel)CF.gemModel='gemini-2.5-flash';
+ if(!CF.groqModel)CF.groqModel='openai/gpt-oss-20b';
+ if(!CF.orModel)CF.orModel='openrouter/free';
+}
 function resSym(nom,s){
  if(s&&s.trim())return s.trim().toUpperCase();
  const clean=nz(nom).trim();
@@ -122,8 +133,8 @@ function buildContext(){
   watchlist:S.watch.map(x=>({nom:x.nom,s:x.s})),
   collection:S.coll.map(x=>({nom:x.nom,q:x.q,val:x.val,img:x.img})),
   appartements:S.apts.map(x=>({nom:x.nom,prix:x.prix,loyer:x.loyer})),
-  marche:(L&&L.valeurs||[]).slice(0,25).map(x=>({s:x.symbole,nom:x.nom,prix:x.prix,dev:x.devise})),
-  actualites:(NW||[]).slice(-10).map(n=>({titre:n.titre,nom:n.nom,source:n.source,date:n.date||n.envoye||''}))
+  marche:(L&&L.valeurs||[]).slice(0,20).map(x=>({s:x.symbole,nom:x.nom,prix:x.prix,dev:x.devise})),
+  actualites:(NW||[]).slice(-6).map(n=>({titre:n.titre,nom:n.nom,source:n.source,date:n.date||n.envoye||''}))
  });
 }
 function extractJsonBlock(txt){
@@ -147,6 +158,121 @@ function parseGeminiPayload(raw,resOk,status){
  const parsed=extractJsonBlock(txt);
  return parsed||{actions:[],rep:txt};
 }
+function parseOpenAiCompatPayload(raw,resOk,status,label){
+ if(!resOk){
+  let detail='HTTP '+status;
+  try{const ej=JSON.parse(raw);if(ej.error&&ej.error.message)detail=ej.error.message}catch(e){}
+  throw new Error(label+' : '+detail);
+ }
+ let data;
+ try{data=JSON.parse(raw)}catch(e){throw new Error('Réponse '+label+' illisible')}
+ const c0=data&&data.choices&&data.choices[0];
+ const txt=String((c0&&c0.message&&c0.message.content)||(c0&&c0.text)||'').trim();
+ if(!txt)throw new Error('Réponse '+label+' vide');
+ const parsed=extractJsonBlock(txt);
+ return parsed||{actions:[],rep:txt};
+}
+function buildPrompt(t,hints,st){
+ return 'Tu es l’assistant personnel de l’utilisateur (bourse/crypto, cartes TCG/Riftbound/Rebirth, collection, appartements). '
+  +'Réponds UNIQUEMENT en JSON valide sans texte autour : {"actions":[{"op":"add|remove|update","c":"pos|watch|coll|apts","f":{}}],"rep":"réponse courte et claire en français"}. '
+  +'Règles : '
+  +'- Si c’est une question ou analyse : "actions": [] et réponse dans "rep". '
+  +'- Si l’utilisateur ajoute/achète/vend une position ou watchlist : action sur "pos" ou "watch" avec {nom, s (symbole Yahoo Finance si connu, ex: AAPL, NVDA, MSFT, BTC-USD), q (nombre : positif achat, négatif vente), px (nombre ou null)}. '
+  +'- Si l’utilisateur ajoute une carte TCG/Rebirth/Riftbound : action "add" sur "coll" avec {nom (ex: Teemo GGS, Jinx), q:1, val (prix estimé en euros si connu ou null), id, img:""}. '
+  +'- Si l’utilisateur ajoute/modifie/vend un appartement : action sur "apts" avec {nom, prix, frais, loyer, taxe}. '
+  +'Candidats catalogue local TCG : '+JSON.stringify(hints)+' '
+  +'Contexte utilisateur & marché : '+st+' '
+  +'Message : '+t;
+}
+async function callGemini(prompt){
+ const key=(CF.gem||'').trim();
+ if(!key)throw new Error('Clé Gemini manquante.');
+ const model=(CF.gemModel||'gemini-2.5-flash').trim();
+ const body={generationConfig:{temperature:0.2},contents:[{parts:[{text:prompt}]}]};
+ const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
+  method:'POST',
+  headers:{'Content-Type':'application/json','x-goog-api-key':key},
+  body:JSON.stringify(body)
+ });
+ const raw=await res.text();
+ return parseGeminiPayload(raw,res.ok,res.status);
+}
+async function callGroq(prompt){
+ const key=(CF.groq||'').trim();
+ if(!key)throw new Error('Clé Groq manquante.');
+ const model=(CF.groqModel||'openai/gpt-oss-20b').trim();
+ const res=await fetch('https://api.groq.com/openai/v1/chat/completions',{
+  method:'POST',
+  headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+  body:JSON.stringify({
+   model:model,
+   temperature:0.2,
+   messages:[{role:'user',content:prompt}]
+  })
+ });
+ const raw=await res.text();
+ return parseOpenAiCompatPayload(raw,res.ok,res.status,'Groq');
+}
+async function callOpenRouter(prompt){
+ const key=(CF.or||'').trim();
+ if(!key)throw new Error('Clé OpenRouter manquante.');
+ const model=(CF.orModel||'openrouter/free').trim();
+ const res=await fetch('https://openrouter.ai/api/v1/chat/completions',{
+  method:'POST',
+  headers:{
+   'Content-Type':'application/json',
+   'Authorization':'Bearer '+key,
+   'HTTP-Referer':location.origin||'https://github.com',
+   'X-Title':'Assistant Perso'
+  },
+  body:JSON.stringify({
+   model:model,
+   temperature:0.2,
+   messages:[{role:'user',content:prompt}]
+  })
+ });
+ const raw=await res.text();
+ return parseOpenAiCompatPayload(raw,res.ok,res.status,'OpenRouter');
+}
+function getProviderOrder(){
+ ensurePrefs();
+ const p=(CF.provider||'auto').toLowerCase();
+ if(p==='gemini')return['gemini'];
+ if(p==='groq')return['groq'];
+ if(p==='openrouter')return['openrouter'];
+ const order=[];
+ if((CF.gem||'').trim())order.push('gemini');
+ if((CF.groq||'').trim())order.push('groq');
+ if((CF.or||'').trim())order.push('openrouter');
+ return order;
+}
+async function ia(t){
+ ensurePrefs();
+ const order=getProviderOrder();
+ if(!order.length){
+  throw new Error('Aucune clé IA configurée. Envoie : clé groq TA_CLE ou clé gemini TA_CLE ou clé openrouter TA_CLE');
+ }
+ const st=buildContext();
+ const hints=cands(t).slice(0,5).map(o=>({id:o.r[0],nom:o.r[1],prix:o.r[4]||o.r[5]}));
+ const prompt=buildPrompt(t,hints,st);
+ const errors=[];
+ for(let i=0;i<order.length;i++){
+  const prov=order[i];
+  try{
+   let out;
+   if(prov==='gemini')out=await callGemini(prompt);
+   else if(prov==='groq')out=await callGroq(prompt);
+   else out=await callOpenRouter(prompt);
+   if(i>0&&out&&typeof out.rep==='string'){
+    out.rep=(out.rep?out.rep+'\n':'')+'(Répondu via '+prov+')';
+   }
+   return out;
+  }catch(e){
+   errors.push((e&&e.message)||prov);
+  }
+ }
+ throw new Error(errors.join(' · '));
+}
 function applyGeminiResult(out){
  if(out&&typeof out.transcript==='string'&&out.transcript.trim())$('q').value=out.transcript.trim();
  if(out&&Array.isArray(out.actions)){
@@ -159,30 +285,6 @@ function applyGeminiResult(out){
  if(out&&Array.isArray(out.actions)&&out.actions.length){P=out.actions.map(enrichAction);msg=out.rep||''}
  else msg=(out&&out.rep)||'Je n’ai pas eu de réponse.';
 }
-async function ia(t,audioBlob){
- const key=(CF.gem||'').trim();
- if(!key)throw new Error('Clé Gemini manquante. Envoie : clé gemini TA_CLE');
- const st=buildContext();
- const hints=audioBlob?[]:cands(t).slice(0,5).map(o=>({id:o.r[0],nom:o.r[1],prix:o.r[4]||o.r[5]}));
- const needWeb=!audioBlob&&/carte|tcg|riftbound|rebirth|collection|teemo|timo|ggs|foil|signature|cardmarket|news|actu|macro|geopolit|taux|banque|fed|bce|petrole|guerre|inflation|portfolio|watchlist|action|bourse/i.test(t||'');
- const prompt=audioBlob
-  ?"Transcris l'enregistrement audio (en français ou en anglais) et traite la demande de l'utilisateur. Vérifie l'orthographe exacte des cartes/personnages (ex: Teemo, pas Timo) et cherche sur le web si nécessaire. Réponds UNIQUEMENT en JSON valide : {\"transcript\":\"texte transcrit\",\"actions\":[{\"op\":\"add|remove|update\",\"c\":\"pos|watch|coll|apts\",\"f\":{}}],\"rep\":\"réponse courte en français\"}.\n- Si c'est une question ou demande d'analyse : laisse \"actions\": [] et réponds dans \"rep\".\n- Si l'utilisateur ajoute/achète/vend une position ou watchlist : action sur \"pos\" ou \"watch\" avec {nom, s (symbole Yahoo Finance si connu), q (positif achat, négatif vente), px}.\n- Si l'utilisateur ajoute une carte TCG/Rebirth/Riftbound : action \"add\" sur \"coll\" avec {nom (orthographe officielle vérifiée), q:1, val (prix estimé si trouvé, sinon null), id, img (URL https directe d'image de carte si trouvée, sinon \"\")}.\n- Si l'utilisateur ajoute/modifie/vend un appartement : action sur \"apts\" avec {nom, prix, frais, loyer, taxe}.\nContexte utilisateur & marché : "+st
-  :"Tu es l'assistant personnel de l'utilisateur (bourse/crypto, cartes TCG/Riftbound/Rebirth, collection, appartements). Utilise la recherche Google quand l'utilisateur mentionne une carte, une extension/jeu (comme Rebirth ou Riftbound), une orthographe incertaine (ex: Timo -> Teemo GGS), des actualités géopolitiques/macroéconomiques pouvant impacter les marchés ou des news sur son portfolio/watchlist. Réponds UNIQUEMENT en JSON valide : {\"actions\":[{\"op\":\"add|remove|update\",\"c\":\"pos|watch|coll|apts\",\"f\":{}}],\"rep\":\"réponse claire en français\"}.\n- Si c'est une question ou demande d'analyse/explication (en français ou anglais) : laisse \"actions\": [] et réponds utilement dans \"rep\".\n- Si l'utilisateur ajoute/achète/vend une position ou watchlist : action sur \"pos\" ou \"watch\" avec {nom, s (symbole Yahoo Finance si connu), q (positif achat, négatif vente), px}.\n- Si l'utilisateur ajoute une carte à sa collection : action \"add\" sur \"coll\" avec {nom (nom exact vérifié sur le web), q:1, val (valeur estimée en euros si connue), id, img (URL https directe de l'image de la carte si trouvée, sinon \"\")}.\n- Si l'utilisateur ajoute/modifie/vend un appartement : action sur \"apts\" avec {nom, prix, frais, loyer, taxe}.\nCandidats catalogue local TCG : "+JSON.stringify(hints)+"\nContexte utilisateur & marché : "+st+"\nMessage : "+t;
- const parts=[{text:prompt}];
- if(audioBlob){
-  const b64=await new Promise((ok,ko)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]||'');fr.onerror=ko;fr.readAsDataURL(audioBlob)});
-  parts.push({inlineData:{mimeType:audioBlob.type||'audio/mp4',data:b64}});
- }
- const body={generationConfig:{temperature:0.2},contents:[{parts}]};
- if(audioBlob||needWeb)body.tools=[{google_search:{}}];
- const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
-  method:'POST',
-  headers:{'Content-Type':'application/json','x-goog-api-key':key},
-  body:JSON.stringify(body)
- });
- const raw=await res.text();
- return parseGeminiPayload(raw,res.ok,res.status);
-}
 function enrichAction(a){
  if(!a||!a.f)return a;
  if((a.c=='pos'||a.c=='watch')&&!a.f.s)a.f.s=resSym(a.f.nom,a.f.s);
@@ -193,16 +295,39 @@ function enrichAction(a){
  }
  return a;
 }
-function app(a){const{op,c,f}=a;if(c=='prefs'){ensurePrefs();if(f.sens)S.prefs.sens=f.sens;if(f.type){const o=S.prefs.off,i=o.indexOf(f.type);if(f.actif&&i>=0)o.splice(i,1);if(!f.actif&&i<0)o.push(f.type)}if(f.ntfyTopic!==undefined)S.prefs.ntfyTopic=String(f.ntfyTopic||'').trim();if(f.ntfyServer)S.prefs.ntfyServer=safeUrl(f.ntfyServer)||'https://ntfy.sh';if(f.ntfyMacro!==undefined)S.prefs.ntfyMacro=!!f.ntfyMacro;if(f.ntfyStocks!==undefined)S.prefs.ntfyStocks=!!f.ntfyStocks;return}
+function app(a){
+ const{op,c,f}=a||{};if(!op||!c||!f)return;
+ if(c=='prefs'){ensurePrefs();if(f.sens)S.prefs.sens=f.sens;if(f.type){const o=S.prefs.off,i=o.indexOf(f.type);if(f.actif&&i>=0)o.splice(i,1);if(!f.actif&&i<0)o.push(f.type)}if(f.ntfyTopic!==undefined)S.prefs.ntfyTopic=String(f.ntfyTopic||'').trim();if(f.ntfyServer)S.prefs.ntfyServer=safeUrl(f.ntfyServer)||'https://ntfy.sh';if(f.ntfyMacro!==undefined)S.prefs.ntfyMacro=!!f.ntfyMacro;if(f.ntfyStocks!==undefined)S.prefs.ntfyStocks=!!f.ntfyStocks;return}
  if(!S[c])return;const e=find(c,f);
  if(op=='remove'){if(e)S[c]=S[c].filter(x=>x!=e)}
- else if(c=='pos'&&op=='add'){if(e){e.q+=f.q;if(e.q<=0)S.pos=S.pos.filter(x=>x!=e);else if(f.px&&f.q>0)e.px=f.px}else if(f.q>0)S.pos.push({...f})}
- else if(op=='update'){if(e)Object.assign(e,{...f,nom:e.nom,img:safeUrl(f.img||e.img)})}else if(!e)S[c].push({...f,img:safeUrl(f.img)})}
+ else if(c=='pos'&&op=='add'){
+  const qNum=Number(f.q);
+  const pxNum=(f.px!==undefined&&f.px!==null&&f.px!==''&&!Number.isNaN(Number(f.px)))?Number(f.px):undefined;
+  if(Number.isNaN(qNum)||qNum===0)return;
+  if(e){e.q=Number(e.q||0)+qNum;if(e.q<=0)S.pos=S.pos.filter(x=>x!=e);else if(pxNum!==undefined&&qNum>0)e.px=pxNum}
+  else if(qNum>0)S.pos.push({...f,q:qNum,...(pxNum!==undefined?{px:pxNum}:{})})
+ }
+ else if(op=='update'){
+  if(e){
+   const cleanF={...f};
+   if(cleanF.q!==undefined&&!Number.isNaN(Number(cleanF.q)))cleanF.q=Number(cleanF.q);
+   if(cleanF.px!==undefined&&cleanF.px!==''&&!Number.isNaN(Number(cleanF.px)))cleanF.px=Number(cleanF.px);
+   Object.assign(e,{...cleanF,nom:e.nom,img:safeUrl(cleanF.img||e.img)})
+  }
+ }
+ else if(!e){
+  const cleanF={...f};
+  if(cleanF.q!==undefined&&!Number.isNaN(Number(cleanF.q)))cleanF.q=Number(cleanF.q);
+  if(cleanF.prix!==undefined&&cleanF.prix!==''&&!Number.isNaN(Number(cleanF.prix)))cleanF.prix=Number(cleanF.prix);
+  if(cleanF.loyer!==undefined&&cleanF.loyer!==''&&!Number.isNaN(Number(cleanF.loyer)))cleanF.loyer=Number(cleanF.loyer);
+  S[c].push({...cleanF,img:safeUrl(cleanF.img)})
+ }
+}
 function lib(a){
  const f=a.f||{};
  if(a.c=='pos'&&a.op=='add'){
   const q=Q(f.s),refPx=f.px||(q?q.prix:0);
-  return (f.q<0?'Vendre':'Acheter')+' '+Math.abs(f.q||1)+' '+esc(f.nom||'')+(f.s?' ('+esc(f.s)+')':'')+(refPx?' à ~'+refPx+(q&&q.devise?' '+q.devise:' €'):'');
+  return (Number(f.q)<0?'Vendre':'Acheter')+' '+Math.abs(Number(f.q)||1)+' '+esc(f.nom||'')+(f.s?' ('+esc(f.s)+')':'')+(refPx?' à ~'+refPx+(q&&q.devise?' '+q.devise:' €'):'');
  }
  if(a.c=='coll'&&a.op=='add'){
   const l=!f.id&&!f.val&&CT?cands(f.nom):[];
@@ -218,48 +343,97 @@ async function send(){
  if(!P&&!PK&&/^(annule|annuler|défaire|retour)/i.test(t)){if(U){S=JSON.parse(U);ensurePrefs();U=null;msg='Dernière action annulée.';return save()}msg='Rien à annuler.';return ui()}
  if(P&&/^(oui|ok|d['’]accord|vas-y|confirme)/i.test(t))return yes();
  if(P&&/^(non|annule)/i.test(t))return no();
- msg='Gemini réfléchit…';ui();
+ msg='L’IA réfléchit…';ui();
  let r=loc(t);
  if(!r){
   try{r=await ia(t)}
-  catch(e){msg=(e&&e.message)||'Erreur de connexion à Gemini.';ui();return}
+  catch(e){msg=(e&&e.message)||'Erreur de connexion à l’IA.';ui();return}
  }
  applyGeminiResult(r);
  ui();
 }
-async function mic(){
- const key=(CF.gem||'').trim();
- if(!key){msg='Clé Gemini manquante. Envoie : clé gemini TA_CLE';ui();return}
+function startAudioFallback(){
  if(MR&&MR.state==='recording'){MR.stop();return}
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){
-  msg='Enregistrement micro non supporté sur ce navigateur.';ui();return
+  msg='Dictee vocale non supportee sur ce navigateur.';ui();return;
  }
- try{
-  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
   MC=[];
   const mime=MediaRecorder.isTypeSupported('audio/mp4')?'audio/mp4':(MediaRecorder.isTypeSupported('audio/webm')?'audio/webm':'');
   MR=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
-  MR.ondataavailable=e=>{if(e.data&&e.data.size>0)MC.push(e.data)};
-  MR.onstop=async()=>{
+  MR.ondataavailable=function(e){if(e.data&&e.data.size>0)MC.push(e.data)};
+  MR.onstop=function(){
    $('mic').classList.remove('on');
-   stream.getTracks().forEach(t=>t.stop());
-   const blob=new Blob(MC,{type:MR.mimeType||'audio/mp4'});
+   stream.getTracks().forEach(function(t){t.stop()});
    MR=null;
-   if(!blob.size){msg='Aucun son capté.';ui();return}
-   msg='Transcription et vérification web avec Gemini…';ui();
-   try{
-    const out=await ia('',blob);
-    applyGeminiResult(out);
-   }catch(e){msg=(e&&e.message)||'Erreur audio Gemini.';}
+   msg='Utilise la dictee vocale du clavier ou un navigateur compatible SpeechRecognition pour eviter les limites audio.';
    ui();
   };
   MR.start();
   $('mic').classList.add('on');
-  msg='Enregistrement en cours… appuie à nouveau sur 🎙 pour envoyer.';
+  msg='Enregistrement en cours… appuie a nouveau sur 🎙 pour arreter.';
   ui();
+ }).catch(function(){
+  msg='Impossible d’acceder au micro : verifie l’autorisation micro.';
+  ui();
+ });
+}
+function mic(){
+ const SRClass=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SRClass){startAudioFallback();return}
+ if(listening&&SR){
+  try{SR.stop()}catch(e){}
+  listening=false;
+  $('mic').classList.remove('on');
+  ui();
+  return;
+ }
+ try{
+  SR=new SRClass();
+  SR.lang='fr-FR';
+  SR.interimResults=true;
+  SR.maxAlternatives=1;
+  let finalText='';
+  SR.onstart=function(){
+   listening=true;
+   $('mic').classList.add('on');
+   msg='Parle maintenant… (appui sur 🎙 pour couper)';
+   ui();
+  };
+  SR.onresult=function(ev){
+   let interim='';
+   for(let i=ev.resultIndex;i<ev.results.length;i++){
+    const tr=ev.results[i][0].transcript||'';
+    if(ev.results[i].isFinal)finalText+=' '+tr;
+    else interim+=' '+tr;
+   }
+   const cur=(finalText+' '+interim).trim();
+   if(cur)$('q').value=cur;
+  };
+  SR.onerror=function(){
+   listening=false;
+   $('mic').classList.remove('on');
+   msg='Dictee vocale interrompue ou non autorisee.';
+   ui();
+  };
+  SR.onend=function(){
+   listening=false;
+   $('mic').classList.remove('on');
+   const spoken=$('q').value.trim();
+   if(spoken){
+    msg='Texte dicte : « '+spoken+' »';
+    ui();
+    send();
+   }else{
+    msg='Aucune parole detectee.';
+    ui();
+   }
+  };
+  SR.start();
  }catch(e){
-  msg='Impossible d’accéder au micro : vérifie l’autorisation micro dans Réglages.';
-  ui();
+  listening=false;
+  $('mic').classList.remove('on');
+  startAudioFallback();
  }
 }
 function getTrackedTickers(){
@@ -332,16 +506,25 @@ function cands(nom){if(!CT)return[];const tk=nz(nom).split(/[^a-z0-9]+/).filter(
  const m=CT.p.filter(r=>tk.every(w=>nz(r[1]).includes(w)));m.sort((a,b)=>hint?(b[4]||b[5])-(a[4]||a[5]):a[1].localeCompare(b[1]));
  return m.slice(0,5).map(r=>{const gr=(g[r[2]+'-'+r[3]]||[r]).slice().sort((a,b)=>(b[4]||b[5])-(a[4]||a[5]));return{r,n:gr.length,rang:gr.indexOf(r)+1}})}
 function pick(i){const{it,l}=PK;PK=null;if(i>=0){const r=l[i].r;it.foil=/foil|brillant/i.test(it.nom);it.id=r[0];it.nom=r[1];msg='Associée à Cardmarket.'}else{it.skip=1;msg='D’accord, dis-moi sa valeur quand tu veux.'}save()}
-function cfgcmd(t){let m;const sv=(k,v,l)=>{CF[k]=v;try{localStorage.setItem('cfg',JSON.stringify(CF))}catch(e){}msg=l+' enregistré sur ce téléphone.';ui();return true};
+function cfgcmd(t){
+ let m;
+ const sv=(k,v,l)=>{CF[k]=v;try{localStorage.setItem('cfg',JSON.stringify(CF))}catch(e){}msg=l+' enregistré sur ce téléphone.';ui();return true};
  ensurePrefs();
- if(m=t.match(/cl[ée]\s+gemini\s*(?:est|:)?\s*(\S{20,})/i))return sv('gem',m[1],'Clé Gemini');
+ if(m=t.match(/cl[ée]\s+gemini\s*(?:est|:)?\s*(\S{15,})/i))return sv('gem',m[1],'Clé Gemini');
+ if(m=t.match(/cl[ée]\s+groq\s*(?:est|:)?\s*(\S{15,})/i))return sv('groq',m[1],'Clé Groq');
+ if(m=t.match(/cl[ée]\s+openrouter\s*(?:est|:)?\s*(\S{15,})/i))return sv('or',m[1],'Clé OpenRouter');
+ if(m=t.match(/\bia\s+(auto|gemini|groq|openrouter)\b/i))return sv('provider',m[1].toLowerCase(),'Fournisseur IA');
+ if(m=t.match(/mod[èe]le\s+gemini\s*(?:est|:)?\s*(\S+)/i))return sv('gemModel',m[1],'Modèle Gemini');
+ if(m=t.match(/mod[èe]le\s+groq\s*(?:est|:)?\s*(\S+)/i))return sv('groqModel',m[1],'Modèle Groq');
+ if(m=t.match(/mod[èe]le\s+openrouter\s*(?:est|:)?\s*(\S+)/i))return sv('orModel',m[1],'Modèle OpenRouter');
  if(m=t.match(/(?:jeton|token)\s+github\s*(?:est|:)?\s*(\S{20,})/i))return sv('tok',m[1],'Jeton GitHub');
  if(m=t.match(/d[ée]p[oô]t\s*(?:est|:)?\s*([\w.-]+\/[\w.-]+)/i))return sv('repo',m[1],'Dépôt');
  if(m=t.match(/topic\s+ntfy\s*(?:est|:)?\s*([A-Za-z0-9._-]{2,80})/i)){S.prefs.ntfyTopic=m[1].trim();msg='Topic ntfy enregistré : '+S.prefs.ntfyTopic;save();return true}
  if(m=t.match(/serveur\s+ntfy\s*(?:est|:)?\s*(https:\/\/\S+)/i)){S.prefs.ntfyServer=safeUrl(m[1])||'https://ntfy.sh';msg='Serveur ntfy enregistré : '+S.prefs.ntfyServer;save();return true}
  if(/sauvegarde|exporte/i.test(t)){const j=JSON.stringify(S);(navigator.clipboard?navigator.clipboard.writeText(j):Promise.reject()).then(()=>{msg='Copié. Colle-le dans une note pour le garder.';ui()}).catch(()=>{msg=j;ui()});return true}
  if(t[0]=='{')try{const j=JSON.parse(t);if(j.pos&&j.prefs){S=Object.assign(S,j);ensurePrefs();msg='Données restaurées.';save();return true}}catch(e){}
- return false}
+ return false;
+}
 const BASE=[['^GSPC','S&P 500'],['^IXIC','Nasdaq Composite'],['^DJI','Dow Jones'],['^FCHI','CAC 40'],['^GDAXI','DAX'],['GC=F','Or'],['CL=F','Pétrole WTI'],['BTC-USD','Bitcoin'],['ETH-USD','Ethereum'],['EURUSD=X','EUR/USD']];
 async function sync(){if(!CF.tok||!CF.repo)return;ensurePrefs();const u={};BASE.forEach(([s,n])=>u[s]=n);[...S.watch,...S.pos].forEach(x=>{if(x.s)u[x.s]=x.nom});
  const body={sensibilite:S.prefs.sens,types_off:S.prefs.off,ntfy_topic:S.prefs.ntfyTopic,ntfy_server:S.prefs.ntfyServer,ntfy_macro:S.prefs.ntfyMacro,ntfy_stocks:S.prefs.ntfyStocks,valeurs:Object.entries(u).map(([symbole,nom])=>({symbole,nom}))},k=JSON.stringify(body);if(k==localStorage.getItem('sync'))return;
@@ -397,7 +580,8 @@ function ui(){
    (L&&L.erreurs&&L.erreurs.length?'<div class="c"><span class="dn">Symbole introuvable : '+esc(L.erreurs.join(', '))+'</span></div>':'')+
    '<div class="c"><h2>Bilan des alertes</h2>'+(Object.keys(BL).length?Object.entries(BL).map(([t,o])=>R(t.replace(/_/g,' '),'<span class="num">'+o.n+' alerte(s) · '+(o.moyenne_7j>=0?'+':'')+o.moyenne_7j+' % à 7 j · '+o.part_hausse+' % en hausse</span>')).join('')+'<span class="m" style="display:block;margin-top:8px">Évolution du prix 7 jours après chaque alerte : un constat, pas un conseil.</span>':'<span class="m">Pas encore de recul : il faut au moins 7 jours après une alerte.</span>')+'</div>'+
    '<div class="c"><h2>Dernières alertes</h2>'+(AL.length?AL.slice(-5).reverse().map(a=>{const u=safeUrl(a.lien);return '<div class="r"><b>'+esc(a.titre)+'</b><span class="m">'+esc(String(a.envoye||'').slice(0,10))+'</span></div>'+(u?'<div class="m"><a href="'+esc(u)+'" style="color:var(--a)">Voir le cours</a></div>':'')+'<details style="margin-top:4px"><summary class="m">Détail</summary><span class="m" style="white-space:pre-line">'+esc(a.texte)+'</span></details>'}).join(''):'<span class="m">Aucune alerte pour l’instant.</span>')+'</div>'+
-   '<div class="c"><h2>Alertes & Notifications ntfy</h2>'+R('Topic ntfy','<b>'+esc(S.prefs.ntfyTopic||'non défini')+'</b>')+R('Serveur','<span class="m">'+esc(S.prefs.ntfyServer)+'</span>')+R('Sensibilité','<b>'+S.prefs.sens+'</b>')+R('Désactivées',o.length?o.join(', ').replace(/_/g,' '):'aucune')+'<div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="s" onclick="sendNtfyDigest(\'stocks\')">Push news titres</button><button class="s" onclick="sendNtfyDigest(\'macro\')">Push infos macro</button><button class="s" onclick="sendNtfyDigest(\'test\')">Test ntfy</button></div><span class="m" style="display:block;margin-top:8px">Envoie « topic ntfy MON_TOPIC » pour configurer.</span></div>';
+   '<div class="c"><h2>Alertes & Notifications ntfy</h2>'+R('Topic ntfy','<b>'+esc(S.prefs.ntfyTopic||'non défini')+'</b>')+R('Serveur','<span class="m">'+esc(S.prefs.ntfyServer)+'</span>')+R('Sensibilité','<b>'+S.prefs.sens+'</b>')+R('Désactivées',o.length?o.join(', ').replace(/_/g,' '):'aucune')+'<div class="row" style="margin-top:10px;flex-wrap:wrap"><button class="s" onclick="sendNtfyDigest(\'stocks\')">Push news titres</button><button class="s" onclick="sendNtfyDigest(\'macro\')">Push infos macro</button><button class="s" onclick="sendNtfyDigest(\'test\')">Test ntfy</button></div><span class="m" style="display:block;margin-top:8px">Envoie « topic ntfy MON_TOPIC » pour configurer.</span></div>'+
+   '<div class="c"><h2>IA gratuite & Secours</h2>'+R('Mode','<b>'+esc(CF.provider||'auto')+'</b>')+R('Gemini','<span class="m">'+(CF.gem?'configurée ('+esc(CF.gemModel)+')':'non définie')+'</span>')+R('Groq','<span class="m">'+(CF.groq?'configurée ('+esc(CF.groqModel)+')':'non définie')+'</span>')+R('OpenRouter','<span class="m">'+(CF.or?'configurée ('+esc(CF.orModel)+')':'non définie')+'</span>')+'<span class="m" style="display:block;margin-top:8px">Commandes : « clé groq TA_CLE », « clé openrouter TA_CLE », « ia auto|gemini|groq|openrouter ».</span></div>';
  }
  if(tab=='p'){
   h=H('Patrimoine','Privé · dis « j’ai acheté un appartement à Lyon 3e, 150000 €, loyer 700 »')+
@@ -409,6 +593,6 @@ function ui(){
  $('v').innerHTML=h;
 }
 try{const t=localStorage.getItem('etat');if(t){S=Object.assign(S,JSON.parse(t));ensurePrefs()}}catch(e){}
-try{CF=JSON.parse(localStorage.getItem('cfg')||'{}')}catch(e){}
+try{CF=JSON.parse(localStorage.getItem('cfg')||'{}');ensurePrefs()}catch(e){ensurePrefs()}
 fetch('data/tcg/catalogue.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{CT=j&&j.p?j:null;ui()}).catch(()=>{});fetch('data/bilan.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{BL=j||{};ui()}).catch(()=>{});fetch('data/tcg_latest.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{TC=j&&j.scelles?j:null;ui()}).catch(()=>{});fetch('data/news.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{NW=Array.isArray(j)?j:[];ui()}).catch(()=>{});fetch('data/latest.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{L=j;ui()}).catch(()=>{LF=1;ui()});fetch('data/alertes.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{AL=Array.isArray(j)?j:[];ui()}).catch(()=>{});ui();
 </script></body></html>

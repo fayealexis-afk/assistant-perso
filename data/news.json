@@ -1,421 +1,5 @@
 [
  {
-  "symbole": "AAPL",
-  "nom": "Apple",
-  "titre": "L'écran Apple HomeView parle désormais français (et Siri AI marche en Europe) - Numerama",
-  "lien": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQM2tBbEtzS2dZZ0NKcmNremFmVmdrWDE4VXBoYUZHeG10b1F3N0VraklZRDdsb1ZzM05LcEowemZGeXpEaVNQUlMteGczRG5EZkM5YlptYVREMDlheHFLRXVjX0ZNVW5LZVl0c2ZOdU8wanI4SGcyaVlZUGQ4SHBVWlA4QWZHSlZBQmdJdVM3VWZaYWQ0ejk3NFI3aXN4LWlYZ1dhZTYxZVBLYUxualAwaTRWWTdWS2JL?oc=5",
-  "source": "Numerama",
-  "date": "Fri, 11 Dec 2026 08:22:08 GMT"
- },
- {
-  "symbole": "AAPL",
-  "nom": "Apple",
-  "titre": "Encore mieux qu’une liquidation Apple : iPhone Pro, MacBook et iPad sont à prix renversant sur ce site bien connu - Le Parisien",
-  "lien": "https://news.google.com/rss/articles/CBMiswJBVV95cUxNZ0pwXy1DTzVyZWxiYmVVekNHZGxjZDVzaWJxUmdxNEkxTEp4U2c5NWVrMUxQOVVYSFFCbFh3elFxcHU1T1JWdldJQVRlckJMTjNqOExreFZtZXlSV2RrNWoxX2lLR1c4VDA5UkpKX3NlN3ZhaV9KRGJhRTlrRFRmUmhUWXhjX2I1MDhISWlSalBwVk5KeUdUdDlJRzdrQ3JYUDFZaGZkeDZsVHpDeWRPUmVoSmphczBLNVNSeEw4d256TEkwemp0dmZuR25vLXdiMmxZa1U5MnNrYnJfVl9kWG5MSjZ5clNCQ1lINk9JUnUwUGxua1ZEZk1mUV9wOHlxc28wZzRWS3hhVXVybW1ZVTdSSFo0WjRFcmR2UnF6clZaVDlxTDBhdmQtZ21fcUpla2RN?oc=5",
-  "source": "Le Parisien",
-  "date": "Fri, 11 Dec 2026 16:30:00 GMT"
- },
- {
-  "symbole": "^GSPC",
-  "nom": "S&P 500",
-  "titre": "PEA : le gouvernement maintient les ETF synthétiques - Meilleurtaux Placement",
-  "lien": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQNGRVQzBaS2ZfUlFTbmVqcmZTTnM0RFhGZEVncHlCZS1fMFUwV3lzVGVNdDRTRXlFR2J0RFQxYURpaE5FNUZnYk5WR2JRLTAzWWFKU1Z3YWdqZFFrMjhhS243RXM3WWd1akdsTUV4aWZkTXUtazJkYVZHTEtmZHlLOEpiLXVkaFpja2JZT0VIT3o4SDJWTlFQZ0ZPMVlrY09jM3FjekRMR2ktZzVzTTRRLUh1R3FvV0VLWi1TZTFBVQ?oc=5",
-  "source": "Meilleurtaux Placement",
-  "date": "Sat, 12 Dec 2026 06:03:31 GMT"
- },
- {
-  "symbole": "^GSPC",
-  "nom": "S&P 500",
-  "titre": "« Capex IA : ce que la dynamo et les chemins de fer nous rappellent » - Les Echos",
-  "lien": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOSWhNSng2NFdKRW03TklXanB0dW9Xdk5Fc1BEV09ENnA5anp3ZWVxMUFFZ1A0c1JpSW40M09GTnVTNjJLN3h4ZXRPai0yZzJNdmhUS3JOeE50WXRONmZkbmhXa1FkSTZfa0pLS2ZqM1U0TFQ4TnNDSGViZmd3LTZXUmZpVXZ5TVpkdVF0bEFxZExFODFtUS1wRDlwQjNtWE9Mb3JOX190LWtNLW9EWUlGN3FUMnpMX09PZW5UbEt6RE02cHIwV1kyWWNObTJBUnpkeUE?oc=5",
-  "source": "Les Echos",
-  "date": "Sat, 12 Dec 2026 08:00:35 GMT"
- },
- {
-  "symbole": "^GSPC",
-  "nom": "S&P 500",
-  "titre": "Graphique des rendements saisonniers S&P SmallCap 600 Growth (^SP600G) - Yahoo Finance France",
-  "lien": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1LbWwzR3gyQ2t1Y1V5ZlFZb1IzNGFQNVZxWUFOeXdZanFVNEV4Njc2RjJLN0tkb0s3eEVUTVFoVG01Z3RJNTBCOG5mdXNfMm1PZWJPcE0xVnFPcE9xVGEwZGtaTzVwQlRD?oc=5",
-  "source": "Yahoo Finance France",
-  "date": "Sat, 12 Dec 2026 04:24:52 GMT"
- },
- {
-  "symbole": "^GSPC",
-  "nom": "S&P 500",
-  "titre": "Les actions européennes risquent de sous-performer les actions américaines en 2027 avec le rebond de l’IA - Investing.com France",
-  "lien": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQVWNWMllYMzhSLVU5QjNYQUxVX3pPY3pTb3lXNXRiWi13cGNFR1BnTElrZjgzTDJ6WHo5b0pyT0FSQnI5emxZTzBad1NIVUs5a0I5SUJUaWhxTHRtaWc3OC1STGVob0s0SlZsU0d4dFN2MkZwZWpFZUpadk5FNGp3LUFBQXc4TGRIQlVzQWtGU1AxMzZDNlgzbFRfa0VYZ0xIQ1RURFU0ZVc4clZpbDdOVWNHWlhwR3RQZVY0SGtWU19qMUJKaUE?oc=5",
-  "source": "Investing.com France",
-  "date": "Sat, 12 Dec 2026 11:04:00 GMT"
- },
- {
-  "symbole": "^IXIC",
-  "nom": "Nasdaq Composite",
-  "titre": "Anthropic rejoindra les géants de la technologie du Nasdaq 100 le 21 décembre - Boursorama",
-  "lien": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOZ0h4Wms3ekZweTk3MTM5aVhIbFFENU5wbTlEeGFqdGJNTEJhYmthZWthTUhPRVpRd29idlNOMlNaMlZxZVZpVWpuQWVpdkREX2ZfZjNjekx5LXFHbGVjc3NlbmR1U2NuYXZEbS1hZVMtZlhKd0FHektqMUZHVUpLcWthaHpKdHhGSHhxVFlBNU5MSE1SWG9udjRWR21US1JyR0NGb0NoY01FZjFhcTFtWklvNWNpd1RmMjFQSHJPQThHSjA2MngyLVFkc3J3YzN4RDhhN21kUU1EcUxUaUZ4VjVqcFZySDhkLUdN0gHwAUFVX3lxTE01dmZfaENYVEJVMUJpYXJvel9lb1lsYXNVZHVwVEZTYkI1T3paTnNfdXF5eHhFdWJlNWxyenJLS1J6MWRyQVJLYldaRFcyX0NpcjhlLXMyZ29ZcWF1bkwyeS1wSVdMdzFlc3BIV2pXUmEzZE9mdEc4aDQwNXNxWU9ERmw0VVFrdkNnc1lTMk52YjJicUVHQkdKNHFNd25fUnJwM25NWTVWZWp6WmlaZHpnTU1SN3R2ZjBFVDU5YkVnYXNCdVczdnRZaEtILVFNcTZoanRyYmJwdWNvc0JDUUllVWduMmc1T3ZiUmstY1gwTg?oc=5",
-  "source": "Boursorama",
-  "date": "Sat, 12 Dec 2026 04:02:16 GMT"
- },
- {
-  "symbole": "^IXIC",
-  "nom": "Nasdaq Composite",
-  "titre": "Les indices boursiers américains clôturent en ordre dispersé - وكالة الأنباء السعودية",
-  "lien": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9Pb2FDbUR2blliXzZfZldieGJPTW1sZWdYUS1yNjJMUEtSc1h0ck41emVvaUlTamRrbWpFVTBKSExrbENRSHR2dlJ3?oc=5",
-  "source": "وكالة الأنباء السعودية",
-  "date": "Sat, 12 Dec 2026 08:35:59 GMT"
- },
- {
-  "symbole": "^IXIC",
-  "nom": "Nasdaq Composite",
-  "titre": "Anthropic rejoindra les poids lourds de la technologie au sein du Nasdaq 100 le 21 décembre - Zonebourse Suisse",
-  "lien": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNVGhHaTFGZWxCTFZqeE1Calg2V200dThOQWZNMGZaU2t0VmNlS01wRUU4Tkw0S3VhZGZNS2FRVnp1Y090YTduQnVfVnBXMlhqOWxYcGRyQmxlYzBkWUloR3lfLWFfNEZBWUVscW9IX21TVTB2Wm9qblhrWGVaZVNwZXl1ZDJ6dmRrczRhZFgwUHNJdW5YUUtsNUx3Qjg2MVNfemVrQkxWMTh2RmRaSm1kOXkwa3pUVDMyaHQyS3dvWVBVNnJRRkJFank0ajN4MXRDdFdYYm1JdWlfODF4UlQyRGI4VE5SZw?oc=5",
-  "source": "Zonebourse Suisse",
-  "date": "Sat, 12 Dec 2026 04:03:17 GMT"
- },
- {
-  "symbole": "^IXIC",
-  "nom": "Nasdaq Composite",
-  "titre": "Les investisseurs reprennent leurs achats de valeurs technologiques, le Nasdaq progresse de 1 - IDNFinancials",
-  "lien": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQMFZNQzVwUGFSOE1pUUFkdTA5QnBTSk5ROXoyVUc5d1NrcTZkTDRPVmxlMzhLMV9ybEkzXzVteUJhdmd0ZUVwT09KUTRUaVJYVTViRld3ZmFWeTRneHhCRnk0RnUxWTc0T1ZNV3lQM0hsbkxNQUtwUXdMeFc3N25mYy0zTHJUVlU0OTNMWXlTZENELWRnWTVXZHI0OGtJUnRUdWZYYTBwRy14b3VyMW1rYWZHX0tMSHlTMFUyazd2RTVqMG1tWUZvb2hrWlgzM3hDYUE?oc=5",
-  "source": "IDNFinancials",
-  "date": "Sat, 12 Dec 2026 04:00:00 GMT"
- },
- {
-  "symbole": "^DJI",
-  "nom": "Dow Jones",
-  "titre": "Trois ministères victimes de cyberattaques, dont Bercy à nouveau - TradingView",
-  "lien": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBlQ21zQ1ZWVkFLSEY3TGI3MkhPbHVvSmdLNUM3R2tyRzlYUGdieG5zWW55amFLYkZvZ3RCX1hmcGJ0bzI5V2lwbDRMbGFtdFdNVXIzS1h1YUFDREtYTnloSVFGTQ?oc=5",
-  "source": "TradingView",
-  "date": "Sat, 12 Dec 2026 20:23:28 GMT"
- },
- {
-  "symbole": "^DJI",
-  "nom": "Dow Jones",
-  "titre": "Wall Street repart de l'avant, le pétrole plonge - Bourse Direct",
-  "lien": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPSWdzMzNkYWJGMi1ZM0htb2liUVhoak9IbWlnOFpsTlRQLXRqcllIN2lxbzU5a3l5N044TTNrckpTOVJ4V19JX01UQldubWdjR1lSYzdXNWFfTk83cTZrRnpzcEdtUVJQbGdlRWkwOVdjdTAwUWtzaTdnMWR3N2tzUEpzcFJJOTk2eGVLWXQ1UHhYcFB5bi1nbHh6NTl1ajJURGd5R3NrcEU4ejVIWG9MUFJXc3pLUGFUUmxEQjg4OFNLd2VDc0FQNDl5SG5Ba0x2N2NiMlIyY3p1a2ZfRjFxeWRUS0JkdTB3elNoTG1JeUtjd2F2dkZFQUFTOWs0N09IbDZoanVHblBjQlNwWkRIQTN1OU9GQQ?oc=5",
-  "source": "Bourse Direct",
-  "date": "Sat, 12 Dec 2026 04:22:00 GMT"
- },
- {
-  "symbole": "^FCHI",
-  "nom": "CAC 40",
-  "titre": "CAC 40 : la revanche du rouge à lèvres sur le sac à main - Le Revenu",
-  "lien": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOV3dDeFZuUzhadURSNG5qN0NDenRNRnpjVFA3aURTWUJDUmt1Vzk2MWdMWjVod1AwbnZTNG9idWVLWVpvZHVGNW9RaTFaTVZmeVVMZUZMS1ZkZmZwNU15REhIa1NDZE4tTmQ0NVYzQndBNlphRHpRSFBENHFCck9Idmx3MzRSbXlvenpzdGJlekdLa2tISUJTR25VTQ?oc=5",
-  "source": "Le Revenu",
-  "date": "Sat, 12 Dec 2026 06:17:00 GMT"
- },
- {
-  "symbole": "^FCHI",
-  "nom": "CAC 40",
-  "titre": "CAC 40, Thales, Pernod-Ricard, TF1, Palantir… les actions en Bourse au programme de Momentum - Capital.fr",
-  "lien": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOU1ozLUJ3ZTZkT1ZJZ0dES0RBeFFhV3dXX1d5LTI2ZWxpWXJSNTVIbU13WTdHU0lPUEdJRXA3Ul91NlhJZGU3UW10WWZ2TWpnTDdZYW5aOTVfQVBhbWY1Sm4tajItaGxFTEhGSzNwMFJuejZGLVBDajVhNEdZS1RsSHZWMjh1R3VITEVDa1ZlMmZpTU9zRUtLdENxRlEzaDFnS3kteE5NSk5ycFY1UjJFbkZUMHJMclRoaTQ1dWtIRzNDNFBuUlRsOGM5ZGw1ZjZJQXV3TQ?oc=5",
-  "source": "Capital.fr",
-  "date": "Sat, 12 Dec 2026 07:30:00 GMT"
- },
- {
-  "symbole": "^FCHI",
-  "nom": "CAC 40",
-  "titre": "Sonova relève ses prévisions annuelles après un très bon semestre - Bourse Direct",
-  "lien": "https://news.google.com/rss/articles/CBMixgJBVV95cUxQQWVMNzFpQ295YV9ycElPc2Y1ZVFwNXhKTU1lNjcyWlJ3dFM2eHdiVXJDVGdGdkpsYUh4X0x1OHVJQkxQejVnWnFucTFFMGdqLWxKUWhQM3VCVTBNczVzLTk0aW5BdjNNVXJzZkVRUEJNeWoxMk94RjU1YmYzdlI3VzdhdzVJVmlzak0waUxqWndmX3IxTmJIOWxmSmc3VkJRY2JJNUhCSWF3Z1pMa2l0TzFSbTFwbVE4U0N6SHNFbGNxMnVCNWloNzJHWmM0RnhCeGYyVGY5UnBuSGY1VVhkaWJkOTg4Mk9pajg2M19Qc3RXSmczS19QdE5IZkNhMC1UREpkTk5ndkdmWEx2MnNLWTBrN25pZE9fMWUyWS1YSmw0THlNUEdlNS1kLVhVRE53d2VucHowcC1hR3ZlRUR2V0xzSjA1dw?oc=5",
-  "source": "Bourse Direct",
-  "date": "Sat, 12 Dec 2026 19:05:00 GMT"
- },
- {
-  "symbole": "^FCHI",
-  "nom": "CAC 40",
-  "titre": "ELIS Cours Action ELIS, Cotation Bourse Euronext Paris - Boursorama",
-  "lien": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9TcWU1bTVVUWRvT19wNVFKWkh1QVR4X3p6ZXR6Tk9DSDBRN1c3NExRMjZ3MTBfcnVMTkhQQTJnNHk1YWlKNkxURzJ2RGRPMngzQ0dr?oc=5",
-  "source": "Boursorama",
-  "date": "Sat, 12 Dec 2026 11:36:07 GMT"
- },
- {
-  "symbole": "^GDAXI",
-  "nom": "DAX",
-  "titre": "US Dax : la victoire bonifiée contre Biarritz est « un match référence dans les intentions, les efforts et l’envie de ne pas se lâcher » - Sud Ouest",
-  "lien": "https://news.google.com/rss/articles/CBMikwJBVV95cUxNYVd1UmRkVmJwRXktc3RVWXJnYVdhUmNBREZKVDI4Z3ZjMTJCWGJoUmYwaVhZc29OcXlXNi1sUGFTXzBzZ1drbGd0UklTME50UGJ2b3B4eXZxZmdjaXVSN0thNUgxbEZvSVdldFVaZmlEdWZwenR3Q2RTRC1kcXlMcEFUOGxxcTV4MXUzYlRJTS04M0dtd1Utb2x1NjJUdWZtakJPOU9zTHYtUzJtQVNUa0dFVnFJQkxldi1UNVR5YWVzUFlFaXVVTENkT3hXcF9LVV9za0l0WkRqSUI5ckZ3NU1lUm91My0wTHBmb3NBRVhLUTNOWk54NWtMZDhGemZLQTRLV0xDa2U0TXU2OXlXSHNEdw?oc=5",
-  "source": "Sud Ouest",
-  "date": "Sat, 12 Dec 2026 14:44:33 GMT"
- },
- {
-  "symbole": "^GDAXI",
-  "nom": "DAX",
-  "titre": "Pro D2 - Rugbyrama",
-  "lien": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZjhMMVJaSmx1aFZKa0NOVDN4RzRCanhtX1ZBM3dKZ0QxTnRlTnBEUDY4SzRJX2xEa3JHVWUwa0N2MFJmSTBueE9pZjdsR0ZHaTRoNk5aQzZRNTV3ZndhZVZmX2Z6aFl4RGNXWHlGRlVQcUxfbEw4U21WVDEycGRxNC04RTZobnFSUmFQLVJfQ1FFQWJBUDZV?oc=5",
-  "source": "Rugbyrama",
-  "date": "Sat, 12 Dec 2026 09:01:54 GMT"
- },
- {
-  "symbole": "^GDAXI",
-  "nom": "DAX",
-  "titre": "RUGBY PRO - Douche écossaise pour Pau. Bayonne sans complexe. Dax s’offre Biarritz - PresseLib",
-  "lien": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNa2NxbnVfd2lybEJnM3JOY0lkQlFyc0M4U3YyTWF3bXhSd19xODVHZm5lZEViZ1lQd1RhY05aSkFqdU1rdnpqamNDQ25lZENtd1JWZWp2dDBCNTZod0M0cktRZ0FyWHNlVmEtYmVPbWR2ZlFQZkxDdnAzUWpIbmxBdkREaDVjUHBTbHlDVlJIUTNmdkQ0MTM5VTJIVW02dy1oWWJfdk5DSFd6VkRq?oc=5",
-  "source": "PresseLib",
-  "date": "Sat, 12 Dec 2026 09:35:30 GMT"
- },
- {
-  "symbole": "^GDAXI",
-  "nom": "DAX",
-  "titre": "Dax / Biarritz - CANAL+",
-  "lien": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQRzJvZVdHaFhyZmNVa0NFSWpIMmp6YmJMTnhyZEtDaHV2c1Y3NkZIRW9mRmYzMkF5LUc3SUROeExoUk1TM1NpSW1TTTBveFhYR0h6TjQtN3E3MVdHTXBaOFFha2pIYjV5RzFjYU5kT3NCNmlwSnQ2UXM4UXY5QnFZVUt5ZDFPT1VUWVotVnR3?oc=5",
-  "source": "CANAL+",
-  "date": "Sat, 12 Dec 2026 09:54:54 GMT"
- },
- {
-  "symbole": "GC=F",
-  "nom": "Or",
-  "titre": "OR : «L’envie de filer vers de nouveaux mondes» - Libération",
-  "lien": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTWdDZWRjbzZBSERCTlRqN0pQZ0p4YVJuUGlzS2pPMW53RXdFbmdGSmU4UGRLM05PWGF4bHRhU1R2dzJTV3VfZUQ1S0N4VXAwbTU1dUhydHdhVklrUF9vZ0NNTlBvRWhuSlFkM3FhSFRCVS1PZnlBTzF0XzFaX192eGpuYVFjZDdneDZEYVhyYTFTQjdaYTVjSlgxWVVHd2V5V3hVRjlXT0xwSksxbG9GYkE4dHhTZHVtWnpEdXd3?oc=5",
-  "source": "Libération",
-  "date": "Sat, 12 Dec 2026 16:04:02 GMT"
- },
- {
-  "symbole": "GC=F",
-  "nom": "Or",
-  "titre": "\"Il faut avoir des convictions en matière d’investissement\" : quand les cours dégringolent, faut-il acheter ou revendre son or - L'Yonne Républicaine",
-  "lien": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQLUVad2g3SXkxaHhrVUZzc3dYdVhyU0FrX3dhVkxRMDJUNDhIMTBsX0RIMmRHMjJlc25Ib2N6YnJiYXNEWkQ5bTFKaVZ1NnB2NG5WOHRHcHktQWFhZ2pYWXFpWWpXUC10YmRWY3A5S3laZkhac0VYV25kQ250TGVfQmtzamFiQlhlajM0cU9oUmJ0dE1hR3hpTHZxMFR2M3JPQXZYdnpzdnBucWIxOFdrYk9JaHBYYVhDNzVJQWE5VlhJSkxyQ3NnNFdPMlBqc0h5SWxEeWZ3Tzl5OC1sUmZSTjBSMkpKYjV1XzFDSXU4UEJsaElqV1FfNDIxazhMbWNO?oc=5",
-  "source": "L'Yonne Républicaine",
-  "date": "Sat, 12 Dec 2026 18:50:00 GMT"
- },
- {
-  "symbole": "GC=F",
-  "nom": "Or",
-  "titre": "Le Havre AC - Le Mans FC. Les notes des Sang et Or après la mauvaise opération en Normandie : les ratés de Gueye, la double face de Calodat - Ouest-France",
-  "lien": "https://news.google.com/rss/articles/CBMixwJBVV95cUxOX3JDXzNIOUxOMFU4RVZ6TmVoanJwSzdTSTRoVHBKcEljc3JTUFF1SlRrM3p4U2xRSi1JQ05ncVJFMk5NVHpMNXVydlpwMlREa2JMcDVaeEZaMFRiRUtlUjVuUy1xUHlmdllaSXVGLWlXQ3RDNnRLRks5ZmxvdlJCbXVzYzZwc3ZSWjNZOFZXTTIyZlRwRHpTX0hwSEZ5el9hQ0ZMYnI3SmFKZDRsMl9aYm5EUWVoSWF5WWN4d3FqYjRmWkZxOXo5MzBacy00VmgxTWxNR1k5MFRzaUFJams4WmNPVDI2NDV6NVBwOE5GbVlOUzZEMFhPb1BvVnhXZjNqa1UyUVh0TXd2WDRTYXl0dHRJclNObERxRkVDUk11MjlwOVBPSUk1c0s3amdSYXVJYTlmNUJMcHkzV1BFSk1zS0pXRXJrT0U?oc=5",
-  "source": "Ouest-France",
-  "date": "Sat, 12 Dec 2026 21:52:38 GMT"
- },
- {
-  "symbole": "GC=F",
-  "nom": "Or",
-  "titre": "Pourquoi l’argent devra attendre l’été prochain pour surpasser l’or - Investing.com France",
-  "lien": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQRXFTUWJBaFN1M01WTU5wcGdELVhoTHFYMklkcUlLV0R2dnRpTno0S01BUHNNd2U4ZWFLRlVfNXpxNHhmazc5SWpSRTlkdHA2OE52R2VjSkRKR05aa1l1LTRVQWhqWkZkZFptR2JYc1VUVEhmMExHZ3kzY3UzY205czZjZm02OHpBd3ptTzJ4bHZENENRX0J3bWh3Vnh2Z3NKa3dKcFZ3VmtlOUFpMC00LXV3OWpBTUpqcXlV?oc=5",
-  "source": "Investing.com France",
-  "date": "Sat, 12 Dec 2026 18:34:00 GMT"
- },
- {
-  "symbole": "CL=F",
-  "nom": "Pétrole WTI",
-  "titre": "Le Brent sous 85 dollars après le départ de Netanyahu - Prix du baril",
-  "lien": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQdWhIVVJkUnM5MFhvSWxfLVpjYVY3djJZcFRfLWt4OFRkRktWUVVEckR2cE1iTUItY2xFUEVLQktVd212R1FCbmZHMXotRW40LXN6Y0E1SVJwZ1dldnpELTBNdC12TGdTUno3WmdMRjV0UDN6YThFQ2hQVlJ5NzlyUm9MZ3M2TVlYRDNpSlpvUGRrUFBLSGs2ZVhMd19UWmQwZUU0?oc=5",
-  "source": "Prix du baril",
-  "date": "Sat, 12 Dec 2026 06:25:01 GMT"
- },
- {
-  "symbole": "CL=F",
-  "nom": "Pétrole WTI",
-  "titre": "Les prix du pétrole brut chutent, 12 déc. 2026 - CMB News",
-  "lien": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNTVp6R1VNeGFKU1NLWERvVWRYWlZiejNRb0FGc1BKQU03LW1xTHN3bjMxQ1NZWHZtN0tHTVoyOFZUWUpCYTZTSDJnZ1o1WDU3VXVnQXh0X3UzdW4wX19QNnBoQUh4UWpaVlJJczFPREZxSHZ3MHBiWVFIWUVUM3VVUmtIbzRYUUUxNG9pRFYtNVFPcllNdVpMODVYWnZ2RzhMS1lwNVZva1RqLXhqdVBtNlIySGxiV2hwTEhQSnZmRzlWNThPdjQyMXVFTUFmQlhFQlNqNVJyTjNVUWwxU2x0MTBtaXZDUUp0dEE?oc=5",
-  "source": "CMB News",
-  "date": "Sat, 12 Dec 2026 02:12:06 GMT"
- },
- {
-  "symbole": "CL=F",
-  "nom": "Pétrole WTI",
-  "titre": "Le pétrole brut mondial tombe à son plus bas niveau depuis août, voici le facteur déclencheur - IDNFinancials",
-  "lien": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNUzdWTHZhZWZSekJ5QTNBWmFVNENidTdrNzl4MXFCMk53bGx1eXhSVk1aakwzYThodXlQYmVHQ1IteDMwcVFZamYyVXJodUlrSkVfYTBpcnBBNTYzU05GSHZleUJxa3d5YjlPR0hIMXdOMWFLc1N2M253SlNsSnF0VUw4M3BwMGJCNGF0T3hGeEFJLXdUVkVNVFUwQmUzWUJKc040M3JnRVFwb0djbEIwMDFHWmw5NV90eHcwTjV6YVJaay1COG9FZDN2VERlSlI4VWVCbm82cFJ4U1FzSE5PZ2N2aEREWE1NeFJJTA?oc=5",
-  "source": "IDNFinancials",
-  "date": "Sat, 12 Dec 2026 04:30:00 GMT"
- },
- {
-  "symbole": "CL=F",
-  "nom": "Pétrole WTI",
-  "titre": "Les cours mondiaux du pétrole ont baissé pour la deuxième semaine consécutive. - Vietnam.vn",
-  "lien": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBHVEtSVWNqWE1LbXdqdmVHTk1PUXAtbkcxbm9PS1NfbkduSVNfbGY3b2wtMkYzeTdSWG1KaTV1N0Vid0xyQlQzc3FQem1NaWM3QlNtZElTMnZwWDQ3c2dzdlowNTNVVkVfOW5waEZVSHJWajBNSjZhcDZR?oc=5",
-  "source": "Vietnam.vn",
-  "date": "Sat, 12 Dec 2026 08:10:11 GMT"
- },
- {
-  "symbole": "BTC-USD",
-  "nom": "Bitcoin",
-  "titre": "« Le bitcoin n’a tenu aucune de ses promesses profondes, l’effondrement ne fait que commencer » - Le Monde.fr",
-  "lien": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQbnp1MTJXdGJYLWoyckNzandOeGpMSXMydTdLZG15N0lUcnlEc08tV1FPNTJGMGZkR01Odlh4RFVIUWZNWlVxNXk3UmVDUF9oNjBuV2hwMXZTTXJRaC1RTFpJUmZkQTF6alZSOW03QXdwYnBZeTdVLUNLcTEzSGNESGFNS3BjYWwxdVdiRk04ZHZBTE1wbUN3T0QzSEFaU3NmNER5VUZ4SW1BN05uUkM3WVVvbUNWdlF2VUY0LXpMeHdSeXcwbGNCam9JVko4UDVRRWZWd0kwRUN1U1dmaTlDWWRZeGgwM2ZrOXdlXw?oc=5",
-  "source": "Le Monde.fr",
-  "date": "Sat, 12 Dec 2026 15:00:09 GMT"
- },
- {
-  "symbole": "BTC-USD",
-  "nom": "Bitcoin",
-  "titre": "Le minage de Bitcoin est-il encore rentable ? La rémunération des mineurs atteint un plus bas historique - Yahoo Finance France",
-  "lien": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNWUUybld1N0s0RU5tM2FTNzIyZ1ozaEIwNDg0OFRxUGphWVM3d19JTF9VUTNzUG1xREM2eUM5VzRvNmJ6MC1JeDV4cnJCMXU5OEhSYXhjcTRXbUZRRkhmempfeVNza1NLSERLektSQUgtN3I2dDhBUjhhdTIxN3BRU1IweWpaOXU3Z1NsU09KVzgtamk4cUxzbHI1SVBjS1VVd2lrb1JrbHo1WFky?oc=5",
-  "source": "Yahoo Finance France",
-  "date": "Sat, 12 Dec 2026 20:00:00 GMT"
- },
- {
-  "symbole": "BTC-USD",
-  "nom": "Bitcoin",
-  "titre": "Les agents IA paieront-ils un jour en Bitcoin ? Le point de Brian Armstrong face aux données de Coinbase - BeInCrypto",
-  "lien": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5Md0Fac282RGJrcEptTWR0eF82SVNDRW9yaEEzV3FoWUdkVUFWck5GVVVZMzhFU0RfNERoaFNDZGEwUDYxYmJPSVpVUVllQllocUJocmlqWmZkcFJPZEdpVlVIbGI5YXdSejQxYmd3V0RtY2VYOHZB?oc=5",
-  "source": "BeInCrypto",
-  "date": "Sat, 12 Dec 2026 20:00:00 GMT"
- },
- {
-  "symbole": "ETH-USD",
-  "nom": "Ethereum",
-  "titre": "Ethereum Co-Founder Vitalik Buterin Says He's 'Deeply' Disappointed With Tech Elites' Closed Doomsday Bunkers - TradingView",
-  "lien": "https://news.google.com/rss/articles/CBMikwJBVV95cUxOb24ydk43UjR5d1BYMW81Z3U3WlQwZHhXaGhDNDJsUFloSURSMnBhT1E5NlNhdGNWVms0Vi1LZXJuaDAzcTFMYjZTazR3c0Flb0RrNzd6T1N3R0FXUVFyZkVlemVHMjRab3NUNGpmeEVvQ1RqZHpURFdOMzZyMzk0MVpPYkxKZlhjb0tKTElsb2ZRZ0UzVTJaR2pjMlpZWVY3MVJmOUNVeUhSTXlaaE4wU3FGWnpCMmhCQXB1bXRBM3VLTnlSbmE5V3R6Q1o1cXVYSEpKZUdWRnZnbjNTUUJkcmtzcUszd00tWHVDd1luTkdiajN3bE1VWjdiOVpLTkRFTzFIZkQzRThsdUhVd1JkR0s3QQ?oc=5",
-  "source": "TradingView",
-  "date": "Sat, 12 Dec 2026 09:56:06 GMT"
- },
- {
-  "symbole": "ETH-USD",
-  "nom": "Ethereum",
-  "titre": "HKD At Par Prix, HKDAP Prix, graphiques en direct et capitalisation boursière - Coinbase Canada - Coinbase",
-  "lien": "https://news.google.com/rss/articles/CBMioAFBVV95cUxON2drVG5XUTI2Q2N4Z2stRk1zcnp4T1lWUldMLWVGb3dHSWk4ekVLMVRKcF9ObDNiYTlLbHN4OVQ1N3dSaHJyRTMwX1RtX0hZZkxkU2JpZmc2bTQ1Q3p3QXpPV1g5ZUptWW5ZVUZadTVMam5fNjloWFktV1pWQUFLQmkzaDN2NVZDLUZsTmU1OUpXcXBrZkZyZ3loZ3RiLUFv?oc=5",
-  "source": "Coinbase",
-  "date": "Sat, 12 Dec 2026 19:33:09 GMT"
- },
- {
-  "symbole": "ETH-USD",
-  "nom": "Ethereum",
-  "titre": "La mise à niveau prévue d’Ethereum pourrait renforcer l’attention portée aux risques liés au quantique et à l’IA - Traders Union",
-  "lien": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNbjc3anhYcGJBcFlSNEdfZEt5SGdnRE1FS2xtaHZ2a2RmanR0SElLN1ZLZ0prR01qd1g0S2JiT1ZmbDM0aWctMnlGamdTSFJVX2RmUXRUU3BtRkdqN3lwSE9qZXpKSUxIaEpEdnZqMEtuYlp0YkVwVHNFT3NKOWpOV200ZXloVFVDa05PYTNPZHBiZHhjT1V4ZnVYb0VpTWtoSnc?oc=5",
-  "source": "Traders Union",
-  "date": "Sat, 12 Dec 2026 20:38:32 GMT"
- },
- {
-  "symbole": "EURUSD=X",
-  "nom": "EUR/USD",
-  "titre": "Cours, actualités, cotation et historique des capital-actions Nova Ljubljanska Banka d.d. (NLBR.VI) - Yahoo Finance France",
-  "lien": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1tYko4MkczaHU3NE9mRVZLdmRXWVd3Z0RGVzNFMkk1Q0tIanhITm5Vak5ocnFsdnlyaWxKQjcyNUl4b1Azak5yYUtPa3NfYlF4eHpEME1n?oc=5",
-  "source": "Yahoo Finance France",
-  "date": "Sat, 12 Dec 2026 21:35:05 GMT"
- },
- {
-  "symbole": "EURUSD=X",
-  "nom": "EUR/USD",
-  "titre": "Convertir SN131 à USD (Unidroid à Dollar des états-unis) - BeInCrypto",
-  "lien": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE0zckk3aTZoSnNpX3hDVS0zYlFrclFoVHN1UVQyYkNoUTh2Q0tFMzN5NDlNTWRySmpsVS1LNUc4XzJXQjVCZ0ZvZ0tqcGJHZXpPUTN6LXlwQmRlTHllVDgxSEpR?oc=5",
-  "source": "BeInCrypto",
-  "date": "Sat, 12 Dec 2026 18:15:44 GMT"
- },
- {
-  "symbole": "EURUSD=X",
-  "nom": "EUR/USD",
-  "titre": "Cours Predict.fun (PREDICT) en euro et dollar - Prix en direct - Cryptoast",
-  "lien": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9nWWtEa0I1alZxVm9tU2pOOWZiVzlSOHB5bERxZGFLR2hFSGQtdTNWeTM0VTI2NkhYNHQ0dVR2bGZ3SFJtb1JRV3lqWjJZX0kzQnVQcHFGMzNDMlJHN3c?oc=5",
-  "source": "Cryptoast",
-  "date": "Sat, 12 Dec 2026 14:32:13 GMT"
- },
- {
-  "symbole": "EURUSD=X",
-  "nom": "EUR/USD",
-  "titre": "ALIBABA GROUP Cours Action BABA, Cotation Bourse NYSE - Boursorama",
-  "lien": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE8yTTRfU09Ka0w4UDl1bGFrRHdjVTQxS3JNUFotQkVYSjR0dlRXN0U5bXF2UEJUNzdnSVc1NWlxTDZrcjhuRTQtNEVYclJBOGM?oc=5",
-  "source": "Boursorama",
-  "date": "Sat, 12 Dec 2026 11:31:05 GMT"
- },
- {
-  "symbole": "MSFT",
-  "nom": "Microsoft",
-  "titre": "\"Services mis hors ligne\" : Bercy, déjà sous le feu des critiques, frappé par une nouvelle cyberattaque visant le Trésor public. - La Tribune",
-  "lien": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPTUN2ZDh1dHVDWS1LYjRiSVpEUkw3elA3UnhoZXBJSGtTMzNFVzNmUk83YUZqdjFybmhtSHdwSkRBdmFGdGNxZ2NVT0duN0xiMWoxYmlEeGhNamZZakY1bnpMNUpDQ2ptUnpNWF9Kc3Jqa0ZmYURuclNJc2hyYjkzcG1QWmJvOGhsdFpQTHp3ZkI3Qk1weWZDX2JCQnZldzJkUUFIT2pQTTNlRUx2TFEtVzNqOW9lcm5ITGMtTG0zemZuZ1o5Vi1TbEEta3JOcm1wdzhzcEREazQyVHpvYi1VZw?oc=5",
-  "source": "La Tribune",
-  "date": "Sat, 12 Dec 2026 17:04:50 GMT"
- },
- {
-  "symbole": "MSFT",
-  "nom": "Microsoft",
-  "titre": "Microsoft dévoile de nouveaux fonds d’écran pour Windows 11, voici à quoi ils ressemblent - PhonAndroid",
-  "lien": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQRFRHOG54T1V2UDBUTXFDa2RMUS1pWWlFNnYwVUZGUEV2VmE4SjBHV0xaMFV0bU14WWdXd1I1T1p1bDB2Y3JDZXJNQ2U5OEtOalp0a3VwSVozX0lWYzFrekI1LVhtdE1hT1M1ZVRDZHgtTVYxRmdNWDdxaHpieHRZME9sbFo1RFZCMEFwell0VFRTYW1aS2laUGkyY0o1b0IyMWdqVmNhajBXeDg1X2ZNZlNWVjVaank0Skx5Vg?oc=5",
-  "source": "PhonAndroid",
-  "date": "Sat, 12 Dec 2026 13:46:00 GMT"
- },
- {
-  "symbole": "MSFT",
-  "nom": "Microsoft",
-  "titre": "Cyberattaque au ministère de l’Économie : une faille Microsoft en cause - Rotek",
-  "lien": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNSUd6WThxQjNHdEZFY2U2REVHanBxMEpVNTNCWS1mU0swVFNuVDE4emNuRHRiRHNTVkFobzRScnRlU0lQVXFLSFhQblZGRkRLak40ZmUyVEYtY2JYY1hTcDBzcks3X3Z4cjdUaVZFWURJcG9hMUd2MXZOeUlYalhsRXZTTVZiTFIxdUhMaE1Caw?oc=5",
-  "source": "Rotek",
-  "date": "Sat, 12 Dec 2026 15:05:47 GMT"
- },
- {
-  "symbole": "MSFT",
-  "nom": "Microsoft",
-  "titre": "Losing Control of AI Is “No Longer a Theoretical Risk,” Says Microsoft’s Brad Smith. Rules Are Coming for Microsoft Too - TIKR.com",
-  "lien": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNZmprcUNsczVwYnJHWG45R0JacTkyczdzUmRud01LWXhWeERmQXJ2bWlLZlZlRzVIUi13QTNoQWhCaDI2SmY5MHhuR2RNSDJlQkgzTEVrWG40dDcxcmFlbW1UWTNFSFo3NVBCblY1VUw4dEFaOWlERTlMbVI5UGJ1cXZMdU5xeVlmTTZtYUMwY3BjT09aMXljcEM5UGZPMl8tbDhsaG43WWk1dml3MWVzWFE1R2lndXR2S2xTRzZPcU0wMzd5M0VQZHVNTGxSbjEzNDNHbjhNRkZMX1Yw?oc=5",
-  "source": "TIKR.com",
-  "date": "Sat, 12 Dec 2026 20:04:45 GMT"
- },
- {
-  "symbole": "NVDA",
-  "nom": "Nvidia",
-  "titre": "La pénurie de composants est si grave que Nvidia envisagerait de remettre en production une carte graphique sortie il y a plus de cinq ans - Les Numériques",
-  "lien": "https://news.google.com/rss/articles/CBMiowJBVV95cUxOcmliM2VKMXNQQTVqV2F4dkxmUHIzMy1ZMk5sd1RiNGRoVXR5THhmRHdpMy1hbTRUbjVjTHctUEJpVTRGcVlBWld6c3hoQmtDcklkOEtrTjRkTlFMaENDS2h6THRBQkVkc1RBWGh6eHZZZUFZaWthVWhQWm1yaHpRWk5MVG5BLWRwcHczcThsQ3F1ZkFIaHNkZ1E0Q04tYndLWjBHR1VvQTlVM2Nfa2dPQVRVUzRObVZWQkIxU21SV0tEZDdIQmZjcVRab0EtYzhZWW1LRjVlYkU2c1dqRWZudW9UdVpOZWlwZk4xZkMwZ2V5cFhQRVMydjhtd29jb0lFekRGZzlTS0ZMSVVsMlNvTS1pNzFDRjV1cnpuZzZwcXQ1OFU?oc=5",
-  "source": "Les Numériques",
-  "date": "Sat, 12 Dec 2026 20:45:00 GMT"
- },
- {
-  "symbole": "NVDA",
-  "nom": "Nvidia",
-  "titre": "Le patron du géant de la tech Nvidia, Jensen Huang, démissionne après la révélation d'une liaison avec une femme soupçonnée d'espionnage pour la Chine - franceinfo",
-  "lien": "https://news.google.com/rss/articles/CBMixAJBVV95cUxNUGVFamx5bTdFRWNUaHZxWENNemRoM3JwOER2dS00bjVYemI2cVM2Si1YcXVfbkRVMVN1UlV3Rzl1cUp1OGlfT0FrTGczQVp1RmU3ZHp0eWo3VUtrUGxKR3o0Qk5mMEMybjJtTnhoU1M3SS1yOHI4cFluZ3lZQWVPdENBY3ZnLVI2a1lSNDNwS08zOGYwNEZSU3cxd3JWTENxa2JGb0tYOWFWNE4zdDdEcXh6eFh5dGVzU0ZrQ3A4VXh1MjljcmpEREhMeUxmUjZsbDJjdFZpeTBTbXF2eGZUVVAzeXR2R0tjZnFLUzVsUUhXTVBlemE5U3VoVThMbHNnUWJCejB1SURkX3EzOE5INnA5YzdQbi1RUGlKV0RvQUJ2a18zMkNYVm9EanAtOGJyM0Y4dFVCeC1oT1ZFUWlFdlhmNnA?oc=5",
-  "source": "franceinfo",
-  "date": "Sat, 12 Dec 2026 11:09:30 GMT"
- },
- {
-  "symbole": "NVDA",
-  "nom": "Nvidia",
-  "titre": "Nvidia recherche son premier directeur de la conformité face au renforcement du contrôle de ses activités - KarloBag.eu",
-  "lien": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNZ1JYa1V5Z0NQLWFOOFA3OFJaSzdSc0NwZmdmS3VUZENuak1mOUpaX3poc0tlLVo2aktEUjllQnNHY0EyemxXeHVXdHhQTmpkcmF4N3ctc3I0cnlmMF9LUWRIaHNlSy1KVXZUYnB1U1hNMjlMWEJPT0FVUFlfLWdWUjlkR3oxT0lKQ1puNnJaYkZfemZuSjN4Z3Jzc2w3aHJvaUVKVjJ6TDRCZ3h3X2JLRDJIUjVtMmJ5VjhaV3VB?oc=5",
-  "source": "KarloBag.eu",
-  "date": "Sat, 12 Dec 2026 20:15:24 GMT"
- },
- {
-  "symbole": "NVDA",
-  "nom": "Nvidia",
-  "titre": "Nvidia va louer ses puces d’IA plutôt que de les vendre, et ce n’est pas un hasard - PhonAndroid",
-  "lien": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbTM4N0wweC1BV3ZLbkVfaFdKVU1lSmhZaTJKZ2dkZVViMExUS1V4TF96WUstY3ZsYWo4Q2xoYjRDQldnN3VycUlQN09DZmhBR2o2bXhIRkJ2Sk0wNjFpQkFmNTFhNlYwakNtYmt3ZUFHeF83RXVaYzZ4Y1FoeWdWZEMyY0dPc0dVaFdjejBSdzFNcV9RYlN1U1NQVndLZE1mRUFMQUVKQWdLVVdFcEJYejln?oc=5",
-  "source": "PhonAndroid",
-  "date": "Sat, 12 Dec 2026 16:46:00 GMT"
- },
- {
-  "symbole": "AAPL",
-  "nom": "Apple",
-  "titre": "Des promotions sur le Mac mini M6, les MacBook Air M5 et le MacBook Neo 🆕 - MacGeneration",
-  "lien": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNRTVTX0c0ZmVuUEMyQ2N3YmluZ3BiTzNubFZqeTltdnBYMUtqTm5WVUhMMTFFeWY3UVBldGoyZzAxWTVIc3pFejlVQXAzZHRXalBLTWVtb3U0dlZYcUJFck1BT1hfaVExei04LVdJdWlTSW1pem9VMlBXaklBWlMyX1pFOTRHcDFLdEFIRjVQcTBxZ3pNS0s5X2dCRG55QUcxZTlQcWZQUHZfMG9NV3c?oc=5",
-  "source": "MacGeneration",
-  "date": "Sat, 12 Dec 2026 15:57:00 GMT"
- },
- {
-  "symbole": "AAPL",
-  "nom": "Apple",
-  "titre": "15 € offerts tous les 150 € d'achat sur Apple chez Darty - Consomac",
-  "lien": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOUW1qV0hPQUNRcmp4WHg4VTA5OE4wUHpmLUlFb1pIRlo4NnVhbjg2aE5ma1NndTVLdGNyX0hLbDRJbUVqZkFkMHc1R1Q0V2NFS3VzSy0wYnd0WmVhRTRGM1I0SzBUc0xwdDJxODZTQ1BIZnVCZVBwS2NiZHZyUHUzT25sWVVoMjVHT0ZCd0JMUnl2bF83WVE?oc=5",
-  "source": "Consomac",
-  "date": "Sat, 12 Dec 2026 13:38:00 GMT"
- },
- {
-  "symbole": "AAPL",
-  "nom": "Apple",
-  "titre": "Sans consentement, une Apple Watch a capté des conversations dans un café : les nouvelles fonctionnalités IA sont-elles légales ? - Science et vie",
-  "lien": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPeFpTUjRXY2N3SzI5dm5SRy1XVE5UcXVjNExRcmZGdFNKMlRyM1dIQmgzUXBvQlFuUnBuWVdwaFhJWmpvS0I5ZHpkZkpXQTJiRENrQ2pLdjNFVkVINEg4NnlpQVNvNklWYUtMZFhLcHozY0xaUE53akttb1BKVjVYRGc5QkZBTWZRV3F1QXVSVzhTOXhraDE3YkZUanB1UUxJQU8wOVVQeEltNzVqV0hOUENzZVozQUZkb2tmV1RzS1lqS2dNZjQ5alREMGpJVHRCcHlmTjNHQ2JuR2s5OTVQRlpnS3IxYWh0ZHE3OFp6R09VdUE3VTRFMUtyMHEwYndTM3R6bVRKN2hsSFRydUFWMDZ3?oc=5",
-  "source": "Science et vie",
-  "date": "Sat, 12 Dec 2026 20:30:10 GMT"
- },
- {
-  "symbole": "AAPL",
-  "nom": "Apple",
-  "titre": "Le smartphone le plus fin d’Apple s’allège aussi en prix : l’iPhone Air est en promo sur Amazon, et les stocks baissent à toute vitesse - Ouest-France",
-  "lien": "https://news.google.com/rss/articles/CBMixwJBVV95cUxOYU1BcG82UWFtRDBlaU5KYVZLYnR2ZGYzUlVyM2xwY1pHSndoTnJOTDlYbi1VbjdxRjdmNGliUll4cnRMYzBtTm50c0NYaXd4aHZuclV5NVpWQlgtSWY0QjVkd2cxMnlTMkNDejktVnM1OHB5enVmei1odC1pakgtVV9ZT2dueGs3clhvOHFDSkhtRjJhR2xRM0VjSWxQaGM5djhZZnJBR1pSVzIzODE5TURYUFBSS1JTSnpvUkRNdk5JRXgtMDB6T2wyMXZETWJvcUtfM0hQQmdjYTV4ZHFqWTMtYlhrZGtQNEJ4eHBvNmJFam9uN1QxQkpyQ3lLRk90MEdlUGU3bmhtOXgwVkRuZFd4S1dfYWVNaUVSeFFydzVOMG9kRU9pemNwQmo1aXMwZi1hX0JaRTJ4ZlB0U1BSb21TNzZIWDQ?oc=5",
-  "source": "Ouest-France",
-  "date": "Sat, 12 Dec 2026 18:53:02 GMT"
- },
- {
-  "symbole": "^GSPC",
-  "nom": "S&P 500",
-  "titre": "All I Want for Christmas… - Les Echos",
-  "lien": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQS1BpXzNOSXcwN3VkaHY3bEFqNG9MSmNOc2hYR3FMZlI1cVBqMEE1eXU0amtfLXY5R05UdFFUY2ZPMGJSQWJaS0FsYTFnalBqQnJuNFFsNVY4S0tCYnhLUkEwcUpHSk9ib25ZUGI5ajMtVEpyZ1IzNmFBUTlhYlRVY1pzZEdXREZrbTFZTldxbFpFUG1mOHc?oc=5",
-  "source": "Les Echos",
-  "date": "Sun, 13 Dec 2026 14:25:09 GMT"
- },
- {
-  "symbole": "^GSPC",
-  "nom": "S&P 500",
-  "titre": "Opinion: Chips Will “Beat the S&P 500” Over Any 2 to 5 Years, per Adam Parker. Time to Buy Nvidia? - TIKR.com",
-  "lien": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZ2F5dUE4TVd2WS0xNnpVQ1ZzVXVQRVF0VnBtbktyZ3cxeUE5NnVwVWdJc1I3ZHpkaEUyU2stY0RGclVMZlJ2SUtORW1UdTl4X2dhZ2pTM0lORlUtQkh1WFBQOWJ3dGFrSHc1bVhud3d3Q3F2NlVpaTRvcUw0VzN4N3JoNzV1a09YRWJWb2ZzbW1XZlFTOWM2cEZOUkRVd25GWjdHSEZYa2RiM1RWOUxOZi1DSGlReXdVcVRUeA?oc=5",
-  "source": "TIKR.com",
-  "date": "Sun, 13 Dec 2026 14:35:37 GMT"
- },
- {
   "symbole": "^GSPC",
   "nom": "S&P 500",
   "titre": "Le S&P 500 se dirige-t-il vers un marché baissier ? Le bilan en 10 points de Bank of America - BeInCrypto",
@@ -798,5 +382,421 @@
   "lien": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNeDFJbEdnODJXM1dMYmpOVlpKY0NFOU5raURzWEsyN3Y5VlRTa2VYR25yLUt0OUdXRHB2OU1zdTAxMWFnV3RUWURlSXp5Sm9oOGJhMjRESVVtWkJKTjlPdWtKSEtNTXh3U3daSXRlamhJcVQ3ZDB6NDluRVhQQ1JNZ2ZUUlpLR0tPbE1nSmp6QThPT3R3OGtneGhheXQxSWc2QTl2RXd1N3V6d1dCS1F4YmlycEhMY3FNSjh4SkJR?oc=5",
   "source": "KarloBag.eu",
   "date": "Sun, 13 Dec 2026 22:08:08 GMT"
+ },
+ {
+  "symbole": "^GSPC",
+  "nom": "S&P 500",
+  "titre": "HSBC prévoit que le S&P 500 atteindra 8 500 points en 2027 - Boursorama",
+  "lien": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPYWpwWHNLQnYwbnJIdUhKUDc1TnhSdENCcHlWZGZNbzBfelUzUDg3emM4SnpQdVd1alNpMkZ2VUtSS3FSNUJVSEo0ZzNhOEtWZklXaEhpSENOdmF2WHc0WlAxTU51RHBZSXRkakpQVE83bXlYR0pxeVk0VmJyVjRZLThnRGE2ODFCUmhudkpmMWxZTmVoTHBqbHZsN0Ita3NEdnBuLUdfSUN3MzZCNnEwMnpRV0NaWUxXVExtR2hlam9sUUczeDJPVFBlX015RFZqS0HSAdcBQVVfeXFMUE5ndVdkVGU3S0tneVdLRHB2SFdldHl3YllmeWNCMlkybDkxMjFDMjB2SU5WODNsY3otV25YSjg4QlFQZmNQX2VBV3hiUVRCUmpxMHgtdTM4V3lVelIxbmdLT0doZ0tNcF9ZZC05c1hLdW9ZV0RoRnBTUHFlVXNIV3ExejRRTnc2dU9ETElER2pOaF9hYzF5bGFkczAxazNGeXV2ZUJxdE9IUmlpSWFVa2U3QUphdmR2ZGJqVXhKaF9iY1Fob3lyaHhyQlJrbmJMSkZYd1I1b2s?oc=5",
+  "source": "Boursorama",
+  "date": "Mon, 14 Dec 2026 18:11:31 GMT"
+ },
+ {
+  "symbole": "^GSPC",
+  "nom": "S&P 500",
+  "titre": "SPX500 : comment investir dans le S&P 500 et quels indicateurs suivre - Le Point",
+  "lien": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQcW0xYU4wVDlPaFpxRTAwalVSa3M4SFN5VzduSGxwU3dLTXdVdlMwZGNxU1R2LUI5dU9rbkZJejFDNGd6YUtPYzJJdUlIbkx1V2VTZGw4ZkptNzgteFJpZDkwd0Z4dm5oWGxTLUJTTHpXNXR4d2lldDJuX2xMRHlWLXViTE03Nmo0Sm16Z0lUR05VS3FuSjF4b2E2TTY0eXdBZWtKMmlGVFQ2d1Z4QXhPSTI1bkZRRUFjTW9UM0xzQ2xQVFJR?oc=5",
+  "source": "Le Point",
+  "date": "Mon, 14 Dec 2026 13:56:36 GMT"
+ },
+ {
+  "symbole": "^GSPC",
+  "nom": "S&P 500",
+  "titre": "Wall Street : 8.500 pts à fin 2027 pour le S&P 500 ? - Boursier.com",
+  "lien": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSEptSXI5TjJfUTdCb1ZWcW5kLU9MNkZIN3BucDlEbEJOWjd3U19ueGV3WWl1dm9kS3VyWWhnQTlnbkpLcncwUVByaGh4SHY5MFA2SmpXVkU5b0RSc0ticDFsQktvaDRsa29JVHlxbEJDVXp0UkhUWFZCdEplVmZyOUIySHRyeW9iRy1wZTA4ZGhWRjVDZ25CMEJ2S0JSdzdYeUMw?oc=5",
+  "source": "Boursier.com",
+  "date": "Mon, 14 Dec 2026 12:24:00 GMT"
+ },
+ {
+  "symbole": "^GSPC",
+  "nom": "S&P 500",
+  "titre": "S&P 500 - Les actions en vue lundi: Anthropic, Boeing, Nvidia, Microsoft, Meta, Oracle, Rhythm Pharma - ABC Bourse",
+  "lien": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOemE4S0JuNmp4VXAwOUdEMF9YMllVanl0MFlCb0lIeHJnUHNZN0dfRTViRUdEeGNkdGp3Y2FPa244S3Z1QTBodERramFZRlRtWjI1Z0JlMkxiNjh1THNnd2JjY05XWjVHOHlpWEt6QlNYbXJSWU5aYzF5SWpEbFJOdTI2alVhWjRqRDhHOFhYWnE5cnd4ek82X205TTRXNGthalN5YmNWdm9Xa0luV2ZiYkNvTQ?oc=5",
+  "source": "ABC Bourse",
+  "date": "Mon, 14 Dec 2026 21:29:00 GMT"
+ },
+ {
+  "symbole": "^IXIC",
+  "nom": "Nasdaq Composite",
+  "titre": "Wall Street termine en baisse, les semi-conducteurs et l'IA pèsent encore - Les Echos",
+  "lien": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQenFNOXl2elQxUWFBTmRCak1fdFJvZy1EVEFPMmNWeVc2UVNBQW5Ub2lObnNjSHMyeTBvaXVxVElNb1kxOXdyc0gtLWk2RzNGb0RDWWIwSm1CbWlBdWZrdGZtRElCQjVjcG5NUE53NzBjSVNNVklkdmhucDlua2pjLVl0dFZrRFVMcnJYTFRhM3JNMldQaDljald1bzZ3aFlVY3RBZHNrdnBFLVZmbW0wX3FVMFZ2Qkw0XzRJRDJzeDJjbzNoLWxGemxHX2J2bXdsRlQyeVkxb2xYSE5C?oc=5",
+  "source": "Les Echos",
+  "date": "Mon, 14 Dec 2026 21:17:38 GMT"
+ },
+ {
+  "symbole": "^IXIC",
+  "nom": "Nasdaq Composite",
+  "titre": "U.S. stocks trade lower to start the week; tech stocks decline - TradingView",
+  "lien": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQVlJiQVladlNyZXpNekdLWlRna2drR2RPRTZDTnduZmpaY2dsVUU4VkUydzlJYmVvT0JoNzYwT3h5NzhrdXFzVDNQRDlmOW5zN1NNb1k5eDFoUHJDQWlJdk5lcFdIQ3YwaFRWWnJ0TnZzdHZsRmZaVm1FQzJqaGppbGpqdTJhZWVzQWJDbFhJaW9KVUNoYlBLVFBmWWZKUmtFQVcyWmdDUnhtN2NVV2RJYUlSTE92NWVmMmZiS05Gdw?oc=5",
+  "source": "TradingView",
+  "date": "Mon, 14 Dec 2026 19:41:41 GMT"
+ },
+ {
+  "symbole": "^IXIC",
+  "nom": "Nasdaq Composite",
+  "titre": "CoreWeave recule alors que sa sortie du Nasdaq 100 se profile - Boursorama",
+  "lien": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQOEh2VUlGOGgzTmphY2tTUWlNeEoyVW1pNnJVOTdrN3pyVjExZjdmdnpYNUhxQklJUlk3d254ZUduYm5zUGk2WEhKbmpYTVFzdUF6NkIwVTI1M2NUcUZDb002VWJ6WkhuUFkzUnA5c1dBeDAtazBJbG9oWjZpdGpjSnRFSldjcEpMbWc4QXJHM29KYlVDMFJFNmNTLS1NY1RGc0daQ3BYc0E1dXBycDc5THhvWXpJM0R1YUVSTlpBaFcyNkhrTzY5ZngyM0Zsbm44dWJFY29B0gHbAUFVX3lxTE9RY3ZuOXhBcUhYTTJ4aklxS0gyMnpxTUtLbTNfYnd1bXdtLVJIVG1GWHpfWEZSZmpGN3FiaDdxdnp5Slo0bUJVZjVpdktvRTdBU1ZBeU1jM04xV2ZjSmZzckdOaGFndHM2elRXNGlrdmpKSmZLdXNDMEhrT1BYRm5RSzBJUHVzME8tM2VUWFpsWWxucUNib28yYlUza010MVZEeHhVNXVxVXkxVThqTXcwaDBWM1Q4QXBQemFTTlVKV0dIaFpnSmMxcEdrU190cnEtNVdNbXhHU1FGcw?oc=5",
+  "source": "Boursorama",
+  "date": "Mon, 14 Dec 2026 13:24:44 GMT"
+ },
+ {
+  "symbole": "^IXIC",
+  "nom": "Nasdaq Composite",
+  "titre": "Les indices de Wall Street reculent de 1 %, les inquiétudes liées à l’intelligence artificielle (IA) persistent - Zonebourse Suisse",
+  "lien": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNVnA3c1RFWjdpUmJfcHNjemtpcWhPcUc0eXlRa051WDNkVUV2aDNvT1RzdWYtbUtDSnhRUU4tMUVwbTJ6VnJUN0h6SHMwbzR3NGthc1ZnOWZaYlVYVGZLamlfMk9EbFIzbEN3eGR6X2xqMW0yVDdBOE8yZGIxd3dJYzJBUHA5dXBCWHdqcjBlYTROMGtlbnFZeEh2MDkzSkY5bUE3eVZ4ME16MGNMSjZkVENmVXBhR1RIaVBESXBSdzU1TUtId0t4VDVjTlJMN1FJeHNtaUpMbVRuQkJLMmtxckJxMktMMExZTU44TQ?oc=5",
+  "source": "Zonebourse Suisse",
+  "date": "Mon, 14 Dec 2026 20:18:20 GMT"
+ },
+ {
+  "symbole": "^DJI",
+  "nom": "Dow Jones",
+  "titre": "Dow Jones Industrial Average drops to three-week low as banks slide - tmgm.com",
+  "lien": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPWlp4WkR0SjZyTWJiVXlCbXpSeGY1XzA1UTg2TkV1TVdidy04VmY0aDlxOFJWeWtnT2M5ZTVOUDlFWVRlZEJPVGQtcWc2eVU4dE5GQVhOZk5NVC1yRzUzeDY2MG5JNDZ1MERDZ0RaMlpkWXNya1pOYlhOSFRjMUtfTE82NFhLVFN5dHZwZXBOUXJLLVVBRWpGbTVvbzY1ck00ekpWYXpERW1DV2F1c2lwcVhzNXJmYXplNGJ5Wk9hTmZwVjNPQzZxdFFnR3YxUQ?oc=5",
+  "source": "tmgm.com",
+  "date": "Mon, 14 Dec 2026 21:49:59 GMT"
+ },
+ {
+  "symbole": "^DJI",
+  "nom": "Dow Jones",
+  "titre": "Dow Jones, Nasdaq, S&P 500 : des investisseurs nerveux attendent les résultats de Micron et Oracle - Investing.com France",
+  "lien": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNc0ZKa1dQTlZiY1E0NktiTExYQzlYRjFWY1FOaFdRV1ZhZkx2c1FERUxPMy1ibTRpaEItXzVjM2F6V2ZfQnc4NkVHUHlvdjJEaHpadGZVSXhEb3ItemhBZURfeEFxOTEzR0pwcnhOVFE0MU1lVFBsNkJ4RzExLVloVjA4RGp1aXJsSzJlWWR3dy1CYzJrZVB1V05jVS1kTmE0X3ZqQmNSRjZoZ0RjaHJkdVdvckJnazhoVERfeHBMR1VLNE1XanZ1Z1Y1VEllX2o2eFhHVDF1T2x0UDBvaVJPalZYNW4?oc=5",
+  "source": "Investing.com France",
+  "date": "Mon, 14 Dec 2026 13:40:00 GMT"
+ },
+ {
+  "symbole": "^DJI",
+  "nom": "Dow Jones",
+  "titre": "Wall Street termine en recul, toujours minée par une accumulation d'inquiétudes - TradingView",
+  "lien": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBxY01qUGxHWkpmMFhTX25sZGhJOFo0OW52b3d0UjgyZ29VbE9NSHJhT2dpMTVpQmpidkJTckw1elFVRzZKaUpLemxlNUlSa2RRZW8yQ3l1RWdDQjFGVFBBbkVR?oc=5",
+  "source": "TradingView",
+  "date": "Mon, 14 Dec 2026 21:28:38 GMT"
+ },
+ {
+  "symbole": "^FCHI",
+  "nom": "CAC 40",
+  "titre": "CAC 40 : Paris limite les dégâts - Bourse Direct",
+  "lien": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPaFpyRlc2UW9zX3hjN3ZGbkU4ZWs2OHRMei1vbzQ3UXVHME85UXd6WG9RNTE3NHVGbnhlcUVILW4xRzV4NmpjTzNTNnRVWUo4SnBiVXhVTU9jekFHOXNfU0o4RmRQRGk5MTdQVTRfSFZCaE5ucHFkV0k4c096NFFqR2I2b3piVnlGWmFicDd5Rm93d25JMEZ0OXI5LTFwUjYwcnpfUi1sZlBHRHl2N2h2ZFJ0RXBRYmlaRnVidEZ2aDJCc0FHdUFHX1Z4dlJadTZiNnBab0UxYl9vX3c?oc=5",
+  "source": "Bourse Direct",
+  "date": "Mon, 14 Dec 2026 19:04:00 GMT"
+ },
+ {
+  "symbole": "^FCHI",
+  "nom": "CAC 40",
+  "titre": "Séance globalement calme à la Bourse de Paris où le Cac 40 finit en légère baisse - Les Echos",
+  "lien": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOajRFdmpYU2tlODAzdVV3Nm41NU1uN3BpOEhpYlI4N19ISnNINWZEZWRZaE9kWDNGYWNoTXNReW81VDlWLWlQbFBtVURJMktjSmM1eGFYUnR3WDNwQkhRX29wSG0zWlBWQlZkX0dnVkZJUDZ4b1dTSFA1eDFOZTRLTTFlZzRObktRSWx6b2JlaEREZnJtb2R3cndfTm1weFhOTjF3ck1kMVNYdnZ0d1ROeHlVQmEtb0xEb19rWFl6Z243UC1ZQ1M3RFNhaGo0VEFueldGV29QRjJ5WTBlUEtqYURQVUpJZUU?oc=5",
+  "source": "Les Echos",
+  "date": "Mon, 14 Dec 2026 16:56:05 GMT"
+ },
+ {
+  "symbole": "^FCHI",
+  "nom": "CAC 40",
+  "titre": "Cac 40 : À la veille de la rencontre Xi-Trump, le CAC 40 commence la semaine par une légère baisse - BFM Bourse",
+  "lien": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQZ2lvektGOTJsOXU4dDBsejBPanNHZWtWbUtPQmstTkJITm1iX2ctMmVjaVo1elpTbHQyVnh4cXdtZ0RhbGxWRG4tS3NHY1pRTzBBVUozTzBTb1JMMmdVRWMwWWtxOHd4cFZHR0V1S01pWVlrTmVoajRVNEpUN2RpaFNubThqbzdmcmZHUFFrSHByWnA0VjZTSkFiaUYtV0tPMWNfMjJlWlhIb2lVM04xVDVnM3d4ZURnZmI3ZE1vay12Q2VlY3BOWEtvRE1fQXREbEN2a3BUak9IV3JtZHJRd3hhQmhpaEV4M2RzcGRHaHFGa0FzR3ZKX0t3?oc=5",
+  "source": "BFM Bourse",
+  "date": "Mon, 14 Dec 2026 16:39:30 GMT"
+ },
+ {
+  "symbole": "^FCHI",
+  "nom": "CAC 40",
+  "titre": "L'action Stellantis signe la plus forte hausse du CAC 40 à mi-séance - Idéal Investisseur",
+  "lien": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQbTI2ckctUjVaR0MxU3lrTWd2OHJsU2gwX2pNTVp4NWVZLUZkYnpwT2ROdXpzVElkSmRsaVN3bWR5b1ZxLThXTmlKcDVkSzlDVmk3QWpqbW5uV2otWUdtVnNZZkEyLWdKdDA1bS1mNEVFaXc3LTlDa1c3bUNUSlk3X3hVX2Q0dEREdXVsU1ZJTFRwdVdScHU0Rm4xRnJ6MC1ZUEpTckJ6N3IxcDQtcjVXSFYtOUMzNFZCTVV2cjYySQ?oc=5",
+  "source": "Idéal Investisseur",
+  "date": "Mon, 14 Dec 2026 12:07:00 GMT"
+ },
+ {
+  "symbole": "^GDAXI",
+  "nom": "DAX",
+  "titre": "Des gens du voyage mettent le feu dans Dax : l'un des leurs ne peut pas sortir de prison pour l'enterrement de son père - Actu.fr",
+  "lien": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNc3FCZlh1SVF5NTB6emNDQ2oxUGcxSmEtZXU5ZFFjTDc5RmZYNk9tTkZzajJ6LWpkX0l3dWd6N1d6SUpOclRBVTFobGhMcjBCTlJIUFkzaDg4MmxCQVF1M19KMFVIUUZ0aTgwV2N5ZWpzbEktdDl1YW5WV0ZIeHdFQ19neVJkZXRoSlhqV1hROUwxNHhOSTU1Rmc0Q085c255WGRGZDd5Q0ZpejNFTmZNZ2pSa1ZBeUhYU09jbUtmejhnazhSbXI5Ny1IdGJfdEpKa2JYazRIYU1EQkdkbWtwZU1JTHhDQTcxcmp0TnhiOHRXUl84NndMV2NxZ2x6N2F2SlF3SVFNZw?oc=5",
+  "source": "Actu.fr",
+  "date": "Mon, 14 Dec 2026 20:41:48 GMT"
+ },
+ {
+  "symbole": "^GDAXI",
+  "nom": "DAX",
+  "titre": "Dax : en colère, une cinquantaine de gens du voyage incendie pneus, poubelles et un véhicule - Sud Ouest",
+  "lien": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRkREMm9WU3paTXBKeXp1SFlWTFRuaGxKSk13NUxXbmR4Q3FMLXNuVHpmM21fNGVvTG0wMEpVb0VMUEY1ZW51YllYZFU3SEUtenpCUnp0WHhGYW9UdVFYSFI1b0dDMjRoOHRSSjJ3NmlzZUdWcVRaOGtzM0RHNGlBbHlkUUE1QUJZQzBqRFZUQXR4UDVFQUs2U05ZZXhwN05la3BQbms0clc4RUpOTHdENUxaTFR6cFFnRjNCa1VnYzdRZDRzWjFRX3gyME0?oc=5",
+  "source": "Sud Ouest",
+  "date": "Mon, 14 Dec 2026 18:24:11 GMT"
+ },
+ {
+  "symbole": "^GDAXI",
+  "nom": "DAX",
+  "titre": "Tensions et véhicules incendiés à Dax après un refus de permission de sortie - Seven Radio",
+  "lien": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPV3pfWVhDX29YUkMtMVhrajVFODQxVWs4ek1fTjVndjV5LXZacHdOb0w5WERzZmNtVHc5ZkVwYUdlMDJjZzExbkFEYm9SSkF5WW9TX2ktSXE3MWlmMDU0a2ZKU1BSaUM2NUhCMkdJak03VmNNOXozSXROcWZUbk5XMXh4aGxJWXhyMENjTTZiU3ByT3Q4N1dPUUpDQVQ1ZmRDQnpodlgtY2dYSlFSeFIw?oc=5",
+  "source": "Seven Radio",
+  "date": "Tue, 15 Dec 2026 00:01:45 GMT"
+ },
+ {
+  "symbole": "^GDAXI",
+  "nom": "DAX",
+  "titre": "actualites DAX DWRT 22900C 0127 (MT0VN9) - Warrant | DE000MT0VN99 - Cotation BOERSE STUTTGART - Bourse Direct",
+  "lien": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeUlOekx6c3lWNHJUSVA4NmtzWUxoa01uTVNxekZfZ2lDelFSeUs3aWlvaGIyN0RlQ3pMdHJSMWFOb213akM5Mkl4ZVZLeDFyazh3QlBDZDNreHkyNFd4Z0VhRHEyZm9KYVh2MFg1RHpoVng1ZEF2ZEc0MVdhdFRTeHhqdG9XRnppTkY3dVNSc3hJNE51SWQ1c3I3ZnRDX0dqOGJ3QWRPdTl3NWtoVlFGeTlrVzZ5dw?oc=5",
+  "source": "Bourse Direct",
+  "date": "Mon, 14 Dec 2026 20:53:58 GMT"
+ },
+ {
+  "symbole": "GC=F",
+  "nom": "Or",
+  "titre": "\"Il n'a pas remporté le Ballon d'Or à cause de son âge\": le coup de gueule de l'agent de Lamine Yamal - RMC Sport",
+  "lien": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQcnNxMEhwQlZTd3hzT0FIeHliOFZmNlBqdFBLZmxKcXFNNUVHSVZJZ2lVTnZfMzRmenlxZm5oUFVReGRHaDBYWHFmeGtiYlBSWHJTN1A0bER1VUVWM2dPZ2lpTmp2dkVUQjNGakdaRmFVbU8xbkhMQXhHZXlTSm93Mkh4SHRzR2NzclU2aDF1UzQ4Z0VaSElPNl84amtfMGFNNnRpR2pYTlpQNDEwMGwtajBMcUgwN2FHVnRxc19iUzFQbDhqQzVkd3NfLXoxVnR4TmdJYlJ3djR6aDFfNjdqc2FYQkt2SklrWlJHd1IzVUhCWk04N1l2WFFoMA?oc=5",
+  "source": "RMC Sport",
+  "date": "Mon, 14 Dec 2026 23:25:34 GMT"
+ },
+ {
+  "symbole": "GC=F",
+  "nom": "Or",
+  "titre": "Delicity sacrée Graine d'or de la Fête de l'entrepreneuriat - Tribuca.net",
+  "lien": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZVJKV0FFZlFZS2dpRk1vQTJQUElWVXVUeUJqQVZzUjMzaUViYy0xd3NUMjN6VGM5QzJHd0pCYm9tWmNJOEVBWkxKVGxVcC1MTkxTSVd5NU84cmUtbkM3dVhqbUFYc3ZWMGJucl9nWmZXQzJVSW12SHllYU55LW9ELXJpRmc?oc=5",
+  "source": "Tribuca.net",
+  "date": "Mon, 14 Dec 2026 21:49:45 GMT"
+ },
+ {
+  "symbole": "GC=F",
+  "nom": "Or",
+  "titre": "Or en Cash – Noël 2026 – Les cadeaux cassés - Packshotmag",
+  "lien": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0zN05GdWRmTDJMLXF0ZnNyWWVjSExnZnRzWEtSNWVhRmxaMFFVbjJlVjhGOTd3UW9MRzVyNHlxZGlOTURoTUZ0UnNaVTlaVjJFQm1IVEpuVnVpMGdQOThsd3p6YVhsY2JqM1k1Z3pmSUUzYnd3eHljWTg4VzU4dm8?oc=5",
+  "source": "Packshotmag",
+  "date": "Mon, 14 Dec 2026 11:16:26 GMT"
+ },
+ {
+  "symbole": "GC=F",
+  "nom": "Or",
+  "titre": "De l'« or scythe » ukrainien a tenté d'être vendu en Europe sous couvert de propriété de l'Église - pragmatika.media",
+  "lien": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQeFVUQWhsbVJMdVprSENMYU9rTE9PY09EMXJtTXEyejFyWU5TZEZIWl9BbUdvYUtHS2JQUlJIYjVGcE5ZWGJqSnptNXVFZ1dkUGRZbEhUZTFFbkxBMENackpQeHotTUhEMFphVmpPcmxJN3Y0THlfc2sxQzdYUkxsYV9SdzJRZ09lN1p5WDU5TDVaRlhhLTR3VzZPX2ZSbXlEOFdaSEVyTmZhNzVfSXhwUkdIQm9nYlJ4ZVJzTg?oc=5",
+  "source": "pragmatika.media",
+  "date": "Mon, 14 Dec 2026 23:30:23 GMT"
+ },
+ {
+  "symbole": "CL=F",
+  "nom": "Pétrole WTI",
+  "titre": "Le contrat de pétrole brut WTI (West Texas Intermediate) échéance janvier clôture en hausse de 0,32 dollar, soit 0,4 %, à 77,52 dollars le baril. Le Brent échéance février était dernièrement en hausse de 0,25 dollar, soit 0,3 %, à 85,02 dollars. - Zonebourse Suisse",
+  "lien": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPak9vQnM1SHFKZFRyQWRGVWUyT0hNeE44MjNhNFUyeFhKckJELTJGMk4wa0hyZHVGRGFUaWVjZlplQk1pTVZnNTBLME8wVkd3X2d4TldyVDZBYzRzbnFsMWhIM2FzbDB6YTJDNVpTUDZmU3VOcjZDaThnOUF3MUJHbVB4d1VGaFhUTGRYWGhScndCY1E2akllcDlwUGFMZndXVm9qSnU1ekFXZDZVT3VxakxoTUdzTzBqR3h2VHpZQldUZzVaNXdSV3lqdkxIT0VjOHpaek5UZFlGdnVoSGdRQnBvdDJBUjBBSER6WDRn?oc=5",
+  "source": "Zonebourse Suisse",
+  "date": "Mon, 14 Dec 2026 19:39:37 GMT"
+ },
+ {
+  "symbole": "CL=F",
+  "nom": "Pétrole WTI",
+  "titre": "Le pétrole reste proche de ses plus bas en 4 mois, les craintes d’excédent l’emportent - Investing.com France",
+  "lien": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOWHR2ZkpydDQ3ZXhHbnJTVkFNRHBjdDQzY05DQzBIeU02eFp5a2RRSlpLZDlLREw5ZGZWYkdZRUxXZkRTNEtnNXVyLUJObDM0N1NuRFBHLVFCbFBvUV9iY1BKaXY4RWZNRVlmQ1Z2RC1UMXVYVmlNMUU2bFBaVEk1LV94Y3FvY0xVX3daeGRWRHo3NnBZUm95UlBTT0hNem9FanhLeWRLWnpKNW8xM3NpX1NvMjlqZ1hUQ2trX0dFRDVhYVc3bjR2QlRsVnlJVjIzLURDNw?oc=5",
+  "source": "Investing.com France",
+  "date": "Tue, 15 Dec 2026 01:31:00 GMT"
+ },
+ {
+  "symbole": "CL=F",
+  "nom": "Pétrole WTI",
+  "titre": "Le Brent et le WTI touchent leurs plus bas de clôture depuis l'été - energynews.pro",
+  "lien": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVDlPNGU5UHE4ZzBtRXYyNUhTWUZ1QnMyYjJzM1prNXpUc042ZGV2SjIwaTBSS3pGOHpEZ2tCa1ZhS0JDYjAyWXZKcmdOeGUwX2xzMWNRdVdyYXdqcEJ4M0pzOWhXNEV0bHlJaFNnaV9LOWt3SDZuVTlQVGZFVUhGTTdTWmdGaHlQTm9WWURkWTZoZw?oc=5",
+  "source": "energynews.pro",
+  "date": "Mon, 14 Dec 2026 18:31:57 GMT"
+ },
+ {
+  "symbole": "CL=F",
+  "nom": "Pétrole WTI",
+  "titre": "Le WTI repasse au-dessus de 77,00 $ sur fond de craintes de nouvelles attaques des Houthis - www.tmgm.com",
+  "lien": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOeHRaa0F1dExvVmkwZlM1bHZzSDAxN3Z0Q0JpS3R6QjJYeTJWcG55Wl95dVREZFNmQ0NNNHdqZGZuR24yNlUwb29RUUFfUkZDQmk1LVUtN1U1elh5SDNacDJCRkZGNk5yZDA4WXBPTUxoVXNNWFFlVzZ6eUtzNlBzZ281TGZleHlJSjdRSWxlVVdyX2s3U0RVeDBvTVNYcnRLMXIwVm9rcHFaT2N1YmxsUVV5MHBTOWxhSXY5LUg2Yw?oc=5",
+  "source": "www.tmgm.com",
+  "date": "Mon, 14 Dec 2026 06:33:36 GMT"
+ },
+ {
+  "symbole": "BTC-USD",
+  "nom": "Bitcoin",
+  "titre": "L’analyste qui a anticipé la chute de Bitcoin relève son objectif de prix pour XRP - Yahoo Finance France",
+  "lien": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNV2xvcXJycy1BVW1nVG9WN0t2WFRnV2FEWGk5ZEFKSGtVQWJSQ2VCTDZ1aTlIZWFpYlppdTBsS3ZDbW5yam5YdkFyWmttenZqeXAyNG4wM3NqS3Z2eEg0OW9vdzhqVVRTMG9SVmh2SG5Ibk1iaWIyT240U183bFBzVGdiSTU1ZTRlTzhTRXFiaWZYdVdTbmF1cw?oc=5",
+  "source": "Yahoo Finance France",
+  "date": "Mon, 14 Dec 2026 20:00:00 GMT"
+ },
+ {
+  "symbole": "BTC-USD",
+  "nom": "Bitcoin",
+  "titre": "Le cours de Bitcoin s'approche d'un Death Cross hebdomadaire : que s'est-il passé la dernière fois ? - BeInCrypto",
+  "lien": "https://news.google.com/rss/articles/CBMigwFBVV95cUxONVZyUjNFenltZ21ldjZBQUxxZTE3MG52aWZ5Y2tEcXRON2t0VFpoRUpZTFNMYU1aRlFWUWMzeFZBc3BvSW55NC1SeGVTYVlaTmU0TE9JNDE5QkhEbjdfbkd1eVV5WFVTcU5pZGl4MXg3bWNqRVdKU2R5aDJpSGZkSkROVQ?oc=5",
+  "source": "BeInCrypto",
+  "date": "Mon, 14 Dec 2026 20:00:00 GMT"
+ },
+ {
+  "symbole": "BTC-USD",
+  "nom": "Bitcoin",
+  "titre": "L'équivalent d'un Bitcoin ou d'une Tesla à gagner : Bybit EU lance sa compétition de trading de Noël - Cryptoast",
+  "lien": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQX05NbmpyY2dCQjlsdTRIZVNCaDVXc3NlMjFHYU5QNjlwUlo3TEZkN1N6WVRicHdDYVlPUkQydGxxQndxX0hOMzdGUXp6SVIwTkliRWl4czk4YmxvYnU4M0ZVWndGd2tIcGZGUUduX0RlRXdFWFFoc1ozS2xiWmJUSlJSaEdHUDhQd25PR1JqSkRTY3BkUFRLd2JYOWk?oc=5",
+  "source": "Cryptoast",
+  "date": "Mon, 14 Dec 2026 15:01:50 GMT"
+ },
+ {
+  "symbole": "BTC-USD",
+  "nom": "Bitcoin",
+  "titre": "Bitcoin : 672 millions $ qu’on croyait perdus ont refait surface - TradingView",
+  "lien": "https://news.google.com/rss/articles/CBMibEFVX3lxTE54TThnS2NqSFRHM0hQcmU1NzgtVmRPaXBPc3FPdjRQQjdyOFlHTmRqYnA1a2xPbG5hRVpiZEEzQW1YTXh6VHJDcmp3Rm5qbjFSSTRIekRqX0hKQkpjYUg4MFloVnJvT0laYnhvSA?oc=5",
+  "source": "TradingView",
+  "date": "Mon, 14 Dec 2026 10:00:00 GMT"
+ },
+ {
+  "symbole": "ETH-USD",
+  "nom": "Ethereum",
+  "titre": "Ethereum rebondit depuis ses bas, mais trois signaux indiquent une pression persistante - BeInCrypto",
+  "lien": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9McmxjMXJSVW5LNFZ2ZmxmckJfeVhZQlhkWUNIQ0RzU2lTY2ZKbkJBclAydnA4WU5tRm1TNnRmWDdHc2xwS3lOa3RlMmp0RnltaGF6Q25DeTNrWGF4YTREbmhHNk8wR0MweF9qMTdBWGdKVXJXYUxj?oc=5",
+  "source": "BeInCrypto",
+  "date": "Mon, 14 Dec 2026 20:00:00 GMT"
+ },
+ {
+  "symbole": "ETH-USD",
+  "nom": "Ethereum",
+  "titre": "« Si Ethereum s’effondre je perds 90% de ma fortune », déclare Vitalik Buterin - Cryptoast",
+  "lien": "https://news.google.com/rss/articles/CBMifkFVX3lxTE56enFyZkduSW5idjZSd1UyWnVmaFpqeHE4RVVNMzdFN1FZbmxSQVBjQy1JRGhqT25XdGxMTGdkRnEyZTFYR3lmQ2xjZlVYc3lrakNoSHo0bWNtbEtGNnlnVmczMldnM01FM1NZVS1xUXhpbEdQeVlKV240eTJfQQ?oc=5",
+  "source": "Cryptoast",
+  "date": "Mon, 14 Dec 2026 09:11:24 GMT"
+ },
+ {
+  "symbole": "ETH-USD",
+  "nom": "Ethereum",
+  "titre": "Ethereum Price Forecast: BitMine buys 7.5K ETH as Glamsterdam nears Hoodi testnet - tmgm.com",
+  "lien": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPWkNraGVWbWxvbXR0cER1aTNLVURHU1MyQ1I4TVI3bC1KQ0ZSN0pRSmdsZW93XzB0ZDh0QzRTb1BYNWVleWtlVU44bVFhWVFVbmI1SEdzaEUzSUpsaktESXJobGVjcEJjb2lvU2pLVUphOWlkdmpmMFlta2x1R0o3OVlSVkswZWotUWIxSWpTMmJlaE1hSXpsdDZyeVBPQnl6Q0hNZVJXajBvcjFFYTNvcVRaeDFEOU9WckR2ekFYcEVKdlJuc3NacGhMb01zdllfaWZKMVVSTmRVNHpFamc?oc=5",
+  "source": "tmgm.com",
+  "date": "Tue, 15 Dec 2026 01:48:49 GMT"
+ },
+ {
+  "symbole": "ETH-USD",
+  "nom": "Ethereum",
+  "titre": "Prévision Ethereum décembre 2026 : cours de l’ETH du jour - CryptoTicker.io",
+  "lien": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1qSVJVNWVFRHNFMGwxTm42VVNCbkhjZjJSZ3lzMmpvUnB4SnRSVzJOZTFCOFV0YkZZY2NkdFYyZWxSdnFOSmFDajF0MW13ZUluSEhEZlB4ZXlzT2lFU1d0dW5EWnppVmxCZHhIdTNpMjk?oc=5",
+  "source": "CryptoTicker.io",
+  "date": "Mon, 14 Dec 2026 22:10:07 GMT"
+ },
+ {
+  "symbole": "EURUSD=X",
+  "nom": "EUR/USD",
+  "titre": "Le dollar se renforce encore, avant les réunions des grandes banques centrales - Zonebourse",
+  "lien": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNMWg1R0FKVHJIbW81V3VHdzl2VTNnN2VVdE1CeVFRN2UtOEE1ZGt2cEU2YjM1WENscUtiSHcxdU8xQ0UwODROaVZrOC01alVVSk1yNVltc29Za1JVNi1JenBiVWV4LXRLRU9HdUJhb25LS3lpR20wb01kdWt2MVBBYXp2OVFPNHl2ejdZZmxQRnJfclo2ajFoVFpEQW9EelJwLVhxUVZSRU45dDNNdUlKSVM4bTVfYld1ci1uOG9CX1NQdTdtNW5WTlFCXy1LcGZVc25wcQ?oc=5",
+  "source": "Zonebourse",
+  "date": "Mon, 14 Dec 2026 19:36:19 GMT"
+ },
+ {
+  "symbole": "EURUSD=X",
+  "nom": "EUR/USD",
+  "titre": "RL Europe ex UK Equity Tilt (RLEU-USD) - Cours Tracker | IE000HSGQWC8 - Cotation SIX SWISS EXCHANGE - Bourse Direct",
+  "lien": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQNDlOWlZiUjNzUmp0Y3JvNy1yTHpiOVhmWHpyd1JFSVkyRUJTa2c1dlhwRGhxTjA4UDRtUlljbVpmVWp2MXh4c0hjWlBYWGE3a3U3RWtIZ241SWJUVXo5NnVwTEVSYnIwSTluM0Nld05ja3ZJMFN4ZTAzd1BENWVDZVFmeFNHWVRnMnp4WUxsRHFLM1EyTXg4dkZzenFSb08tZDkxWTRLb2RTWjNOcE5IQlI0dkFCVDZpT0cwcTdYZw?oc=5",
+  "source": "Bourse Direct",
+  "date": "Mon, 14 Dec 2026 22:16:45 GMT"
+ },
+ {
+  "symbole": "EURUSD=X",
+  "nom": "EUR/USD",
+  "titre": "Euro edges lower against strengthening US Dollar ahead of looming ECB rate decision - tmgm.com",
+  "lien": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOaTBRVndqUnJSZzR0RFZPOEpsSGF0cWhTaGJxR0UyNjVUYWFsUW9ha2lmelVCc3p1SjhqUHdiV19VM2s2ZzFzMHhSdGJWUHJBOU9MVmdSZVNrQ0JyZFY0T3dYVUozSkpJRVpfOUxMbW9mU3RDdDV1WmJfNXFyYmJFLW1IT3BpRlNKNE5wdnBicW4xc2xtTm5uOGs0T0lIbVNRTHdYVlhGWVAyc0JpS3duM1paeEd0Vk1DdG9salQ4Q01hYWFtWUhIR1VjMi10QnR5eUVueE8zUV9QNkdOS0VOanR5RQ?oc=5",
+  "source": "tmgm.com",
+  "date": "Tue, 15 Dec 2026 01:22:46 GMT"
+ },
+ {
+  "symbole": "EURUSD=X",
+  "nom": "EUR/USD",
+  "titre": "Les actions reculent, l'euro poursuit sa baisse - Boursorama",
+  "lien": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRUcteEF1VWFtb056ZGoydFBYNE1PZ053em1OVTlmNjQyR3REZEJGRzYyODF2TzZORGF1Y0traEdsTnB2ckZINWhkUkVUcWhTVXFKWGJtVzYxVU1MR0xaRzVoeDg1OFFCZVZqVXJ1WThCYlhFeTcyWWxhNC05V3NOTDJWakppVnVPcVdta0FSZ2pEbUppSXFPenRtSzNMT0hrS1VSd0tFTGlYQldhNjlnWXRrVVBteF9xcUVZN1FIVU1pUdIBxwFBVV95cUxPbkJCY3g0UVUtekREVHE1Z1FNcEVaM0dVc1B3Nl82VFk2TjRua0dLdVZfeUZBY2NUaUcxMEViQ25XdHd2OUhRTUJUbEhSQm92RDVTeF9hQ0JKMWRtc2lMVVhtaFMtTEdZZlVVaFg5UmVtQmVxY1d0dEQxQlNsUEpyLUNraEVvOVAwWWt4UmtLMURQVFI2M3hWaFdrUktKUU96cE1wMkhiMmRqaEpsRHdFMXQ1NnlJVU8wVU94SzdCcmxLN3hRRUdV?oc=5",
+  "source": "Boursorama",
+  "date": "Mon, 14 Dec 2026 20:31:34 GMT"
+ },
+ {
+  "symbole": "ALTAI.PA",
+  "nom": "LightOn",
+  "titre": "Pourquoi 2026 a été “une année monumentale pour le cinéma queer” - Courrier international",
+  "lien": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOOVNOVGp6Q3NuRXh2bkNEUXdDZi1OTUxBbDdZQ29RZS1BY1Z2N1JENmJkb0psUHNiRkYzN1VNRlk2ZjI4Q0VGSmZiYWJsRnFJdjVKcTJQaHhBOThrTUg1QnY2OGVYY1RRNUUtNmZqMlUydnRJMVhSeUZkWDdpdndVcmlNRW1nREVtbjcxYlZqT2lqTzNVYVdYbjBDcWNiMDg4Q3FEa3VpLUxBU2RXTndzNU1jbE91XzNqN0tpN1ZrZw?oc=5",
+  "source": "Courrier international",
+  "date": "Mon, 14 Dec 2026 16:59:10 GMT"
+ },
+ {
+  "symbole": "MSFT",
+  "nom": "Microsoft",
+  "titre": "Microsoft corrige en urgence une faille IIS déjà exploitée par des pirates - Le Monde Informatique",
+  "lien": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNY29VU1l2OEdQZ1h2VnVQS0t4ektCVTJkcmpiWmVvT1pjQkQtYkF3cDg5WmhaSHNNZjZSVDgya21QUmd1d29KOU9sTGxIV3A3V2VFUjdNUU9NT3VJdzJkZG93VG96RF9MYTNNYWpFOHhSWFVJMk1RUlBtWHI0dUZ6d2xqSmhoTWVaNTJISFdTYXVrdngxSU55Q2VMb3dSWkFUT0Jid1pLSWt6UGpkZFl1T1JCZVdROG8yZjhpT3JPLXJNa2xKdkM0UXdQYUVBeFk?oc=5",
+  "source": "Le Monde Informatique",
+  "date": "Mon, 14 Dec 2026 14:44:55 GMT"
+ },
+ {
+  "symbole": "MSFT",
+  "nom": "Microsoft",
+  "titre": "Journée mouvementée chez Microsoft : l'entreprise reconnaît un problème réseau sur Microsoft 365 après une journée de signalements - Numerama",
+  "lien": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQTGhRQklvU2tvRnlpVklvSE9YTkV0ZVlBM3VEREhRUkNFc3hBRlc3aTR5SDFMbnk4azVzRWFqcjZFQ0NpOHh0T2ZseGo5T3NKZFJib05ET0Ztc09EQklrUXNiVllTZ3NKNXZyVldHMXpadzEzbTFZU1g3MkExZkZVbGtrLXhZMHczN01TV25xdlZ5ZGF6akJ6TGp4UFRRS0d5YjRncU96dUZKQnV4Zm5rN1FjUHlTQm1pSGRCOXZUN3FVbGFQcm1OaTFFM2c2WUZXTUdZcHBNYmV5c284V0pSd2NLeXpmRmszTjZnZTU4X0VhNHhLWnNBQ2xOZ1J4eGNjTGZESGdJem0?oc=5",
+  "source": "Numerama",
+  "date": "Mon, 14 Dec 2026 15:22:41 GMT"
+ },
+ {
+  "symbole": "MSFT",
+  "nom": "Microsoft",
+  "titre": "Des pannes mondiales touchent des dizaines de milliers d’utilisateurs de Microsoft et de Meta - Courrier international",
+  "lien": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQQkpsSFpfZkdkQlRQWWhQck1rR2JQMzkxMDZJNU90Tl9wNktBM1dhS2IyRms3MXdHbzc2Q2NNNVpsNUJtYzVIN2dDOGo3MjlTY1RuWnFWMWtaVm1abVRpSzVpcThMa0p3RE4yRUNtSDdPeTdEMTY1dEFKNWNIeEF3cUcxZFNON09LZ25aSTdPeEtqXzRkbnF1WUVKT2NCXzh1YTByb1h5VWY1aHRUUi1nR0QtQks0M3hTXzVLcndsNmxkQXg5VVFGeE5hb3B6MnZ6UUJZa1ZrMVp2bEM5clV0QjVn?oc=5",
+  "source": "Courrier international",
+  "date": "Mon, 14 Dec 2026 12:28:37 GMT"
+ },
+ {
+  "symbole": "MSFT",
+  "nom": "Microsoft",
+  "titre": "Instagram, Facebook, WhatsApp… après la panne du cloud Microsoft Azure, au tour de Meta d'être perturbé - Les Echos",
+  "lien": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPaGhlOEg2cWp4N3lyOTFpV09YNVZ3YzduUndpejVQQVBROUVIdXpIemtXUVI1NEdYZm5yenRDdWpIOWhNNXZqNUJ4N3R4RDVOLTlZay04ZTdUaU5XWUd0MUdvdGhlUHZFOU5Yb0ZHYVJHVlhpSFZLWm5mLTdRaWNoTncxdzg2dURuT0lRNDFKRWY1dThMR19qWHZVUDFtcHNZM0RHd09Bak5YWkNIcFNjTlRtNHpWd3VmSG9SNzY4VnB6dVY0cTNaMHBlV1lTZGxnNXJyQ0kyelZZMTdkZXFPd2wxSDRaQQ?oc=5",
+  "source": "Les Echos",
+  "date": "Mon, 14 Dec 2026 08:39:59 GMT"
+ },
+ {
+  "symbole": "NVDA",
+  "nom": "Nvidia",
+  "titre": "Nvidia : L'action Nvidia dévisse de 23% en trois semaines… Poussé dans les cordes lors de ses auditions devant le Congrès américain, Jensen Huang va-t-il devoir (encore) quitter le groupe? - BFM Bourse",
+  "lien": "https://news.google.com/rss/articles/CBMi6wJBVV95cUxNc2FNZDgtYXRKNUVmeE5RWHFoaXpVVjFjM1FJSnpwdldXRW9NN0x1UUs0WUdvX0JzZkdRZ0lPc1FoX0NTMGdTbkZwd05RSW1aT2dBUTVrR3F6SVVnTWFaMHBTUTJZT2JWYTBFRXVRRC1iY1E2T3J2SEdXdXFQUU11QWMwZU94a3FpYkk3bi1Fcmp4Zlh6QjJiTWNrNGNXYmhldmlBbDJUR2JLUEZONEVVczhGWGtwd1FBeml0N1hvZlB5bWdOZmdFNC1PYTVrajZrSWV2eC1LbTdFcTJPaFBHUFBuTXRkRWZ6ajJnbkRkOFA4YWw4MFBqODZKNUk5TFZCb2MzRndaVXV6YnExMm5JQlhXZ19EU2pId0w5MUV2NkdZc2lWamtOSlNiTUtsdXdNdmxyTUJzX3ZLOGFISDJtNmNQUWZkcUxsemF4LVZDY3huZE10RDFxTXBYVnItZHY2SXBFZkpzWTRUcUk?oc=5",
+  "source": "BFM Bourse",
+  "date": "Mon, 14 Dec 2026 14:36:05 GMT"
+ },
+ {
+  "symbole": "NVDA",
+  "nom": "Nvidia",
+  "titre": "100 fois le salaire du patron de Nvidia, une veste en cuir et un paquet de chips: à San Francisco, Jensen Huang a désormais droit à son concours de sosies - BFM",
+  "lien": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxNNU10ZU82VS1UeVoxWU5WTFdyOHBjOVFYa2E2NjlQazZBQ3YzWjlaRlp2Y2JOY1hhUGxFd0JMVWRkcnptLVJpemNUMFphN1ZUVFJRSGZ1S1VHMVdTYkJpT2VhZHFwa1JtaEdZZXppN0lKR1ZwTnlTd2xZUFFmSG5ESUkzRHdodnhjLUtyemVTclJ6WnlOZ2hHcFRhTGFqUXZNRDlrTVZIa2lGbTJ2S1duLTcyVmFXUzAzVDZPY1hFakIwd3JDR2ZQU0VhWnJqUjBJd24wTk9jaUYtRnk4cVpkSmc3OUJyLUxWMGdRRDNuRUlEMnFuUkV1TGdvMlNVdEJETlA0aUdLU2FhVXJTZUhpRkN0amFLUWVVMGxQZWhFMGROaExLM083eG1FODVfbWpVNE9iaGVlcHc?oc=5",
+  "source": "BFM",
+  "date": "Mon, 14 Dec 2026 18:45:57 GMT"
+ },
+ {
+  "symbole": "NVDA",
+  "nom": "Nvidia",
+  "titre": "Perplexity valorisée 35 milliards $ : Nvidia et les agents IA - https://www.leconseilpatrimoine.fr/",
+  "lien": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSG1BdURTQmQwUlNwMlpZYXZrMWRtR1UteHFjdGhKWVJoSEtiMmxBYlJKdkNGWnktd0o3UUFBdzFTSTl4MHpTbFhSaHh1UmlrLTk3M1N5LThPbnZNMFNHd0NUMTdCSEZZemY5aUJ1Uy1xTUhCMUxYVHNnWVpwVmdaUmFEZERXLTRkekNiVy1OYl80NmhOcEMwT3pKdUU0ZjlnN1VlMHFVLWliQQ?oc=5",
+  "source": "https://www.leconseilpatrimoine.fr/",
+  "date": "Tue, 15 Dec 2026 02:49:31 GMT"
+ },
+ {
+  "symbole": "NVDA",
+  "nom": "Nvidia",
+  "titre": "Une RTX 3080 et une RX 6800 XT entraînent un modèle ensemble grâce à un outil open source - Pause Hardware",
+  "lien": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9Ec3E2dDEwWHY3bTd4bHAzN0hDVmptXy00c0RiWm1qTGdJeEkxa1pEMFF5VlRiaThKM0pyaU9ka3pTbHNHOEpJRjBoZ2YteTRINnZKT0laS0xLVDl0dnhUSVJaRHZzOGx4dk0yVGY0SUZqbTFod1E?oc=5",
+  "source": "Pause Hardware",
+  "date": "Mon, 14 Dec 2026 23:12:05 GMT"
+ },
+ {
+  "symbole": "AAPL",
+  "nom": "Apple",
+  "titre": "Le chargeur MagSafe d'Apple chute à -32% : un cadeau de Noël qui fera vraiment plaisir ! - Mac4Ever",
+  "lien": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOYjViNGpET05NZldMLVdCeWl6S3FQWWRPOU5lSGVSbWdDcHVUQ1p6dHA3Y1h5MHhaeHFDUU1DT3ZMeldORXRkN09kLVFLUXZxLUhYZ19fc292anpGRUZKMUt3SDFqdVJYaGhpSGhUbWpYZWl3RG5BbXZ4T0lsMzJFeHgzZjJ4UXRvZklrZG13Y3BaRjJLRlZLMTFzLXZNZkY3cWFEdWloU25CczVkZEhpNy1kaDBfZWE0UTRoS3h3?oc=5",
+  "source": "Mac4Ever",
+  "date": "Mon, 14 Dec 2026 17:15:07 GMT"
+ },
+ {
+  "symbole": "AAPL",
+  "nom": "Apple",
+  "titre": "Apple liquide ses stocks ? Les AirPods, MacBook et iPhone sont à des prix très rarement vus en décembre 2026 - Le Parisien",
+  "lien": "https://news.google.com/rss/articles/CBMirgJBVV95cUxORkhZNHVpNUNoZGtWVE0wOWlvWndXWVg2dGNlMEVaOGE2aDVlZVJzSG5DUGV0bFhtY2ozQkZKY1BrUUExS3JtVUtQX2Y0UlU5SGFCNEczZldmOE5abVo0eTkycnZkM2JSbExLMTl1bWpZcFY4RTVfTnpxcXR6S1Z6bS1jb1BYaE0ycVJySlUxRk1DMU1iUkVRNmZjM0FJNjdoeWFsZ2M5blh5R2hLZk1Dbzl2dHNEaFJIZVAyOXB1RGwtWmZuelR4dkc5bnA4dHBXZTh5M056OXBUMXQ5VlBBMUdPc1UyWXRTUEdvQkg1X29jSkJiQVFxOWtkVmF5QzRpM0o5QU5ha3J5Vmp6S0lzSm1VdTlvQnk5akhvTHFUV3QzUUt6VFNZSG9BQWw0Zw?oc=5",
+  "source": "Le Parisien",
+  "date": "Mon, 14 Dec 2026 18:00:00 GMT"
+ },
+ {
+  "symbole": "AAPL",
+  "nom": "Apple",
+  "titre": "Apple suggère dix manières d’utiliser Siri AI, y compris sur les Mac en Union européenne - MacGeneration",
+  "lien": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOOWtNb0xVR2I5S0lPdDl5RDl1LTNuR2Z0NTJBV1FKai1OZWxVeXBQNHlVbDVIRnVKU0ZWQVRrYnBoNU9BSVBtMHpvaDBIWG02aUhFYmRYZkNGSHZaTG9GUkdKOS1LenNNa2EyeVBsM0E1eUdLU0hkMldscy1Kd0JvNWtGT2c5VWhqeFFPSThUaHI2Uk1nM0R2MFVWc2M2N2hwUERSNWJ0Zmdxekp1LWhzZ1AtOHBhNE43aEFVSmVyem05enVfYTV4dVM2VUhtNDA5T1hwd3pnTVJJemZqNDN5MQ?oc=5",
+  "source": "MacGeneration",
+  "date": "Mon, 14 Dec 2026 20:18:00 GMT"
+ },
+ {
+  "symbole": "AAPL",
+  "nom": "Apple",
+  "titre": "Avec iOS 27.3, Apple publie une mise à jour majeure de l’IA Siri - Pèse sur start",
+  "lien": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPb1BpdkJyQjNTUHJUM2l2Sl93ZDlpYThZUWZhUmFMMlQxbDk1cTVscFZDbDRfQXBDZ2N0VmxLbDYxZE5UOWw2bmJsU0l1U3NMRVB1T0V1c3d6aWdUM195NFlET1c4VUlZMk14N09RdGVuRlZBTldoN2dIQkN6V3Rialc1V1czNUtFa0JFQjBlcWoxUk95YUYwZUFhT09ObE1GYlBGRHp3?oc=5",
+  "source": "Pèse sur start",
+  "date": "Mon, 14 Dec 2026 21:03:55 GMT"
  }
 ]

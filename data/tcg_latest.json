@@ -1,91 +1,91 @@
 {
- "maj": "2026-12-16",
- "jours_historique": 7,
- "nb_suivis": 558,
- "seuil_carte": 4.74,
+ "maj": "2026-12-17",
+ "jours_historique": 8,
+ "nb_suivis": 559,
+ "seuil_carte": 4.81,
  "scelles": [
   {
    "id": 898217,
    "nom": "Vendetta: Epic Set",
    "prix": 9000,
-   "var_7j": null,
+   "var_7j": 0.0,
    "peu_fiable": true
   },
   {
    "id": 871234,
    "nom": "Project K Promos Booster",
    "prix": 2181.72,
-   "var_7j": null,
+   "var_7j": 0.0,
    "peu_fiable": false
   },
   {
    "id": 873075,
    "nom": "Arcane Box Set (Chinese)",
    "prix": 1747.9,
-   "var_7j": null,
+   "var_7j": 0.0,
    "peu_fiable": false
   },
   {
    "id": 904026,
    "nom": "Riftbound x T1 2025 Worlds Champion Signature Edition",
    "prix": 1507.64,
-   "var_7j": null,
+   "var_7j": 0.6,
    "peu_fiable": true
   },
   {
    "id": 848218,
    "nom": "Origins: Epic Set",
    "prix": 999,
-   "var_7j": null,
+   "var_7j": 0.0,
    "peu_fiable": false
   },
   {
    "id": 848377,
    "nom": "Origins Case (6x Booster Box)",
-   "prix": 882.3,
-   "var_7j": null,
+   "prix": 901.82,
+   "var_7j": -5.8,
    "peu_fiable": false
   },
   {
    "id": 860998,
    "nom": "Spiritforged Case (6x Booster Box)",
    "prix": 734.46,
-   "var_7j": null,
+   "var_7j": -2.0,
    "peu_fiable": false
   },
   {
    "id": 879290,
    "nom": "Unleashed Case (6x Booster Box)",
-   "prix": 684.44,
-   "var_7j": null,
+   "prix": 674.77,
+   "var_7j": -6.6,
    "peu_fiable": false
   },
   {
    "id": 887714,
    "nom": "Origins Case (French)",
    "prix": 640.57,
-   "var_7j": null,
+   "var_7j": 0.0,
    "peu_fiable": false
   },
   {
    "id": 888359,
    "nom": "Vendetta Case (6x Booster Box)",
-   "prix": 623.19,
-   "var_7j": null,
+   "prix": 614.11,
+   "var_7j": -4.6,
    "peu_fiable": false
   },
   {
    "id": 897516,
    "nom": "Radiance Case (6x Booster Box)",
    "prix": 551.04,
-   "var_7j": null,
+   "var_7j": 3.4,
    "peu_fiable": false
   },
   {
    "id": 862801,
    "nom": "Worlds Bundle 2025",
    "prix": 437.71,
-   "var_7j": null,
+   "var_7j": -10.8,
    "peu_fiable": false
   }
  ]

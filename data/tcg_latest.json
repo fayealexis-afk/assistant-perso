@@ -1,8 +1,8 @@
 {
- "maj": "2026-12-17",
- "jours_historique": 8,
- "nb_suivis": 559,
- "seuil_carte": 4.81,
+ "maj": "2026-12-18",
+ "jours_historique": 9,
+ "nb_suivis": 560,
+ "seuil_carte": 4.82,
  "scelles": [
   {
    "id": 898217,
@@ -42,22 +42,22 @@
   {
    "id": 848377,
    "nom": "Origins Case (6x Booster Box)",
-   "prix": 901.82,
-   "var_7j": -5.8,
+   "prix": 907.13,
+   "var_7j": 1.9,
    "peu_fiable": false
   },
   {
    "id": 860998,
    "nom": "Spiritforged Case (6x Booster Box)",
-   "prix": 734.46,
-   "var_7j": -2.0,
+   "prix": 744.3,
+   "var_7j": -1.8,
    "peu_fiable": false
   },
   {
    "id": 879290,
    "nom": "Unleashed Case (6x Booster Box)",
-   "prix": 674.77,
-   "var_7j": -6.6,
+   "prix": 695.31,
+   "var_7j": -1.5,
    "peu_fiable": false
   },
   {
@@ -70,15 +70,15 @@
   {
    "id": 888359,
    "nom": "Vendetta Case (6x Booster Box)",
-   "prix": 614.11,
-   "var_7j": -4.6,
+   "prix": 618.15,
+   "var_7j": -3.9,
    "peu_fiable": false
   },
   {
    "id": 897516,
    "nom": "Radiance Case (6x Booster Box)",
-   "prix": 551.04,
-   "var_7j": 3.4,
+   "prix": 529.6,
+   "var_7j": 0.9,
    "peu_fiable": false
   },
   {

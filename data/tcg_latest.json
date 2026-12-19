@@ -1,7 +1,7 @@
 {
- "maj": "2026-12-18",
- "jours_historique": 9,
- "nb_suivis": 560,
+ "maj": "2026-12-19",
+ "jours_historique": 10,
+ "nb_suivis": 567,
  "seuil_carte": 4.82,
  "scelles": [
   {
@@ -23,7 +23,7 @@
    "nom": "Arcane Box Set (Chinese)",
    "prix": 1747.9,
    "var_7j": 0.0,
-   "peu_fiable": false
+   "peu_fiable": true
   },
   {
    "id": 904026,
@@ -42,22 +42,22 @@
   {
    "id": 848377,
    "nom": "Origins Case (6x Booster Box)",
-   "prix": 907.13,
-   "var_7j": 1.9,
+   "prix": 920.93,
+   "var_7j": 8.4,
    "peu_fiable": false
   },
   {
    "id": 860998,
    "nom": "Spiritforged Case (6x Booster Box)",
    "prix": 744.3,
-   "var_7j": -1.8,
+   "var_7j": 0.3,
    "peu_fiable": false
   },
   {
    "id": 879290,
    "nom": "Unleashed Case (6x Booster Box)",
    "prix": 695.31,
-   "var_7j": -1.5,
+   "var_7j": 1.4,
    "peu_fiable": false
   },
   {
@@ -70,22 +70,22 @@
   {
    "id": 888359,
    "nom": "Vendetta Case (6x Booster Box)",
-   "prix": 618.15,
-   "var_7j": -3.9,
+   "prix": 617.06,
+   "var_7j": -4.1,
    "peu_fiable": false
   },
   {
    "id": 897516,
    "nom": "Radiance Case (6x Booster Box)",
-   "prix": 529.6,
-   "var_7j": 0.9,
+   "prix": 525.83,
+   "var_7j": -2.5,
    "peu_fiable": false
   },
   {
    "id": 862801,
    "nom": "Worlds Bundle 2025",
-   "prix": 437.71,
-   "var_7j": -10.8,
+   "prix": 425.33,
+   "var_7j": -13.3,
    "peu_fiable": false
   }
  ]

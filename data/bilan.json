@@ -1,7 +1,12 @@
 {
  "mouvement": {
-  "n": 3,
-  "moyenne_7j": 4.6,
+  "n": 9,
+  "moyenne_7j": 11.9,
   "part_hausse": 33
+ },
+ "plus_bas": {
+  "n": 1,
+  "moyenne_7j": -0.9,
+  "part_hausse": 0
  }
 }

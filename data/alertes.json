@@ -224,5 +224,23 @@
   "texte": "Akali, Rogue Assassin (carte) : prix tendance 2,299.00 €, offre la plus basse 799.00 €. 3 versions de cette carte existent ; celle-ci est la n°1 par le prix (le catalogue n'indique pas laquelle est une OVN, une signée ou une alternative).\nMoyenne 30 jours 459.86 € : +399.9 %. Les cartes comparables évoluent de -0.3 % en médiane : cette hausse s'en écarte de 14.3 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Akali%2C%20Rogue%20Assassin",
   "prix": 2299
+ },
+ {
+  "envoye": "2026-12-20T12:59:14+00:00",
+  "symbole": "tcg:925884",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Gust",
+  "texte": "Gust (carte) : prix tendance 17.99 €, offre la plus basse 19.50 €.\nMoyenne 30 jours 88.99 € : -79.8 %. Les cartes comparables évoluent de -0.0 % en médiane : cette baisse s'en écarte de 14.4 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Gust",
+  "prix": 17.99
+ },
+ {
+  "envoye": "2026-12-20T12:59:14+00:00",
+  "symbole": "tcg:920156",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : K'Sante, Courageous",
+  "texte": "K'Sante, Courageous (carte, foil) : prix tendance 37.90 €, offre la plus basse 83.00 €.\nMoyenne 30 jours 138.64 € : -72.7 %. Les cartes comparables évoluent de -0.0 % en médiane : cette baisse s'en écarte de 11.7 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=K%27Sante%2C%20Courageous",
+  "prix": 37.9
  }
 ]

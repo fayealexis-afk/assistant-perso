@@ -1,8 +1,8 @@
 {
- "maj": "2026-12-20",
- "jours_historique": 11,
+ "maj": "2026-12-21",
+ "jours_historique": 12,
  "nb_suivis": 567,
- "seuil_carte": 4.84,
+ "seuil_carte": 4.82,
  "scelles": [
   {
    "id": 898217,
@@ -43,21 +43,21 @@
    "id": 848377,
    "nom": "Origins Case (6x Booster Box)",
    "prix": 923.91,
-   "var_7j": 14.9,
+   "var_7j": 14.0,
    "peu_fiable": false
   },
   {
    "id": 860998,
    "nom": "Spiritforged Case (6x Booster Box)",
    "prix": 744.3,
-   "var_7j": 0.3,
+   "var_7j": 3.3,
    "peu_fiable": false
   },
   {
    "id": 879290,
    "nom": "Unleashed Case (6x Booster Box)",
    "prix": 695.31,
-   "var_7j": -0.9,
+   "var_7j": 1.6,
    "peu_fiable": false
   },
   {
@@ -78,14 +78,14 @@
    "id": 897516,
    "nom": "Radiance Case (6x Booster Box)",
    "prix": 520.68,
-   "var_7j": -4.0,
+   "var_7j": -5.5,
    "peu_fiable": false
   },
   {
    "id": 862801,
    "nom": "Worlds Bundle 2025",
    "prix": 425.33,
-   "var_7j": -10.2,
+   "var_7j": -9.4,
    "peu_fiable": false
   }
  ]

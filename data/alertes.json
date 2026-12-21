@@ -242,5 +242,32 @@
   "texte": "K'Sante, Courageous (carte, foil) : prix tendance 37.90 €, offre la plus basse 83.00 €.\nMoyenne 30 jours 138.64 € : -72.7 %. Les cartes comparables évoluent de -0.0 % en médiane : cette baisse s'en écarte de 11.7 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=K%27Sante%2C%20Courageous",
   "prix": 37.9
+ },
+ {
+  "envoye": "2026-12-21T16:29:45+00:00",
+  "symbole": "tcg:900480",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Jinx, Demolitionist",
+  "texte": "Jinx, Demolitionist (carte) : prix tendance 12.07 €, offre la plus basse 23.00 €.\nMoyenne 30 jours 38.36 € : -68.5 %. Les cartes comparables évoluent de -0.1 % en médiane : cette baisse s'en écarte de 10.6 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Jinx%2C%20Demolitionist",
+  "prix": 12.07
+ },
+ {
+  "envoye": "2026-12-21T16:29:46+00:00",
+  "symbole": "tcg:925898",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Hidden Blade",
+  "texte": "Hidden Blade (carte) : prix tendance 13.99 €, offre la plus basse 13.99 €.\nMoyenne 30 jours 39.32 € : -64.4 %. Les cartes comparables évoluent de -0.1 % en médiane : cette baisse s'en écarte de 9.5 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Hidden%20Blade",
+  "prix": 13.99
+ },
+ {
+  "envoye": "2026-12-21T16:29:46+00:00",
+  "symbole": "tcg:904078",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Seraphine, Not Alone",
+  "texte": "Seraphine, Not Alone (carte, foil) : prix tendance 125.54 €, offre la plus basse 119.99 €. 3 versions de cette carte existent ; celle-ci est la n°2 par le prix (le catalogue n'indique pas laquelle est une OVN, une signée ou une alternative).\nMoyenne 30 jours 343.89 € : -63.5 %. Les cartes comparables évoluent de -0.1 % en médiane : cette baisse s'en écarte de 9.2 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Seraphine%2C%20Not%20Alone",
+  "prix": 125.54
  }
 ]

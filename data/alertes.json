@@ -106,7 +106,8 @@
   "titre": "Plus bas sur 1 an : Nvidia",
   "texte": "Nvidia : 123.62 USD, -3.07 % sur la séance du 2026-12-14. 1 sem. -5.5 % · 1 mois -25.6 % · 3 mois -41.7 %. Fourchette sur 249 séances : 125.53 à 239.24 (le cours dépasse 0 % des clôtures de la période).\nLe cours passe sous son plus bas de la période.\nLimite : cours Yahoo Finance (source non officielle, possiblement différé), historique d'environ 1 an.",
   "lien": "https://finance.yahoo.com/quote/NVDA",
-  "prix": 123.62
+  "prix": 123.62,
+  "suivi_7j": 9.5
  },
  {
   "envoye": "2026-12-15T03:03:02+00:00",
@@ -115,7 +116,8 @@
   "titre": "TCG, mouvement inhabituel : Akali, Rogue Assassin",
   "texte": "Akali, Rogue Assassin (carte) : prix tendance 2,299.00 €, offre la plus basse 799.00 €. 3 versions de cette carte existent ; celle-ci est la n°1 par le prix (le catalogue n'indique pas laquelle est une OVN, une signée ou une alternative).\nMoyenne 30 jours 459.86 € : +399.9 %. Les cartes comparables évoluent de +0.0 % en médiane : cette hausse s'en écarte de 14.9 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Akali%2C%20Rogue%20Assassin",
-  "prix": 2299
+  "prix": 2299,
+  "suivi_7j": 0.0
  },
  {
   "envoye": "2026-12-15T03:03:02+00:00",
@@ -124,7 +126,8 @@
   "titre": "TCG, mouvement inhabituel : Jinx, Demolitionist",
   "texte": "Jinx, Demolitionist (carte) : prix tendance 10.33 €, offre la plus basse 20.00 €.\nMoyenne 30 jours 39.11 € : -73.6 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 12.3 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Jinx%2C%20Demolitionist",
-  "prix": 10.33
+  "prix": 10.33,
+  "suivi_7j": 16.8
  },
  {
   "envoye": "2026-12-15T03:03:02+00:00",
@@ -133,7 +136,8 @@
   "titre": "TCG, mouvement inhabituel : Seraphine, Not Alone",
   "texte": "Seraphine, Not Alone (carte, foil) : prix tendance 125.54 €, offre la plus basse 134.98 €. 3 versions de cette carte existent ; celle-ci est la n°2 par le prix (le catalogue n'indique pas laquelle est une OVN, une signée ou une alternative).\nMoyenne 30 jours 343.89 € : -63.5 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 9.3 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Seraphine%2C%20Not%20Alone",
-  "prix": 125.54
+  "prix": 125.54,
+  "suivi_7j": 0.0
  },
  {
   "envoye": "2026-12-15T03:03:02+00:00",
@@ -142,7 +146,8 @@
   "titre": "TCG, mouvement inhabituel : Teemo, Scout",
   "texte": "Teemo, Scout (carte, foil) : prix tendance 2,957.76 €, offre la plus basse 2,000.00 €.\nMoyenne 30 jours 1,115.21 € : +165.2 %. Les cartes comparables évoluent de +0.0 % en médiane : cette hausse s'en écarte de 9.0 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Teemo%2C%20Scout",
-  "prix": 2957.76
+  "prix": 2957.76,
+  "suivi_7j": -4.9
  },
  {
   "envoye": "2026-12-17T13:55:38+00:00",

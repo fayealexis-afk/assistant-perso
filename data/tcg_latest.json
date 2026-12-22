@@ -1,7 +1,7 @@
 {
- "maj": "2026-12-21",
- "jours_historique": 12,
- "nb_suivis": 567,
+ "maj": "2026-12-22",
+ "jours_historique": 13,
+ "nb_suivis": 568,
  "seuil_carte": 4.82,
  "scelles": [
   {
@@ -42,15 +42,15 @@
   {
    "id": 848377,
    "nom": "Origins Case (6x Booster Box)",
-   "prix": 923.91,
-   "var_7j": 14.0,
+   "prix": 889.68,
+   "var_7j": 1.2,
    "peu_fiable": false
   },
   {
    "id": 860998,
    "nom": "Spiritforged Case (6x Booster Box)",
    "prix": 744.3,
-   "var_7j": 3.3,
+   "var_7j": 1.3,
    "peu_fiable": false
   },
   {
@@ -70,8 +70,8 @@
   {
    "id": 888359,
    "nom": "Vendetta Case (6x Booster Box)",
-   "prix": 617.06,
-   "var_7j": -4.1,
+   "prix": 619.74,
+   "var_7j": -0.6,
    "peu_fiable": false
   },
   {

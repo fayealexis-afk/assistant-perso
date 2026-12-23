@@ -1,7 +1,7 @@
 {
- "maj": "2026-12-22",
- "jours_historique": 13,
- "nb_suivis": 568,
+ "maj": "2026-12-23",
+ "jours_historique": 14,
+ "nb_suivis": 570,
  "seuil_carte": 4.82,
  "scelles": [
   {
@@ -29,7 +29,7 @@
    "id": 904026,
    "nom": "Riftbound x T1 2025 Worlds Champion Signature Edition",
    "prix": 1229.16,
-   "var_7j": -9.2,
+   "var_7j": -18.5,
    "peu_fiable": false
   },
   {
@@ -43,7 +43,7 @@
    "id": 848377,
    "nom": "Origins Case (6x Booster Box)",
    "prix": 889.68,
-   "var_7j": 1.2,
+   "var_7j": 0.8,
    "peu_fiable": false
   },
   {
@@ -85,7 +85,7 @@
    "id": 862801,
    "nom": "Worlds Bundle 2025",
    "prix": 425.33,
-   "var_7j": -9.4,
+   "var_7j": -2.8,
    "peu_fiable": false
   }
  ]

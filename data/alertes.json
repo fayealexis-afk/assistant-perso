@@ -156,7 +156,8 @@
   "titre": "TCG, mouvement inhabituel : Gust",
   "texte": "Gust (carte) : prix tendance 17.99 €, offre la plus basse 19.50 €.\nMoyenne 30 jours 88.99 € : -79.8 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 14.0 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Gust",
-  "prix": 17.99
+  "prix": 17.99,
+  "suivi_7j": 0.0
  },
  {
   "envoye": "2026-12-17T13:55:38+00:00",
@@ -165,7 +166,8 @@
   "titre": "TCG, mouvement inhabituel : K'Sante, Courageous",
   "texte": "K'Sante, Courageous (carte, foil) : prix tendance 37.90 €, offre la plus basse 90.00 €.\nMoyenne 30 jours 138.64 € : -72.7 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 11.4 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=K%27Sante%2C%20Courageous",
-  "prix": 37.9
+  "prix": 37.9,
+  "suivi_7j": -28.2
  },
  {
   "envoye": "2026-12-18T13:33:16+00:00",
@@ -292,5 +294,23 @@
   "texte": "K'Sante, Courageous (carte, foil) : prix tendance 27.23 €, offre la plus basse 82.00 €. 2 versions de cette carte existent ; celle-ci est la n°2 par le prix (le catalogue n'indique pas laquelle est une OVN, une signée ou une alternative).\nMoyenne 30 jours 111.17 € : -75.5 %. Les cartes comparables évoluent de -0.1 % en médiane : cette baisse s'en écarte de 12.6 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=K%27Sante%2C%20Courageous",
   "prix": 27.23
+ },
+ {
+  "envoye": "2026-12-24T14:34:22+00:00",
+  "symbole": "tcg:904072",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Xin Zhao, Vigilant",
+  "texte": "Xin Zhao, Vigilant (carte, foil) : prix tendance 61.13 €, offre la plus basse 56.95 €. 3 versions de cette carte existent ; celle-ci est la n°2 par le prix (le catalogue n'indique pas laquelle est une OVN, une signée ou une alternative).\nMoyenne 30 jours 180.82 € : -66.2 %. Les cartes comparables évoluent de -0.2 % en médiane : cette baisse s'en écarte de 9.7 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Xin%20Zhao%2C%20Vigilant",
+  "prix": 61.13
+ },
+ {
+  "envoye": "2026-12-24T14:34:22+00:00",
+  "symbole": "tcg:904078",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Seraphine, Not Alone",
+  "texte": "Seraphine, Not Alone (carte, foil) : prix tendance 117.02 €, offre la plus basse 105.00 €. 3 versions de cette carte existent ; celle-ci est la n°2 par le prix (le catalogue n'indique pas laquelle est une OVN, une signée ou une alternative).\nMoyenne 30 jours 342.56 € : -65.8 %. Les cartes comparables évoluent de -0.2 % en médiane : cette baisse s'en écarte de 9.6 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Seraphine%2C%20Not%20Alone",
+  "prix": 117.02
  }
 ]

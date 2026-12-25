@@ -176,7 +176,8 @@
   "titre": "Mouvement inhabituel : S&P 500",
   "texte": "S&P 500 : 7,196.60 USD, +3.19 % sur la séance du 2026-12-17. 1 sem. +2.1 % · 1 mois -2.0 % · 3 mois -5.9 %. Fourchette sur 249 séances : 6,343.72 à 7,818.93 (le cours dépasse 39 % des clôtures de la période).\nUne hausse de 3.19 % vaut 3.3 fois l'écart-type habituel de S&P 500 (±0.97 % par jour) : rare dans son propre historique.\nLimite : cours Yahoo Finance (source non officielle, possiblement différé), historique d'environ 1 an.",
   "lien": "https://finance.yahoo.com/quote/%5EGSPC",
-  "prix": 7196.6001
+  "prix": 7196.6001,
+  "suivi_7j": 3.3
  },
  {
   "envoye": "2026-12-18T13:33:16+00:00",
@@ -185,7 +186,8 @@
   "titre": "Mouvement inhabituel : Nasdaq Composite",
   "texte": "Nasdaq Composite : 24,420.18 USD, +4.14 % sur la séance du 2026-12-17. 1 sem. +4.7 % · 1 mois +0.4 % · 3 mois -7.9 %. Fourchette sur 249 séances : 20,794.64 à 27,599.79 (le cours dépasse 40 % des clôtures de la période).\nUne hausse de 4.14 % vaut 3.0 fois l'écart-type habituel de Nasdaq Composite (±1.37 % par jour) : rare dans son propre historique.\nLimite : cours Yahoo Finance (source non officielle, possiblement différé), historique d'environ 1 an.",
   "lien": "https://finance.yahoo.com/quote/%5EIXIC",
-  "prix": 24420.1797
+  "prix": 24420.1797,
+  "suivi_7j": 3.1
  },
  {
   "envoye": "2026-12-18T13:33:16+00:00",
@@ -194,7 +196,8 @@
   "titre": "Mouvement inhabituel : Nvidia",
   "texte": "Nvidia : 137.77 USD, +11.75 % sur la séance du 2026-12-17. 1 sem. +9.7 % · 1 mois -11.4 % · 3 mois -38.0 %. Fourchette sur 249 séances : 119.22 à 239.24 (le cours dépasse 4 % des clôtures de la période).\nUne hausse de 11.75 % vaut 3.5 fois l'écart-type habituel de Nvidia (±3.38 % par jour) : rare dans son propre historique.\nLimite : cours Yahoo Finance (source non officielle, possiblement différé), historique d'environ 1 an.",
   "lien": "https://finance.yahoo.com/quote/NVDA",
-  "prix": 137.77
+  "prix": 137.77,
+  "suivi_7j": 2.9
  },
  {
   "envoye": "2026-12-18T13:33:16+00:00",
@@ -203,7 +206,8 @@
   "titre": "TCG, mouvement inhabituel : Jinx, Demolitionist",
   "texte": "Jinx, Demolitionist (carte) : prix tendance 11.33 €, offre la plus basse 20.00 €.\nMoyenne 30 jours 38.75 € : -70.8 %. Les cartes comparables évoluent de -0.0 % en médiane : cette baisse s'en écarte de 11.3 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Jinx%2C%20Demolitionist",
-  "prix": 11.33
+  "prix": 11.33,
+  "suivi_7j": 21.8
  },
  {
   "envoye": "2026-12-18T13:33:16+00:00",
@@ -212,7 +216,8 @@
   "titre": "TCG, mouvement inhabituel : Hidden Blade",
   "texte": "Hidden Blade (carte) : prix tendance 13.99 €, offre la plus basse 13.99 €.\nMoyenne 30 jours 39.32 € : -64.4 %. Les cartes comparables évoluent de -0.0 % en médiane : cette baisse s'en écarte de 9.5 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Hidden%20Blade",
-  "prix": 13.99
+  "prix": 13.99,
+  "suivi_7j": 0.0
  },
  {
   "envoye": "2026-12-19T12:54:05+00:00",

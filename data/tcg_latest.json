@@ -1,8 +1,8 @@
 {
- "maj": "2026-12-25",
- "jours_historique": 16,
+ "maj": "2026-12-26",
+ "jours_historique": 17,
  "nb_suivis": 570,
- "seuil_carte": 4.82,
+ "seuil_carte": 4.88,
  "scelles": [
   {
    "id": 898217,
@@ -42,8 +42,8 @@
   {
    "id": 848377,
    "nom": "Origins Case (6x Booster Box)",
-   "prix": 896.86,
-   "var_7j": -1.1,
+   "prix": 898.57,
+   "var_7j": -2.4,
    "peu_fiable": false
   },
   {
@@ -71,21 +71,21 @@
    "id": 888359,
    "nom": "Vendetta Case (6x Booster Box)",
    "prix": 619.86,
-   "var_7j": 0.3,
+   "var_7j": 0.5,
    "peu_fiable": false
   },
   {
    "id": 897516,
    "nom": "Radiance Case (6x Booster Box)",
    "prix": 520.68,
-   "var_7j": -1.7,
+   "var_7j": -1.0,
    "peu_fiable": false
   },
   {
    "id": 862801,
    "nom": "Worlds Bundle 2025",
    "prix": 425.33,
-   "var_7j": -2.8,
+   "var_7j": 0.0,
    "peu_fiable": false
   }
  ]

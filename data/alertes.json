@@ -246,7 +246,8 @@
   "titre": "TCG, mouvement inhabituel : Gust",
   "texte": "Gust (carte) : prix tendance 17.99 €, offre la plus basse 19.50 €.\nMoyenne 30 jours 88.99 € : -79.8 %. Les cartes comparables évoluent de -0.0 % en médiane : cette baisse s'en écarte de 14.4 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Gust",
-  "prix": 17.99
+  "prix": 17.99,
+  "suivi_7j": 0.0
  },
  {
   "envoye": "2026-12-20T12:59:14+00:00",
@@ -255,7 +256,8 @@
   "titre": "TCG, mouvement inhabituel : K'Sante, Courageous",
   "texte": "K'Sante, Courageous (carte, foil) : prix tendance 37.90 €, offre la plus basse 83.00 €.\nMoyenne 30 jours 138.64 € : -72.7 %. Les cartes comparables évoluent de -0.0 % en médiane : cette baisse s'en écarte de 11.7 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=K%27Sante%2C%20Courageous",
-  "prix": 37.9
+  "prix": 37.9,
+  "suivi_7j": -28.2
  },
  {
   "envoye": "2026-12-21T16:29:45+00:00",
@@ -346,5 +348,14 @@
   "texte": "Calm Rune (carte) : prix tendance 19.99 €, offre la plus basse 16.99 €.\nMoyenne 30 jours 60.00 € : -66.7 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 9.7 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Calm%20Rune",
   "prix": 19.99
+ },
+ {
+  "envoye": "2026-12-27T14:09:08+00:00",
+  "symbole": "tcg:925898",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Hidden Blade",
+  "texte": "Hidden Blade (carte) : prix tendance 5.42 €.\nMoyenne 30 jours 24.85 € : -78.2 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 13.5 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Hidden%20Blade",
+  "prix": 5.42
  }
 ]

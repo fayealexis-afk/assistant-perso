@@ -266,7 +266,8 @@
   "titre": "TCG, mouvement inhabituel : Jinx, Demolitionist",
   "texte": "Jinx, Demolitionist (carte) : prix tendance 12.07 €, offre la plus basse 23.00 €.\nMoyenne 30 jours 38.36 € : -68.5 %. Les cartes comparables évoluent de -0.1 % en médiane : cette baisse s'en écarte de 10.6 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Jinx%2C%20Demolitionist",
-  "prix": 12.07
+  "prix": 12.07,
+  "suivi_7j": 14.3
  },
  {
   "envoye": "2026-12-21T16:29:46+00:00",
@@ -275,7 +276,8 @@
   "titre": "TCG, mouvement inhabituel : Hidden Blade",
   "texte": "Hidden Blade (carte) : prix tendance 13.99 €, offre la plus basse 13.99 €.\nMoyenne 30 jours 39.32 € : -64.4 %. Les cartes comparables évoluent de -0.1 % en médiane : cette baisse s'en écarte de 9.5 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Hidden%20Blade",
-  "prix": 13.99
+  "prix": 13.99,
+  "suivi_7j": -61.3
  },
  {
   "envoye": "2026-12-21T16:29:46+00:00",
@@ -284,7 +286,8 @@
   "titre": "TCG, mouvement inhabituel : Seraphine, Not Alone",
   "texte": "Seraphine, Not Alone (carte, foil) : prix tendance 125.54 €, offre la plus basse 119.99 €. 3 versions de cette carte existent ; celle-ci est la n°2 par le prix (le catalogue n'indique pas laquelle est une OVN, une signée ou une alternative).\nMoyenne 30 jours 343.89 € : -63.5 %. Les cartes comparables évoluent de -0.1 % en médiane : cette baisse s'en écarte de 9.2 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Seraphine%2C%20Not%20Alone",
-  "prix": 125.54
+  "prix": 125.54,
+  "suivi_7j": 34.8
  },
  {
   "envoye": "2026-12-23T14:34:19+00:00",
@@ -357,5 +360,14 @@
   "texte": "Hidden Blade (carte) : prix tendance 5.42 €.\nMoyenne 30 jours 24.85 € : -78.2 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 13.5 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Hidden%20Blade",
   "prix": 5.42
+ },
+ {
+  "envoye": "2026-12-28T17:25:44+00:00",
+  "symbole": "EURUSD=X",
+  "type": "plus_bas",
+  "titre": "Plus bas sur 1 an : EUR/USD",
+  "texte": "EUR/USD : 1.07 USD, -0.04 % sur la séance du 2026-12-28. 1 sem. -0.6 % · 1 mois -2.7 % · 3 mois -6.2 %. Fourchette sur 257 séances : 1.07 à 1.20 (le cours dépasse 0 % des clôtures de la période).\nLe cours passe sous son plus bas de la période.\nLimite : cours Yahoo Finance (source non officielle, possiblement différé), historique d'environ 1 an.",
+  "lien": "https://finance.yahoo.com/quote/EURUSD%3DX",
+  "prix": 1.067
  }
 ]

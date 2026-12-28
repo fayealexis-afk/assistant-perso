@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-27",
- "jours_historique": 18,
+ "maj": "2026-12-28",
+ "jours_historique": 19,
  "nb_suivis": 570,
  "seuil_carte": 4.9,
  "scelles": [
@@ -28,8 +28,8 @@
   {
    "id": 904026,
    "nom": "Riftbound x T1 2025 Worlds Champion Signature Edition",
-   "prix": 1553.39,
-   "var_7j": 26.4,
+   "prix": 1327.47,
+   "var_7j": 8.0,
    "peu_fiable": false
   },
   {

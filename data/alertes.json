@@ -369,5 +369,41 @@
   "texte": "EUR/USD : 1.07 USD, -0.04 % sur la séance du 2026-12-28. 1 sem. -0.6 % · 1 mois -2.7 % · 3 mois -6.2 %. Fourchette sur 257 séances : 1.07 à 1.20 (le cours dépasse 0 % des clôtures de la période).\nLe cours passe sous son plus bas de la période.\nLimite : cours Yahoo Finance (source non officielle, possiblement différé), historique d'environ 1 an.",
   "lien": "https://finance.yahoo.com/quote/EURUSD%3DX",
   "prix": 1.067
+ },
+ {
+  "envoye": "2026-12-29T15:33:24+00:00",
+  "symbole": "ALTAI.PA",
+  "type": "plus_bas",
+  "titre": "Plus bas sur 1 an : LightOn",
+  "texte": "LightOn : 1.15 EUR, -5.74 % sur la séance du 2026-12-29. 1 sem. -7.3 % · 1 mois -16.3 % · 3 mois -63.6 %. Fourchette sur 255 séances : 1.19 à 9.35 (le cours dépasse 0 % des clôtures de la période).\nLe cours passe sous son plus bas de la période.\nLimite : cours Yahoo Finance (source non officielle, possiblement différé), historique d'environ 1 an.",
+  "lien": "https://finance.yahoo.com/quote/ALTAI.PA",
+  "prix": 1.15
+ },
+ {
+  "envoye": "2026-12-29T15:33:24+00:00",
+  "symbole": "tcg:925884",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Gust",
+  "texte": "Gust (carte) : prix tendance 17.99 €, offre la plus basse 19.50 €.\nMoyenne 30 jours 88.99 € : -79.8 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 14.0 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Gust",
+  "prix": 17.99
+ },
+ {
+  "envoye": "2026-12-29T15:33:25+00:00",
+  "symbole": "tcg:920156",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : K'Sante, Courageous",
+  "texte": "K'Sante, Courageous (carte, foil) : prix tendance 27.23 €, offre la plus basse 79.00 €. 2 versions de cette carte existent ; celle-ci est la n°2 par le prix (le catalogue n'indique pas laquelle est une OVN, une signée ou une alternative).\nMoyenne 30 jours 111.17 € : -75.5 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 12.3 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=K%27Sante%2C%20Courageous",
+  "prix": 27.23
+ },
+ {
+  "envoye": "2026-12-29T15:33:25+00:00",
+  "symbole": "tcg:925853",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Calm Rune",
+  "texte": "Calm Rune (carte) : prix tendance 19.99 €, offre la plus basse 16.99 €.\nMoyenne 30 jours 60.00 € : -66.7 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 9.6 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Calm%20Rune",
+  "prix": 19.99
  }
 ]

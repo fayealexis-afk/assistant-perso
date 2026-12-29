@@ -1,7 +1,7 @@
 {
- "maj": "2026-12-28",
- "jours_historique": 19,
- "nb_suivis": 570,
+ "maj": "2026-12-29",
+ "jours_historique": 20,
+ "nb_suivis": 571,
  "seuil_carte": 4.9,
  "scelles": [
   {
@@ -43,7 +43,7 @@
    "id": 848377,
    "nom": "Origins Case (6x Booster Box)",
    "prix": 850.46,
-   "var_7j": -7.9,
+   "var_7j": -4.4,
    "peu_fiable": false
   },
   {
@@ -71,7 +71,7 @@
    "id": 888359,
    "nom": "Vendetta Case (6x Booster Box)",
    "prix": 619.86,
-   "var_7j": 0.5,
+   "var_7j": 0.0,
    "peu_fiable": false
   },
   {

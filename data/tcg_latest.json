@@ -1,6 +1,6 @@
 {
- "maj": "2026-12-29",
- "jours_historique": 20,
+ "maj": "2026-12-30",
+ "jours_historique": 21,
  "nb_suivis": 571,
  "seuil_carte": 4.9,
  "scelles": [
@@ -56,8 +56,8 @@
   {
    "id": 879290,
    "nom": "Unleashed Case (6x Booster Box)",
-   "prix": 695.31,
-   "var_7j": 0.0,
+   "prix": 672.68,
+   "var_7j": -3.3,
    "peu_fiable": false
   },
   {

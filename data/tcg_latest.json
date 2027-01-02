@@ -1,7 +1,7 @@
 {
- "maj": "2027-01-01",
- "jours_historique": 23,
- "nb_suivis": 571,
+ "maj": "2027-01-02",
+ "jours_historique": 24,
+ "nb_suivis": 573,
  "seuil_carte": 5,
  "scelles": [
   {
@@ -42,8 +42,8 @@
   {
    "id": 848377,
    "nom": "Origins Case (6x Booster Box)",
-   "prix": 864.49,
-   "var_7j": -3.6,
+   "prix": 879.33,
+   "var_7j": -2.1,
    "peu_fiable": false
   },
   {
@@ -84,8 +84,8 @@
   {
    "id": 862801,
    "nom": "Worlds Bundle 2025",
-   "prix": 379.84,
-   "var_7j": -10.7,
+   "prix": 387.59,
+   "var_7j": -8.9,
    "peu_fiable": false
   }
  ]

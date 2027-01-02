@@ -336,7 +336,8 @@
   "titre": "TCG, mouvement inhabituel : Gust",
   "texte": "Gust (carte) : prix tendance 17.99 €, offre la plus basse 19.50 €.\nMoyenne 30 jours 88.99 € : -79.8 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 14.2 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Gust",
-  "prix": 17.99
+  "prix": 17.99,
+  "suivi_7j": 0.0
  },
  {
   "envoye": "2026-12-26T13:55:09+00:00",
@@ -345,7 +346,8 @@
   "titre": "TCG, mouvement inhabituel : K'Sante, Courageous",
   "texte": "K'Sante, Courageous (carte, foil) : prix tendance 27.23 €, offre la plus basse 79.00 €. 2 versions de cette carte existent ; celle-ci est la n°2 par le prix (le catalogue n'indique pas laquelle est une OVN, une signée ou une alternative).\nMoyenne 30 jours 111.17 € : -75.5 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 12.5 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=K%27Sante%2C%20Courageous",
-  "prix": 27.23
+  "prix": 27.23,
+  "suivi_7j": 0.0
  },
  {
   "envoye": "2026-12-26T13:55:10+00:00",
@@ -354,7 +356,8 @@
   "titre": "TCG, mouvement inhabituel : Calm Rune",
   "texte": "Calm Rune (carte) : prix tendance 19.99 €, offre la plus basse 16.99 €.\nMoyenne 30 jours 60.00 € : -66.7 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 9.7 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Calm%20Rune",
-  "prix": 19.99
+  "prix": 19.99,
+  "suivi_7j": 0.0
  },
  {
   "envoye": "2026-12-27T14:09:08+00:00",
@@ -445,5 +448,23 @@
   "texte": "Calm Rune (carte) : prix tendance 19.99 €, offre la plus basse 16.99 €.\nMoyenne 30 jours 60.00 € : -66.7 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 9.5 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
   "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Calm%20Rune",
   "prix": 19.99
+ },
+ {
+  "envoye": "2027-01-02T14:12:45+00:00",
+  "symbole": "tcg:925898",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Hidden Blade",
+  "texte": "Hidden Blade (carte) : prix tendance 5.42 €, offre la plus basse 49.99 €.\nMoyenne 30 jours 24.85 € : -78.2 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 13.8 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Hidden%20Blade",
+  "prix": 5.42
+ },
+ {
+  "envoye": "2027-01-02T14:12:45+00:00",
+  "symbole": "tcg:904072",
+  "type": "mouvement",
+  "titre": "TCG, mouvement inhabituel : Xin Zhao, Vigilant",
+  "texte": "Xin Zhao, Vigilant (carte, foil) : prix tendance 38.61 €, offre la plus basse 53.90 €. 3 versions de cette carte existent ; celle-ci est la n°2 par le prix (le catalogue n'indique pas laquelle est une OVN, une signée ou une alternative).\nMoyenne 30 jours 172.20 € : -77.6 %. Les cartes comparables évoluent de +0.0 % en médiane : cette baisse s'en écarte de 13.6 écarts robustes.\nLimite : le prix tendance est un indicateur Cardmarket calculé à partir des ventes et offres, pas une transaction réelle ; historique collecté depuis le début de ce suivi seulement.",
+  "lien": "https://www.cardmarket.com/en/Riftbound/Products/Search?searchString=Xin%20Zhao%2C%20Vigilant",
+  "prix": 38.61
  }
 ]
